@@ -42,8 +42,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .page{max-width:1280px;margin:0 auto}
 .top{margin-bottom:4px}
 .pgov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;--k:1}
-.pgline{position:absolute;left:0;right:0;height:0;border-top:calc(2px / var(--k)) dashed #d6336c}
-.pgline span{position:absolute;right:calc(4px / var(--k));top:calc(-11px / var(--k));background:#d6336c;color:#fff;font:600 calc(12px / var(--k))/1.5 var(--ui);padding:0 calc(9px / var(--k));border-radius:999px;white-space:nowrap}
+.pgband{position:absolute;left:0;right:0;background:#c9d0dc;box-shadow:inset 0 calc(2px / var(--k)) calc(3px / var(--k)) rgba(20,30,45,.28),inset 0 calc(-2px / var(--k)) calc(3px / var(--k)) rgba(20,30,45,.2);display:flex;align-items:center;justify-content:center;color:#3b4658;font:600 calc(11px / var(--k))/1 var(--ui)}
+.pgframe{position:absolute;border:calc(1px / var(--k)) dashed #8aa0e0;box-sizing:border-box}
+.pgsp{display:block;margin:0;padding:0;border:0;line-height:0;font-size:0;user-select:none;-webkit-user-select:none;pointer-events:none}
+td.pgsp-c{padding:0!important;border:0!important;line-height:0;font-size:0}
+.vr .vpg{position:absolute;left:0;width:36px;background-image:linear-gradient(0deg,var(--tk) 1px,transparent 0),linear-gradient(0deg,var(--tk) 1px,transparent 0),linear-gradient(0deg,var(--tk) 1px,transparent 0);background-size:12px calc(var(--u)),8px calc(var(--u)/2),4px calc(var(--u)/10);background-position:100% 0;background-repeat:repeat-y;border-top:1px solid var(--tk);overflow:hidden}
+.vr .rin.nofine .vpg{background-size:12px var(--u),8px calc(var(--u)/2),0 0!important}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}.brand h1{margin:0;line-height:1.25}.crest{height:52px;width:auto;flex:none;object-fit:contain}
 .crest{mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .crest{filter:invert(1);mix-blend-mode:screen}}
@@ -384,7 +388,7 @@ body{padding-bottom:70px}
 .pvwrap [hidden]{display:none}
 .rin{position:relative;--tk:#6b7490;color:var(--muted);font-size:11px}
 .hr .rin{height:36px;background-image:linear-gradient(90deg,var(--tk) 1px,transparent 0),linear-gradient(90deg,var(--tk) 1px,transparent 0),linear-gradient(90deg,var(--tk) 1px,transparent 0);background-size:calc(var(--u)) 12px,calc(var(--u)/2) 8px,calc(var(--u)/10) 4px;background-position:0 100%;background-repeat:repeat-x}
-.vr .rin{width:36px;background-image:linear-gradient(0deg,var(--tk) 1px,transparent 0),linear-gradient(0deg,var(--tk) 1px,transparent 0),linear-gradient(0deg,var(--tk) 1px,transparent 0);background-size:12px calc(var(--u)),8px calc(var(--u)/2),4px calc(var(--u)/10);background-position:100% 0;background-repeat:repeat-y}
+.vr .rin{width:36px}
 .rl{position:absolute;line-height:1;font-size:10px}
 .rin.nofine{background-size:var(--u) 12px,calc(var(--u)/2) 8px,0 0!important}
 .vr .rin.nofine{background-size:12px var(--u),8px calc(var(--u)/2),0 0!important}
@@ -400,7 +404,7 @@ body{padding-bottom:70px}
 .rm{position:absolute;width:28px;height:28px;border-radius:9px;background:#3558d6;box-shadow:0 1px 4px rgba(20,30,70,.45);top:4px;transform:translateX(-14px)}
 .rm.v{left:4px;top:0;transform:translateY(-14px)}
 .sheet{padding:var(--mt,25mm) var(--mr,20mm) var(--mb,20mm) var(--ml,30mm)}
-.sheet.guide::after{left:var(--ml,30mm);right:var(--mr,20mm);top:var(--mt,25mm);bottom:var(--mb,20mm)}
+.sheet.guide::after{display:none!important}
 .mpanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}
 .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mgrid .f{margin:0}.mgrid label{font-size:13px;white-space:nowrap}
 .mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.mrow .hint{margin:0}.mrow .btn{flex:none}
@@ -1295,30 +1299,161 @@ function hlSheet(sh){
   });
 }
 var hasPSK=null;
-function pgBreaks(){
-  var sh=$('sheet'),m=S.margins,H=1123,mt=m.t*MM,mb=m.b*MM,r0=sh.getBoundingClientRect(),h0=sh.offsetHeight||1,k=r0.height/h0||1,rects=[],end=0;
-  function add(r){if(!r||r.height<1)return;var t=(r.top-r0.top)/k,b=(r.bottom-r0.top)/k;rects.push({t:t,b:b});if(b>end)end=b}
-  var w=document.createTreeWalker(sh,NodeFilter.SHOW_TEXT),n,rg=document.createRange();
-  while((n=w.nextNode())){if(!/\S/.test(n.nodeValue))continue;rg.selectNodeContents(n);var rs=rg.getClientRects();for(var i=0;i<rs.length;i++)add(rs[i])}
-  sh.querySelectorAll('*').forEach(function(e){if(!e.children.length||/^(IMG|TR|TABLE)$/.test(e.tagName))add(e.getBoundingClientRect())});
-  function safe(y,lo){var ch=true,g=0;while(ch&&g++<300){ch=false;for(var i=0;i<rects.length;i++){var q=rects[i];if(q.t<y-0.5&&q.b>y+0.5&&q.t>lo){y=q.t;ch=true}}}return y}
-  var brks=[],st=0,lim=H-mb;
-  while(end>lim+1&&brks.length<40){var e=safe(lim,st+30);if(e<=st+30)e=lim;brks.push(Math.round(e*10)/10);st=e;lim=st+H-mt-mb}
-  return brks;
+/* ---------- real pagination: spacers push lines past the bottom/top margins onto a new page ---------- */
+var PG={n:1,t:null,mo:null,comp:false,sig:''};window.__PG=PG;window.__T={S:function(){return S},reg:function(){return regList},next:function(y){return nextNo(y)},sync:function(){syncForm()}};window.__S=function(){return S};window.__MM=MM;
+var PGH=1123;
+function pgDisp(e){try{return getComputedStyle(e).display}catch(x){return 'block'}}
+function pgBlockOf(n){var e=n.nodeType===3?n.parentElement:n,sh=$('sheet');while(e&&e!==sh){var d=pgDisp(e);if(d!=='inline'&&d!=='contents')return e;e=e.parentElement}return sh}
+function pgCharPos(node,off){var sh=$('sheet'),r=document.createRange();r.setStart(sh,0);try{r.setEnd(node,off)}catch(e){return 0}return r.toString().length}
+function pgSetPos(c){
+  var sh=$('sheet'),w=document.createTreeWalker(sh,NodeFilter.SHOW_TEXT),n,acc=0;
+  while((n=w.nextNode())){if(n.parentElement&&n.parentElement.closest('.pgsp'))continue;var L=n.nodeValue.length;if(c<=acc+L)return [n,c-acc];acc+=L}
+  return null;
 }
+function pgClear(){
+  var sh=$('sheet');
+  sh.querySelectorAll('.pgsp').forEach(function(sp){var par=sp.parentNode;sp.remove();if(par&&par.normalize)par.normalize()});
+}
+function pgItems(){
+  var sh=$('sheet'),r0=sh.getBoundingClientRect(),h0=sh.offsetHeight||1,k=r0.height/h0||1,out=[];
+  function add(r,o){if(!r||r.height<1)return;o.t=(r.top-r0.top)/k;o.b=(r.bottom-r0.top)/k;o.l=r.left;o.rt=r.top;out.push(o)}
+  var w=document.createTreeWalker(sh,NodeFilter.SHOW_TEXT),n,rg=document.createRange();
+  while((n=w.nextNode())){
+    if(!/\S/.test(n.nodeValue))continue;
+    var pe=n.parentElement;if(pe&&(pe.closest('.pgsp')||pe.closest('.flt')||pe.closest('[data-float]')))continue;
+    rg.selectNodeContents(n);var rs=rg.getClientRects();
+    for(var i=0;i<rs.length;i++)add(rs[i],{node:n});
+  }
+  sh.querySelectorAll('*').forEach(function(e){
+    if(e.closest('.pgsp'))return;
+    var tg=e.tagName;
+    if(tg==='BR'||tg==='COL'||tg==='COLGROUP'||tg==='TBODY'||tg==='THEAD'||tg==='TABLE'||tg==='TR'||tg==='TD'||tg==='TH')return;
+    var cs=getComputedStyle(e);if(cs.position==='absolute'||cs.position==='fixed')return;
+    var hasEl=false;for(var c=e.firstElementChild;c;c=c.nextElementSibling){if(c.tagName!=='BR'){hasEl=true;break}}
+    if(tg==='IMG'||(!hasEl&&!/\S/.test(e.textContent)&&e.getBoundingClientRect().height>1))add(e.getBoundingClientRect(),{el:e});
+  });
+  out.sort(function(a,b){return a.t-b.t});
+  return out;
+}
+function pgPushPoint(it){
+  /* returns {before:Node} or {split:[textNode,offset]} describing where a spacer goes so this line starts the next page */
+  var sh=$('sheet'),base=it.node||it.el;
+  var tr=base.nodeType===3?(base.parentElement&&base.parentElement.closest('tr')):base.closest('tr');
+  if(tr&&sh.contains(tr))return {before:tr,row:true};
+  if(it.el)return {before:pgLift(it.el)};
+  var node=it.node,len=node.nodeValue.length,off=0,tol=2;
+  var rg=document.createRange();
+  for(var i=0;i<len;i++){rg.setStart(node,i);rg.setEnd(node,i+1);var rr=rg.getClientRects();if(rr.length&&Math.abs(rr[0].top-it.rt)<=tol&&rr[0].left>=it.l-tol){off=i;break}}
+  var blk=pgBlockOf(node);
+  if(blk===sh){return off>0?{split:[node,off]}:{before:node}}
+  /* first line of its block? then push the whole block (keeps first-line indent) */
+  var w=document.createTreeWalker(blk,NodeFilter.SHOW_TEXT),f=null,x;
+  while((x=w.nextNode())){if(/\S/.test(x.nodeValue)&&!(x.parentElement&&x.parentElement.closest('.pgsp'))){f=x;break}}
+  var lead=f&&f===node?(node.nodeValue.match(/^\s*/)[0].length):-1;
+  if(f===node&&off<=lead)return {before:pgLift(blk)};
+  return {split:[node,off]};
+}
+function pgLift(b){
+  var sh=$('sheet');
+  while(b.parentElement&&b.parentElement!==sh){var d=pgDisp(b.parentElement);if(d==='flex'||d==='grid'||d==='inline-flex'||d==='inline-grid'||d==='table-cell'||d==='list-item'&&false)b=b.parentElement;else break}
+  return b;
+}
+function pgMakeSp(row,h){
+  var sp;
+  if(row){sp=document.createElement('tr');var td=document.createElement('td');td.colSpan=100;td.className='pgsp-c';td.style.height=h+'px';sp.append(td)}
+  else{sp=document.createElement('div');sp.style.height=h+'px'}
+  sp.className=(row?'pgsp pgsp-r':'pgsp');sp.setAttribute('contenteditable','false');sp.dataset.h=h;
+  return sp;
+}
+function pgSetH(sp,h){sp.dataset.h=h;if(sp.tagName==='TR')sp.firstChild.style.height=h+'px';else sp.style.height=h+'px'}
+function paginate(){
+  var sh=$('sheet');if(!sh||!sh.offsetHeight||PG.comp)return;
+  var m=S.margins,mt=m.t*MM,mb=m.b*MM,H=PGH;
+  if(mt+mb>H-100)return;
+  var focused=document.activeElement===sh,sel=null,sg=window.getSelection();
+  if(focused&&sg.rangeCount&&sh.contains(sg.anchorNode)){sel={a:pgCharPos(sg.anchorNode,sg.anchorOffset),f:pgCharPos(sg.focusNode,sg.focusOffset)}}
+  if(PG.mo)PG.mo.disconnect();
+  var before=Array.prototype.map.call(sh.querySelectorAll('.pgsp'),function(x){return x.dataset.h}).join(',');
+  pgClear();sh.style.minHeight='';
+  var k=1,guard=0,skip=new Set(),pages=1;
+  while(guard++<400&&k<60){
+    var lim=k*H-mb,nextTop=k*H+mt,items=pgItems(),hit=null;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(it.b>lim+0.5&&it.t<nextTop-0.5){
+        if(it.b-it.t>H-mt-mb){continue}
+        hit=it;break;
+      }
+    }
+    if(!hit){
+      var end=0;for(var j=0;j<items.length;j++)if(items[j].b>end&&items[j].t<k*H+H)end=Math.max(end,items[j].b);
+      if(end>lim+0.5&&items.some(function(q){return q.t>=nextTop-0.5&&q.b>lim+H}))pages=k+1;
+      var more=items.some(function(q){return q.b>(k+1)*H-mb-0});
+      pages=k;
+      if(!items.some(function(q){return q.b>lim+0.5&&q.t>=nextTop-0.5}))break;
+      k++;continue;
+    }
+    /* group: the line is the smallest top among items overlapping this one */
+    var lineTop=hit.t,first=hit;
+    items.forEach(function(q){if(q.t<hit.b-2&&q.b>hit.t+2&&q.t<lineTop+4){if(q.t<lineTop-0.1)lineTop=q.t;if(q.l<first.l&&Math.abs(q.t-hit.t)<6)first=q}});
+    var h=Math.max(1,Math.round((nextTop-lineTop)*10)/10);
+    var pt=pgPushPoint(first),sp=pgMakeSp(!!pt.row,h);
+    if(pt.split){var t2=pt.split[0].splitText(pt.split[1]);t2.parentNode.insertBefore(sp,t2)}
+    else pt.before.parentNode.insertBefore(sp,pt.before);
+    /* margins can collapse: fix up once so the line lands exactly at the next page's top margin */
+    var again=pgItems(),near=null;
+    for(var q2=0;q2<again.length;q2++){if(Math.abs(again[q2].l-first.l)<3&&Math.abs(again[q2].t-nextTop)<40&&again[q2].t>=lim-40){near=again[q2];break}}
+    if(near){var d=nextTop-near.t;if(Math.abs(d)>0.6)pgSetH(sp,Math.max(1,Math.round((h+d)*10)/10))}
+  }
+  /* page count: last page that holds content */
+  var fin=pgItems(),n=1;
+  fin.forEach(function(q){var pg=Math.floor((q.b-1)/H)+1;if(pg>n)n=pg});
+  PG.n=Math.max(1,n);
+  sh.style.minHeight=(PG.n*H)+'px';
+  if(sel){
+    var pa=pgSetPos(sel.a),pf=pgSetPos(sel.f);
+    if(pa&&pf){try{var r=document.createRange();r.setStart(pa[0],pa[1]);r.setEnd(pa[0],pa[1]);sg.removeAllRanges();sg.addRange(r);if(sel.f!==sel.a)sg.extend(pf[0],pf[1])}catch(e){}}
+  }
+  var sig=Array.prototype.map.call(sh.querySelectorAll('.pgsp'),function(x){return x.dataset.h}).join(',')+'|'+PG.n;
+  var changed=sig!==before+'|'+PG.n||sig!==PG.sig;
+  PG.sig=sig;
+  if(PG.mo)PG.mo.observe(sh,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style','class','colspan','width']});
+  if(changed){
+    try{fit()}catch(e){}
+    try{updateStatus()}catch(e){}
+    if(window.__redrawOv)window.__redrawOv();
+  }
+}
+function pgSchedule(ms){clearTimeout(PG.t);PG.t=setTimeout(paginate,ms==null?180:ms)}
+(function(){
+  var sh=$('sheet');
+  if(window.MutationObserver){PG.mo=new MutationObserver(function(){pgSchedule(document.activeElement===sh?450:150)});PG.mo.observe(sh,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style','class','colspan','width']})}
+  sh.addEventListener('compositionstart',function(){PG.comp=true});
+  sh.addEventListener('compositionend',function(){PG.comp=false;pgSchedule(300)});
+  if(document.fonts){document.fonts.ready.then(function(){pgSchedule(50)});document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',function(){pgSchedule(100)})}
+  window.addEventListener('load',function(){pgSchedule(100)});
+})();
 function drawPg(sc){
   var ov=$('pgOv');if(!ov)return;
   if(!sc){var t=$('scaler').style.transform.match(/scale\(([\d.]+)\)/);sc=t?parseFloat(t[1]):1}
   ov.style.setProperty('--k',sc);ov.replaceChildren();
-  pgBreaks().forEach(function(y,i){var d=el('div','pgline');d.style.top=y+'px';d.append(el('span',null,'หน้า '+toThai(i+2)));ov.append(d)});
+  var m=S.margins,sh=$('sheet'),H=PGH,mtp=m.t*MM,mbp=m.b*MM,g=Math.max(0,Math.min(8/sc,mtp-1,mbp-1));
+  for(var i=1;i<PG.n;i++){
+    var b=el('div','pgband',g>2?'หน้า '+toThai(i+1):'');b.style.top=(i*H-g)+'px';b.style.height=(g*2)+'px';ov.append(b);
+  }
+  if(sh.classList.contains('guide')){
+    for(var p=0;p<PG.n;p++){
+      var f=el('div','pgframe');f.style.left=(m.l*MM)+'px';f.style.top=(p*H+mtp)+'px';f.style.width=(794-(m.l+m.r)*MM)+'px';f.style.height=(H-mtp-mbp)+'px';ov.append(f);
+    }
+  }
 }
 function updateStatus(){
   drawPg();
   var st=$('status');if(!st)return;st.replaceChildren();
   var n=$('sheet').querySelectorAll('.ph').length;
   if(n)st.append(el('span','pill','ยังมีจุดที่ต้องเติม '+n+' แห่ง'));
-  var pages=pgBreaks().length+1;
-  if(pages>1)st.append(el('span','pill','เนื้อหา '+toThai(pages)+' หน้า (เส้นประสีชมพูคือจุดขึ้นหน้าใหม่)'));
+  var pages=PG.n;
+  if(pages>1)st.append(el('span',null,'เนื้อหา '+toThai(pages)+' หน้า'));
   var a=(typeof atts!=='undefined'&&atts)?atts:[];
   if(a.length){var tp=a.reduce(function(x,y){return x+(y.pages||0)},0);st.append(el('span',null,'แนบเอกสาร '+a.length+' รายการ รวมต่อท้ายใน PDF (ทั้งไฟล์ '+(pages+tp)+' หน้า)'))}
   if(hasPSK===true)st.append(el('span',null,'ตัวอย่างใช้ฟอนต์ TH SarabunPSK ขนาด 16'));
@@ -1360,7 +1495,13 @@ function buildRulers(s){
   hh.classList.toggle('nofine',pc<30);vh.classList.toggle('nofine',pc<30);
   var step=pc<15?2:1;
   for(var i=1;i<21;i+=step){var a=el('span','rl',toThaiMaybe(i));a.style.left=(i*pc)+'px';hh.append(a)}
-  for(var j=1;j<Math.floor($('sheet').offsetHeight/794*21);j+=step){var b=el('span','rl',toThaiMaybe(j));b.style.top=(j*pc)+'px';vh.append(b)}
+  var np=Math.max(1,Math.round($('sheet').offsetHeight/1123)),ph=Math.round(1123*s);
+  for(var pp=0;pp<np;pp++){
+    var vp=el('div','vpg');vp.style.top=(pp*ph)+'px';vp.style.height=ph+'px';
+    for(var j=1;j<29.7;j+=step){var b=el('span','rl',toThaiMaybe(j));b.style.top=(j*pc)+'px';vp.append(b)}
+    if(pp>0){vp.append(el('span','rsh t2'),el('span','rsh b2'))}
+    vh.append(vp);
+  }
   RS=s;
   ['l','r'].forEach(function(k){hh.append(el('span','rsh '+k));var t=el('span','rm');t.dataset.k=k;t.tabIndex=0;t.setAttribute('aria-label','ขอบ'+(k==='l'?'ซ้าย':'ขวา'));hh.append(t)});
   ['t','b'].forEach(function(k){vh.append(el('span','rsh '+k));var t=el('span','rm v');t.dataset.k=k;t.tabIndex=0;t.setAttribute('aria-label',k==='t'?'ขอบบน (หัวกระดาษ)':'ขอบล่าง (ท้ายกระดาษ)');vh.append(t)});
@@ -1375,6 +1516,7 @@ function placeMarks(){
   var ls=q(hh,'.rsh.l'),rs=q(hh,'.rsh.r');ls.style.width=(m.l/10*pc)+'px';rs.style.left=((21-m.r/10)*pc)+'px';rs.style.width=(m.r/10*pc)+'px';
   q(vh,'.rm[data-k=t]').style.top=(m.t/10*pc)+'px';
   q(vh,'.rm[data-k=b]').style.top=((PAGE_H-m.b)/10*pc)+'px';
+  vh.querySelectorAll('.vpg').forEach(function(vp){var a=vp.querySelector('.t2'),b=vp.querySelector('.b2');if(!a)return;a.style.height=(m.t/10*pc)+'px';b.style.top=((PAGE_H-m.b)/10*pc)+'px';b.style.height=(m.b/10*pc)+'px'});
   var ts=q(vh,'.rsh.t'),bs=q(vh,'.rsh.b');ts.style.height=(m.t/10*pc)+'px';bs.style.top=((PAGE_H-m.b)/10*pc)+'px';bs.style.height=(m.b/10*pc)+'px';
 }
 (function(){
@@ -1434,6 +1576,7 @@ function fit(){
   buildRulers(s);
   if(window.__redrawOv)window.__redrawOv();
   try{drawPg(s)}catch(e){}
+  try{pgSchedule(0)}catch(e){}
   $('hrin').style.transform='translateX('+(-hold.scrollLeft)+'px)';
 }
 $('hold').addEventListener('scroll',function(){$('hrin').style.transform='translateX('+(-this.scrollLeft)+'px)'});
@@ -1476,8 +1619,8 @@ var manualDirty=false,lastRange=null;
   });
   $('ptTable').addEventListener('click',function(){window.__openTable()});
   $('ptZoom').addEventListener('change',function(){zoomV=this.value;fit()});
-  $('ptRuler').addEventListener('click',function(){showRuler=!showRuler;$('sheet').classList.toggle('guide',showRuler||showGuide);this.classList.toggle('on',showRuler);this.setAttribute('aria-pressed',showRuler);fit()});
-  $('ptGuide').addEventListener('click',function(){showGuide=!showGuide;this.classList.toggle('on',showGuide);this.setAttribute('aria-pressed',showGuide);sh.classList.toggle('guide',showGuide||showRuler)});
+  $('ptRuler').addEventListener('click',function(){showRuler=!showRuler;$('sheet').classList.toggle('guide',showRuler||showGuide);drawPg();this.classList.toggle('on',showRuler);this.setAttribute('aria-pressed',showRuler);fit()});
+  $('ptGuide').addEventListener('click',function(){showGuide=!showGuide;this.classList.toggle('on',showGuide);this.setAttribute('aria-pressed',showGuide);sh.classList.toggle('guide',showGuide||showRuler);drawPg()});
 })();
 /* ---------- margins, floating images, tables ---------- */
 function applyMargins(){
@@ -2318,13 +2461,12 @@ function sheetCanvas(){
       }});
   }).then(function(cv){host.remove();return cv},function(e){host.remove();throw e});
 }
-function canvasPages(cv,brks){
-  var ph=Math.round(cv.width*297/210),sc=cv.width/794,mtp=S.margins.t*MM*sc,starts=[0].concat(brks||[]).map(function(y){return y*sc}),n=starts.length,out=[];
+function canvasPages(cv){
+  var ph=Math.round(cv.width*297/210),n=Math.max(1,Math.ceil((cv.height-4)/ph)),out=[];
   for(var i=0;i<n;i++){
     var pc=document.createElement('canvas');pc.width=cv.width;pc.height=ph;
     var cx=pc.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,pc.width,pc.height);
-    var sy=Math.round(starts[i]),ey=i+1<n?Math.round(starts[i+1]):cv.height,hh=Math.max(1,Math.min(ey-sy,cv.height-sy,ph-(i?Math.round(mtp):0))),dy=i?Math.round(mtp):0;
-    cx.drawImage(cv,0,sy,cv.width,hh,0,dy,cv.width,hh);
+    cx.drawImage(cv,0,i*ph,cv.width,ph,0,0,cv.width,ph);
     out.push({w:pc.width,h:pc.height,url:pc.toDataURL('image/jpeg',0.93)});
   }
   return out;
@@ -2576,7 +2718,7 @@ function smCommit(){
 /* ---------- settings / more / help ---------- */
 function showMod(id,on){$(id).hidden=!on;document.body.style.overflow=on?'hidden':''}
 /* ---------- Google Sheets registry (simulation in artifact) ---------- */
-var GS_CODE="// ทะเบียนคำสั่งโรงเรียน - วางใน Apps Script แล้ว Deploy เป็น Web app\nvar SHEET = 'ทะเบียนคำสั่ง';\nfunction getSheet_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);\n  if (sh.getLastRow() === 0) sh.appendRow(['เลขที่', 'พ.ศ.', 'เรื่อง', 'ผู้ลงนาม', 'สั่ง ณ วันที่', 'ลงทะเบียนเมื่อ']);\n  return sh;\n}\nfunction doPost(e) {\n  var d = JSON.parse(e.postData.contents), sh = getSheet_();\n  var rows = sh.getDataRange().getValues(), hit = 0;\n  for (var i = 1; i < rows.length; i++) {\n    if (String(rows[i][0]) === String(d.no) && String(rows[i][1]) === String(d.year)) { hit = i + 1; break; }\n  }\n  var row = [d.no, d.year, d.subject, d.signer, d.orderDate, d.at];\n  if (hit) sh.getRange(hit, 1, 1, row.length).setValues([row]); else sh.appendRow(row);\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet() {\n  var v = getSheet_().getDataRange().getValues();\n  return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// รันฟังก์ชันนี้หนึ่งครั้งเพื่อขออนุญาตเข้าถึงสเปรดชีต\nfunction authorize() { SpreadsheetApp.getActiveSpreadsheet().getName(); }\n";
+var GS_CODE="// ทะเบียนคำสั่งโรงเรียน - วางใน Apps Script แล้ว Deploy เป็น Web app\nvar SHEET = 'ทะเบียนคำสั่ง';\nfunction getSheet_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);\n  if (sh.getLastRow() === 0) sh.appendRow(['เลขที่', 'พ.ศ.', 'เรื่อง', 'ผู้ลงนาม', 'สั่ง ณ วันที่', 'ลงทะเบียนเมื่อ']);\n  return sh;\n}\nfunction doPost(e) {\n  var d = JSON.parse(e.postData.contents), sh = getSheet_();\n  var rows = sh.getDataRange().getValues(), hit = 0;\n  for (var i = 1; i < rows.length; i++) {\n    if (String(rows[i][0]) === String(d.no) && String(rows[i][1]) === String(d.year)) { hit = i + 1; break; }\n  }\n  if (d.action === 'delete') { if (hit) sh.deleteRow(hit); return ContentService.createTextOutput('ok'); }\n  var row = [d.no, d.year, d.subject, d.signer, d.orderDate, d.at];\n  if (hit) sh.getRange(hit, 1, 1, row.length).setValues([row]); else sh.appendRow(row);\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet() {\n  var v = getSheet_().getDataRange().getValues();\n  return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// รันฟังก์ชันนี้หนึ่งครั้งเพื่อขออนุญาตเข้าถึงสเปรดชีต\nfunction authorize() { SpreadsheetApp.getActiveSpreadsheet().getName(); }\n";
 var GS_MANIFEST="{\n  \"timeZone\": \"Asia/Bangkok\",\n  \"exceptionLogging\": \"STACKDRIVER\",\n  \"runtimeVersion\": \"V8\",\n  \"oauthScopes\": [\n    \"https://www.googleapis.com/auth/spreadsheets.currentonly\"\n  ],\n  \"webapp\": {\n    \"executeAs\": \"USER_DEPLOYING\",\n    \"access\": \"ANYONE_ANONYMOUS\"\n  }\n}";
 var G_K='bkc_gsheet';
 function gCfg(){var c=ls.get(G_K,null);return c&&typeof c.u==='string'?c:null}
@@ -2609,9 +2751,19 @@ $('gwMake').addEventListener('click',function(){
   if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u)){toast('URL ต้องขึ้นต้น https://script.google.com/ และลงท้าย /exec');return}
   ls.set(G_K,{u:u});$('gwOut').textContent='เชื่อมต่อแล้ว รหัสแชร์ให้เพื่อนครู: '+gCode(u);gCopy(gCode(u),'เชื่อมต่อแล้ว และคัดลอกรหัสแชร์ให้เพื่อนครูแล้ว');gRender();
 });
-function sheetPush(d){
+function sheetVerify(c,d,del){
+  var no=String(d.no),yr=String(d.year);
+  setTimeout(function(){
+    fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+      var has=Array.isArray(v)&&v.slice(1).some(function(r){return String(r[0])===no&&String(r[1])===yr});
+      if(del)toast(has?'ลบในทะเบียนแล้ว แต่แถวเลขที่ '+toThai(no)+' ยังอยู่ใน Google Sheets — ให้อัปเดตโค้ด Apps Script ตามไฟล์ appscript.gs แล้ว Deploy ใหม่':'ลบแถวเลขที่ '+toThai(no)+' ใน Google Sheets แล้ว');
+      else toast(has?'ยืนยันแล้ว: เลขที่ '+toThai(no+'/'+yr)+' อยู่ใน Google Sheets':'ส่งแล้ว แต่ไม่พบเลขที่ '+toThai(no)+' ใน Google Sheets — ตรวจว่า Deploy สคริปต์เวอร์ชันล่าสุดและตั้งค่าผู้เข้าถึงเป็น "ทุกคน"');
+    }).catch(function(){toast((del?'ส่งคำสั่งลบ':'ส่งทะเบียน')+'ไป Google Sheets แล้ว แต่ตรวจยืนยันไม่ได้ — เปิดชีตดูอีกครั้ง')});
+  },1800);
+}
+function sheetPush(d,del){
   var c=gCfg();if(!c)return;
-  try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:d.no,year:d.year,subject:d.subject,signer:d.signer,orderDate:d.orderDate,at:d.updatedAt})}).then(function(){if(STANDALONE)toast('ส่งทะเบียนไป Google Sheets แล้ว')},function(){if(STANDALONE)toast('ส่งไป Google Sheets ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือลิงก์ที่เชื่อมต่อ')})}catch(e){}
+  try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:d.no,year:d.year,subject:d.subject,signer:d.signer,orderDate:d.orderDate,at:d.updatedAt,action:del?'delete':'save'})}).then(function(){if(STANDALONE)sheetVerify(c,d,del)},function(){if(STANDALONE)toast('ส่งไป Google Sheets ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือลิงก์ที่เชื่อมต่อ')})}catch(e){}
 }
 gRender();
 if(STANDALONE){var eb=$('expBanner');if(eb)eb.hidden=true}
@@ -2717,9 +2869,8 @@ async function mergePdf(pages){
   return new Blob([out],{type:'application/pdf'});
 }
 function buildPdfBlob(){
-  var brks=pgBreaks();
   return Promise.resolve().then(sheetCanvas).then(function(cv){
-    var pages=canvasPages(cv,brks);
+    var pages=canvasPages(cv);
     return atts.length?mergePdf(pages):Promise.resolve(makePdf(pages));
   });
 }
@@ -2750,7 +2901,7 @@ $('nameCancel').addEventListener('click',function(){nameDone(false)});
 $('nameMod').addEventListener('click',function(e){if(e.target===$('nameMod'))nameDone(false)});
 $('nameIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nameDone(true)}else if(e.key==='Escape')nameDone(false)});
 function pagesInfo(){
-  var pg=pgBreaks().length+1,tp=atts.reduce(function(x,y){return x+(y.pages||0)},0);
+  var pg=PG.n,tp=atts.reduce(function(x,y){return x+(y.pages||0)},0);
   return 'คำสั่ง '+pg+' หน้า'+(atts.length?' รวมเอกสารแนบ '+atts.length+' รายการ ('+tp+' หน้า) เป็นไฟล์เดียว':'');
 }
 var EXPORTS={
@@ -3022,8 +3173,11 @@ function delReg(o){
     regList=regList.filter(function(r){return r.id!==o.id});
     $('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';
     renderReg();
-    if(S.regId===o.id){S.regId=null;persist()}
-    toast('ลบออกจากทะเบียนแล้ว');
+    sheetPush(o,true);
+    if(S.regId===o.id){S.regId=null}
+    if(S.noAuto){autoNo();$('no').value=S.no}
+    noUi();renderSheet();persist();
+    toast('ลบออกจากทะเบียนแล้ว · เลขถัดไปคือ '+toThai(String(nextNo(S.year))));
     if(o.pdfId)capUse('assets').then(function(as){if(as)as.delete(o.pdfId).catch(function(){})});
   },function(e){delete delAsk[o.id];renderReg();toast('ลบไม่สำเร็จ ('+((e&&(e.code||e.message))||'ไม่ทราบสาเหตุ')+')')});
 }
@@ -3031,7 +3185,7 @@ async function registerOrder(){
   if(!dbh){toast('ทะเบียนใช้ได้เมื่อเปิดหน้านี้ใน claude.ai และเข้าสู่ระบบแล้วเท่านั้น');return}
   var noS=toAr(S.no||'').trim(),yrS=toAr(S.year||'').trim();
   if(!noS||!yrS||isNaN(parseInt(noS,10))||isNaN(parseInt(yrS,10))){toast('กรอกเลขที่คำสั่งและ พ.ศ. เป็นตัวเลขก่อนลงทะเบียน');return}
-  var dup=regList.find(function(o){return String(o.no)===noS&&String(o.year)===yrS&&o.id!==S.regId});
+  var dup=regList.find(function(o){return o.noNum===parseInt(noS,10)&&String(o.year)===yrS&&o.id!==S.regId});
   if(dup){toast('เลขที่ '+toThai(noS+'/'+yrS)+' อยู่ในทะเบียนแล้ว เปลี่ยนเลขที่ หรือเปิดฉบับนั้นจากทะเบียนมาแก้');return}
   toast('กำลังลงทะเบียน...');
   var blob=STANDALONE?null:await buildPdfBlob();
