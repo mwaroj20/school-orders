@@ -709,7 +709,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <div class="gstat" id="gStat"></div>
       <div class="f"><input type="text" id="regQ" placeholder="ค้นหา เลขที่ / เรื่อง / ผู้ลงนาม" aria-label="ค้นหา"></div>
       <div class="f"><select id="regYear" aria-label="ปี พ.ศ."></select></div>
-      <div class="sigbtns"><button type="button" class="btn" id="regRefresh">รีเฟรช</button><button type="button" class="btn" id="regCsv">ส่งออก Excel (CSV)</button></div>
+      <div class="sigbtns"><button type="button" class="btn" id="regRefresh">รีเฟรช</button><button type="button" class="btn" id="regCsv">ส่งออก Excel (CSV)</button><button type="button" class="btn" id="regSync">ส่งทะเบียนทั้งหมดไป Google Sheets</button></div>
       <p class="hint" id="regNote"></p>
       <p class="hint swipe" id="regSwipe">ปัดตารางไปทางขวาเพื่อดูข้อมูลที่เหลือ →</p>
       <div class="tblwrap"><table class="regtbl"><thead><tr><th>เลขที่คำสั่ง</th><th>สั่ง ณ วันที่</th><th>เรื่อง</th><th>ผู้ลงนาม</th><th>ไฟล์ PDF</th><th></th></tr></thead><tbody id="regList"></tbody></table></div>
@@ -2718,7 +2718,7 @@ function smCommit(){
 /* ---------- settings / more / help ---------- */
 function showMod(id,on){$(id).hidden=!on;document.body.style.overflow=on?'hidden':''}
 /* ---------- Google Sheets registry (simulation in artifact) ---------- */
-var GS_CODE="// ทะเบียนคำสั่งโรงเรียน - วางใน Apps Script แล้ว Deploy เป็น Web app\nvar SHEET = 'ทะเบียนคำสั่ง';\nfunction getSheet_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);\n  if (sh.getLastRow() === 0) sh.appendRow(['เลขที่', 'พ.ศ.', 'เรื่อง', 'ผู้ลงนาม', 'สั่ง ณ วันที่', 'ลงทะเบียนเมื่อ']);\n  return sh;\n}\nfunction doPost(e) {\n  var d = JSON.parse(e.postData.contents), sh = getSheet_();\n  var rows = sh.getDataRange().getValues(), hit = 0;\n  for (var i = 1; i < rows.length; i++) {\n    if (String(rows[i][0]) === String(d.no) && String(rows[i][1]) === String(d.year)) { hit = i + 1; break; }\n  }\n  if (d.action === 'delete') { if (hit) sh.deleteRow(hit); return ContentService.createTextOutput('ok'); }\n  var row = [d.no, d.year, d.subject, d.signer, d.orderDate, d.at];\n  if (hit) sh.getRange(hit, 1, 1, row.length).setValues([row]); else sh.appendRow(row);\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet() {\n  var v = getSheet_().getDataRange().getValues();\n  return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// รันฟังก์ชันนี้หนึ่งครั้งเพื่อขออนุญาตเข้าถึงสเปรดชีต\nfunction authorize() { SpreadsheetApp.getActiveSpreadsheet().getName(); }\n";
+var GS_CODE="// ทะเบียนคำสั่งโรงเรียน - วางใน Apps Script แล้ว Deploy เป็น Web app\nvar SHEET = 'ทะเบียนคำสั่ง';\nvar FOLDER = 'ทะเบียนคำสั่ง PDF';\nvar HEAD = ['เลขที่', 'พ.ศ.', 'เรื่อง', 'ผู้ลงนาม', 'สั่ง ณ วันที่', 'ลงทะเบียนเมื่อ', 'ไฟล์ PDF'];\nfunction getSheet_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);\n  if (sh.getLastRow() === 0) sh.appendRow(HEAD);\n  else if (!sh.getRange(1, 7).getValue()) sh.getRange(1, 7).setValue(HEAD[6]);\n  return sh;\n}\nfunction savePdf_(d) {\n  var it = DriveApp.getFoldersByName(FOLDER);\n  var folder = it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER);\n  var name = 'คำสั่งที่ ' + d.no + '-' + d.year + '.pdf';\n  var old = folder.getFilesByName(name);\n  while (old.hasNext()) old.next().setTrashed(true);\n  var blob = Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', name);\n  return folder.createFile(blob).getUrl();\n}\nfunction doPost(e) {\n  var d = JSON.parse(e.postData.contents), sh = getSheet_();\n  var rows = sh.getDataRange().getValues(), hit = 0;\n  for (var i = 1; i < rows.length; i++) {\n    if (String(rows[i][0]) === String(d.no) && String(rows[i][1]) === String(d.year)) { hit = i + 1; break; }\n  }\n  if (d.action === 'delete') { if (hit) sh.deleteRow(hit); return ContentService.createTextOutput('ok'); }\n  var url = hit ? rows[hit - 1][6] : '';\n  if (d.pdf) { try { url = savePdf_(d); } catch (err) { url = 'บันทึกไฟล์ไม่สำเร็จ: ' + err; } }\n  var row = [d.no, d.year, d.subject, d.signer, d.orderDate, d.at, url || ''];\n  if (hit) sh.getRange(hit, 1, 1, row.length).setValues([row]); else sh.appendRow(row);\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet() {\n  var v = getSheet_().getDataRange().getValues();\n  return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// รันฟังก์ชันนี้หนึ่งครั้งเพื่อขออนุญาตเข้าถึงสเปรดชีตและ Google Drive\nfunction authorize() {\n  SpreadsheetApp.getActiveSpreadsheet().getName();\n  DriveApp.getRootFolder().getName();\n}\n";
 var GS_MANIFEST="{\n  \"timeZone\": \"Asia/Bangkok\",\n  \"exceptionLogging\": \"STACKDRIVER\",\n  \"runtimeVersion\": \"V8\",\n  \"oauthScopes\": [\n    \"https://www.googleapis.com/auth/spreadsheets.currentonly\"\n  ],\n  \"webapp\": {\n    \"executeAs\": \"USER_DEPLOYING\",\n    \"access\": \"ANYONE_ANONYMOUS\"\n  }\n}";
 var G_K='bkc_gsheet';
 function gCfg(){var c=ls.get(G_K,null);return c&&typeof c.u==='string'?c:null}
@@ -2751,19 +2751,20 @@ $('gwMake').addEventListener('click',function(){
   if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u)){toast('URL ต้องขึ้นต้น https://script.google.com/ และลงท้าย /exec');return}
   ls.set(G_K,{u:u});$('gwOut').textContent='เชื่อมต่อแล้ว รหัสแชร์ให้เพื่อนครู: '+gCode(u);gCopy(gCode(u),'เชื่อมต่อแล้ว และคัดลอกรหัสแชร์ให้เพื่อนครูแล้ว');gRender();
 });
-function sheetVerify(c,d,del){
+function sheetVerify(c,d,del,wantPdf){
   var no=String(d.no),yr=String(d.year);
   setTimeout(function(){
     fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
-      var has=Array.isArray(v)&&v.slice(1).some(function(r){return String(r[0])===no&&String(r[1])===yr});
+      var row=Array.isArray(v)?v.slice(1).find(function(r){return String(r[0])===no&&String(r[1])===yr}):null,has=!!row;
+      if(has&&!del&&row[6]&&/^https?:/.test(String(row[6]))&&dbh&&d.id)dbh.doc('orders/'+d.id).update({pdfUrl:String(row[6])});
       if(del)toast(has?'ลบในทะเบียนแล้ว แต่แถวเลขที่ '+toThai(no)+' ยังอยู่ใน Google Sheets — ให้อัปเดตโค้ด Apps Script ตามไฟล์ appscript.gs แล้ว Deploy ใหม่':'ลบแถวเลขที่ '+toThai(no)+' ใน Google Sheets แล้ว');
-      else toast(has?'ยืนยันแล้ว: เลขที่ '+toThai(no+'/'+yr)+' อยู่ใน Google Sheets':'ส่งแล้ว แต่ไม่พบเลขที่ '+toThai(no)+' ใน Google Sheets — ตรวจว่า Deploy สคริปต์เวอร์ชันล่าสุดและตั้งค่าผู้เข้าถึงเป็น "ทุกคน"');
+      else toast(has?'ยืนยันแล้ว: เลขที่ '+toThai(no+'/'+yr)+' อยู่ใน Google Sheets'+(wantPdf?(row[6]&&/^https?:/.test(String(row[6]))?' พร้อมไฟล์ PDF ใน Google Drive':' แต่ไฟล์ PDF ยังไม่ถูกบันทึก (อัปเดตโค้ด Apps Script และกดอนุญาต Drive)'):''):'ส่งแล้ว แต่ไม่พบเลขที่ '+toThai(no)+' ใน Google Sheets — ตรวจว่า Deploy สคริปต์เวอร์ชันล่าสุดและตั้งค่าผู้เข้าถึงเป็น "ทุกคน"');
     }).catch(function(){toast((del?'ส่งคำสั่งลบ':'ส่งทะเบียน')+'ไป Google Sheets แล้ว แต่ตรวจยืนยันไม่ได้ — เปิดชีตดูอีกครั้ง')});
   },1800);
 }
-function sheetPush(d,del){
+function sheetPush(d,del,pdf){
   var c=gCfg();if(!c)return;
-  try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:d.no,year:d.year,subject:d.subject,signer:d.signer,orderDate:d.orderDate,at:d.updatedAt,action:del?'delete':'save'})}).then(function(){if(STANDALONE)sheetVerify(c,d,del)},function(){if(STANDALONE)toast('ส่งไป Google Sheets ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือลิงก์ที่เชื่อมต่อ')})}catch(e){}
+  try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:d.no,year:d.year,subject:d.subject,signer:d.signer,orderDate:d.orderDate,at:d.updatedAt,action:del?'delete':'save',pdf:pdf||undefined})}).then(function(){if(STANDALONE)sheetVerify(c,d,del,!!pdf)},function(){if(STANDALONE)toast('ส่งไป Google Sheets ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือลิงก์ที่เชื่อมต่อ')})}catch(e){}
 }
 gRender();
 if(STANDALONE){var eb=$('expBanner');if(eb)eb.hidden=true}
@@ -3126,7 +3127,7 @@ function renderReg(){
     var c3=el('td','pick sj',o.subject||'(ไม่ระบุเรื่อง)');c3.addEventListener('click',function(){openFromReg(o)});
     var c4=el('td',null,o.signer||'');
     var c5=el('td');
-    if(o.pdfId){var a=el('a','pdfic');a.href='/_blob/'+o.pdfId;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','เปิดไฟล์ PDF');a.innerHTML='<svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 1h15l8 8v22a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#e5342d"/><path d="M19 1l8 8h-6a2 2 0 0 1-2-2z" fill="#f4908b"/><text x="14" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial,sans-serif">PDF</text></svg>';c5.append(a)}else c5.textContent='-';
+    if(o.pdfId||o.pdfUrl){var a=el('a','pdfic');a.href=o.pdfUrl||('/_blob/'+o.pdfId);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','เปิดไฟล์ PDF');a.innerHTML='<svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 1h15l8 8v22a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#e5342d"/><path d="M19 1l8 8h-6a2 2 0 0 1-2-2z" fill="#f4908b"/><text x="14" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial,sans-serif">PDF</text></svg>';c5.append(a)}else c5.textContent='-';
     var c6=el('td','acts');
     var op=el('button','btn small','แก้ไข');op.type='button';
     op.addEventListener('click',function(){openFromReg(o)});
@@ -3188,7 +3189,8 @@ async function registerOrder(){
   var dup=regList.find(function(o){return o.noNum===parseInt(noS,10)&&String(o.year)===yrS&&o.id!==S.regId});
   if(dup){toast('เลขที่ '+toThai(noS+'/'+yrS)+' อยู่ในทะเบียนแล้ว เปลี่ยนเลขที่ หรือเปิดฉบับนั้นจากทะเบียนมาแก้');return}
   toast('กำลังลงทะเบียน...');
-  var blob=STANDALONE?null:await buildPdfBlob();
+  var blob=null,b64='';
+  if(STANDALONE){if(gCfg()){try{blob=await buildPdfBlob();b64=await new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(String(fr.result).split(',')[1]||'')};fr.onerror=no;fr.readAsDataURL(blob)})}catch(e){b64='';toast('สร้างไฟล์ PDF ไม่สำเร็จ ลงทะเบียนข้อมูลอย่างเดียว')}}blob=null}else blob=await buildPdfBlob();
   var as=await capUse('assets'),up=null,upErr='';
   if(as){try{up=await as.upload(blob,{type:'application/pdf'})}catch(e){upErr=(e&&e.code)||'error'}}
   else upErr='noassets';
@@ -3208,7 +3210,7 @@ async function registerOrder(){
     createdAt:(old&&old.createdAt)||now,updatedAt:now
   };
   await dbh.doc('orders/'+id).set(data);
-  sheetPush(data);
+  data.id=id;sheetPush(data,false,b64);
   S.regId=id;persist();
   if(up&&old&&old.pdfId&&old.pdfId!==up.id&&as)as.delete(old.pdfId).catch(function(){});
   if(STANDALONE){toast('ลงทะเบียนแล้ว (เก็บในเครื่องนี้ และส่งไป Google Sheets ถ้าเชื่อมต่อไว้)');return}
@@ -3225,6 +3227,20 @@ $('regCsv').addEventListener('click',function(){
   });
   saveFile('ทะเบียนคำสั่ง.csv',new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}),'บันทึกทะเบียนเป็น CSV แล้ว');
 });
+$('regSync').addEventListener('click',function(){
+  var c=gCfg();if(!c){toast('ยังไม่ได้เชื่อมต่อ Google Sheets (ไปที่ ตั้งค่า)');return}
+  var rows=regList.slice().sort(function(a,b){return (a.year-b.year)||(a.noNum-b.noNum)});
+  if(!rows.length){toast('ไม่มีรายการในทะเบียน');return}
+  var i=0;
+  (function next(){
+    if(i>=rows.length){setTimeout(function(){fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+      var miss=rows.filter(function(o){return !v.slice(1).some(function(r){return String(r[0])===String(o.no)&&String(r[1])===String(o.year)})}).length;
+      toast(miss?'ส่งแล้ว แต่ยังขาด '+toThai(miss)+' รายการ ตรวจสอบโค้ด Apps Script':'ส่งครบ '+toThai(rows.length)+' รายการแล้ว ตรวจในชีตได้เลย');
+    }).catch(function(){toast('ส่งครบแล้ว แต่ตรวจยืนยันไม่ได้ เปิดชีตดู')})},2500);return}
+    var o=rows[i++];toast('กำลังส่ง '+toThai(i)+'/'+toThai(rows.length)+'...');
+    try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:o.no,year:o.year,subject:o.subject,signer:o.signer,orderDate:o.orderDate,at:o.updatedAt,action:'save'})}).then(function(){setTimeout(next,700)},function(){toast('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ต')})}catch(e){}
+  })();
+});
 function mkLocalDb(){
   var K='bkc_reg_local',subs=[];
   function rd(){var o=ls.get(K,{});return o&&typeof o==='object'?o:{}}
@@ -3234,6 +3250,7 @@ function mkLocalDb(){
       set:function(d){var o=rd(),c=JSON.parse(JSON.stringify(d));o[id]=c;
         if(!ls.set(K,o)){delete c.state;if(!ls.set(K,o))return Promise.reject(new Error('full'))}
         emit();return Promise.resolve()},
+      update:function(d){var o=rd();if(!o[id])return Promise.resolve();Object.assign(o[id],d);ls.set(K,o);emit();return Promise.resolve()},
       delete:function(){var o=rd();delete o[id];ls.set(K,o);emit();return Promise.resolve()}
     }},
     collection:function(){return {onSnapshot:function(ok){subs.push(ok);emit()}}}
