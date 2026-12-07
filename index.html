@@ -366,6 +366,8 @@ body{padding-bottom:70px}
   .mainnav .bgrp .btn{min-height:0;padding:8px 16px}
   .bar.empty{display:none}
 }
+.colchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.colchip{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}.colchip button{font:inherit;border:0;background:none;color:var(--ink);cursor:pointer;padding:6px 12px;min-height:36px}.colchip .colgo{font-weight:500}.colchip .colx{color:var(--muted);padding:6px 10px;border-left:1px solid var(--line)}.colchip .colgo:hover{background:var(--soft)}
+.gline{flex:1 1 100%;margin-top:6px;font-size:13px;color:#a15c00}
 .swarn{flex:1 1 100%;margin-top:8px;padding:8px 12px;border-radius:8px;background:#fff3cd;color:#664d03;font-size:13px;line-height:1.5}
 .regtbl{min-width:640px}
 .regtbl td{white-space:nowrap;vertical-align:middle;padding:8px 12px}
@@ -618,6 +620,11 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
           <div class="tchips" id="tchips" role="group" aria-labelledby="tplLb"><button type="button" class="tchip" data-t="committee" aria-pressed="false"><span class="te" aria-hidden="true">👥</span><span class="tt">แต่งตั้งคณะกรรมการ</span></button><button type="button" class="tchip" data-t="duty" aria-pressed="false"><span class="te" aria-hidden="true">📋</span><span class="tt">มอบหมายหน้าที่ครูและบุคลากร</span></button><button type="button" class="tchip" data-t="travel" aria-pressed="false"><span class="te" aria-hidden="true">🚌</span><span class="tt">ให้ไปราชการ</span></button><button type="button" class="tchip" data-t="janitor" aria-pressed="false"><span class="te" aria-hidden="true">🧹</span><span class="tt">มอบหมายหน้าที่นักการภารโรง</span></button><button type="button" class="tchip" data-t="inspect" aria-pressed="false"><span class="te" aria-hidden="true">🔍</span><span class="tt">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</span></button><button type="button" class="tchip" data-t="supply" aria-pressed="false"><span class="te" aria-hidden="true">📦</span><span class="tt">แต่งตั้งเจ้าหน้าที่พัสดุ</span></button><button type="button" class="tchip" data-t="spec" aria-pressed="false"><span class="te" aria-hidden="true">💰</span><span class="tt">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</span></button><button type="button" class="tchip" data-t="finance" aria-pressed="false"><span class="te" aria-hidden="true">🧾</span><span class="tt">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</span></button><button type="button" class="tchip" data-t="lunch" aria-pressed="false"><span class="te" aria-hidden="true">🍚</span><span class="tt">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</span></button><button type="button" class="tchip" data-t="dayduty" aria-pressed="false"><span class="te" aria-hidden="true">📅</span><span class="tt">แต่งตั้งครูเวรประจำวัน</span></button><button type="button" class="tchip" data-t="homeroom" aria-pressed="false"><span class="te" aria-hidden="true">🏫</span><span class="tt">แต่งตั้งครูประจำชั้น</span></button><button type="button" class="tchip" data-t="project" aria-pressed="false"><span class="te" aria-hidden="true">🎯</span><span class="tt">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</span></button><button type="button" class="tchip" data-t="other" aria-pressed="false"><span class="te" aria-hidden="true">✏️</span><span class="tt">อื่น ๆ (เขียนเอง)</span></button></div>
           <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="travel">ให้ไปราชการ</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="other">อื่น ๆ (เขียนเอง)</option></select>
         </div>
+        <div class="f cols" id="colBox">
+          <label>คอลเล็กชั่นของฉัน <small class="muted" id="colHint"></small></label>
+          <div class="colchips" id="colList"></div>
+          <div class="send-row"><input type="text" id="colName" maxlength="60" autocomplete="off" placeholder="ตั้งชื่อ เช่น แต่งตั้งครูเวรประจำวัน" aria-label="ชื่อคอลเล็กชั่น"><button type="button" class="btn" id="colSave">บันทึกคำสั่งนี้เป็นคอลเล็กชั่น</button></div>
+        </div>
         <div class="f"><label for="subject">เรื่อง</label><input type="text" id="subject"></div>
         <div class="f"><label for="reason">เหตุผล / ความเป็นมา</label><textarea id="reason" rows="3"></textarea></div>
         <div class="f">
@@ -722,7 +729,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <div class="gstat" id="gStat"></div>
       <div class="f"><input type="text" id="regQ" placeholder="ค้นหา เลขที่ / เรื่อง / ผู้ลงนาม" aria-label="ค้นหา"></div>
       <div class="f"><select id="regYear" aria-label="ปี พ.ศ."></select></div>
-      <div class="sigbtns"><button type="button" class="btn" id="regRefresh">รีเฟรช</button><button type="button" class="btn" id="regCsv">ส่งออก Excel (CSV)</button><button type="button" class="btn" id="regSync">ส่งทะเบียนทั้งหมดไป Google Sheets</button></div>
+      <div class="sigbtns"><button type="button" class="btn" id="regRefresh">รีเฟรช</button><button type="button" class="btn" id="regCsv">ส่งออก Excel (CSV)</button><button type="button" class="btn" id="regSync">นำเข้าทะเบียนเก่าในเครื่องนี้ไป Google Sheets</button></div>
       <p class="hint" id="regNote"></p>
       <p class="hint swipe" id="regSwipe">ปัดตารางไปทางขวาเพื่อดูข้อมูลที่เหลือ →</p>
       <div class="tblwrap"><table class="regtbl"><thead><tr><th>เลขที่คำสั่ง</th><th>สั่ง ณ วันที่</th><th>เรื่อง</th><th>ผู้ลงนาม</th><th>ไฟล์ PDF</th><th></th></tr></thead><tbody id="regList"></tbody></table></div>
@@ -836,8 +843,8 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         </div>
         <div class="gbox" id="gJoin">
           <b>① ฉันได้รับรหัสหรือลิงก์จากเพื่อนครู</b>
-          <p class="hint">วางรหัสที่ขึ้นต้นด้วย LTR1. ตรงนี้ เครื่องจะเชื่อมต่อให้เอง</p>
-          <div class="send-row"><input id="gCode" type="text" autocomplete="off" spellcheck="false" placeholder="วางรหัส LTR1.… ที่นี่"><button type="button" class="btn" id="gConnect">เชื่อมต่อ</button></div>
+          <p class="hint">วางรหัสที่ขึ้นต้นด้วย LTR2. ตรงนี้ เครื่องจะเชื่อมต่อให้เอง</p>
+          <div class="send-row"><input id="gCode" type="text" autocomplete="off" spellcheck="false" placeholder="วางรหัส LTR2.… ที่นี่"><button type="button" class="btn" id="gConnect">เชื่อมต่อ</button></div>
         </div>
         <div class="gbox" id="gAdmin">
           <b>② ฉันเป็นผู้ดูแล สร้างทะเบียนใหม่ของโรงเรียน</b>
@@ -1153,14 +1160,13 @@ function applyTpl(s,id){
   s.groups=[];
   s.effTo='';
 }
-var sheetRows=[],scriptOld=false;
-function nextNo(year){
+function isRemote(){return !!gCfg()}
+function nextNo(year,skipId){
   var m=0;
-  sheetRows.forEach(function(o){if(String(o.year)===String(year)&&o.no>m)m=o.no});
   regList.forEach(function(o){
-    if(String(o.year)===String(year)&&o.noNum>m)m=o.noNum;
+    if(o.id!==skipId&&String(o.year)===String(year)&&o.noNum>m)m=o.noNum;
   });
-  orders.forEach(function(o){
+  if(!isRemote())orders.forEach(function(o){
     if(String(o.year)===String(year)){var n=parseInt(String(o.no).replace(/[^0-9]/g,''),10);if(n>m)m=n}
   });
   return m+1;
@@ -2045,19 +2051,18 @@ function dpMove(dm){var d=new Date(DP.y,DP.m+dm,1);DP.y=d.getFullYear();DP.m=d.g
 /* ---------- form binding ---------- */
 var FIELDS=['no','year','subject','reason','authority','lead','duties','effFrom','effTo','orderDate','signerName','signerPos'];
 function noDup(n){
-  var y=String(S.year),mine=S.regId&&regList.find(function(o){return o.id===S.regId});
-  if(sheetRows.some(function(o){return String(o.year)===y&&o.no===n&&!(mine&&mine.noNum===n&&String(mine.year)===y)}))return true;
-  return regList.some(function(o){return String(o.year)===y&&o.noNum===n&&o.id!==S.regId})||orders.some(function(o){return String(o.year)===y&&parseInt(String(o.no).replace(/[^0-9]/g,''),10)===n&&o.id!==S.savedId});
+  var y=String(S.year);
+  return regList.some(function(o){return String(o.year)===y&&o.noNum===n&&o.id!==S.regId})||(!isRemote()&&orders.some(function(o){return String(o.year)===y&&parseInt(String(o.no).replace(/[^0-9]/g,''),10)===n&&o.id!==S.savedId}));
 }
 function noUi(){
-  var inp=$('no'),n=parseInt(toAr(S.no||''),10),nx=nextNo(S.year),own=!!(S.regId||S.savedId),w=$('noWarn');
+  var inp=$('no'),n=parseInt(toAr(S.no||''),10),own=!!(S.regId||S.savedId),rem=isRemote()&&!!S.regId,nx=nextNo(S.year,rem?S.regId:null),w=$('noWarn');
   inp.classList.toggle('auto',!!S.noAuto);inp.classList.toggle('man',!S.noAuto);
   $('noAutoBtn').hidden=!!S.noAuto&&!!S.yearAuto;
   $('noMinus').disabled=!isNaN(n)&&n<=1;
-  $('noPlus').disabled=!own&&!isNaN(n)&&n>=nx;
+  $('noPlus').disabled=(!own||rem)&&!isNaN(n)&&n>=nx;
   w.replaceChildren();var msg='',fix=nx;
   if(!S.noAuto&&!isNaN(n)){
-    if(!own&&n>nx)msg='ข้ามเลข! เลขถัดไปตามทะเบียนคือ '+String(nx);
+    if((!own||rem)&&n>nx)msg='ข้ามเลข! เลขถัดไปตามทะเบียนคือ '+String(nx);
     else if(noDup(n))msg='เลขซ้ำ! เลขที่ '+String(n)+' มีในทะเบียนแล้ว เลขถัดไปคือ '+String(nx);
   }
   inp.classList.toggle('bad',!!msg);inp.classList.toggle('ok',!msg&&!isNaN(n)&&n>=1);
@@ -2424,7 +2429,7 @@ $('saveBtn').addEventListener('click',function(){
   toast(ok?'เก็บร่างแล้ว':'เก็บไม่ได้ในเบราว์เซอร์นี้');
 });
 function newOrder(){
-  S=defaults(S.tpl);syncForm();persist();toast('เริ่มคำสั่งใหม่ เลขที่ '+toThai(S.no));
+  var mg=S.margins;S=sanitize(Object.assign(defaults(S.tpl),mg?{margins:mg}:{}));syncForm();persist();toast('เริ่มคำสั่งใหม่ เลขที่ '+toThai(S.no));if(isRemote())rList();
 }
 /* ---------- files: PDF and Word ---------- */
 function fileBase(){return ('คำสั่ง ที่ '+(S.no||'')+'-'+(S.year||'')).replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()}
@@ -2447,7 +2452,7 @@ function guard(fn){
   return function(){
     if(busy)return;busy=true;
     toast('กำลังสร้างไฟล์...');
-    Promise.resolve().then(fn).catch(function(e){
+    Promise.resolve().then(fn).catch(function(e){try{console.error('guard:'+(e&&e.stack||e))}catch(_){}
       toast(e&&e.message==='nolib'?'โหลดตัวสร้างไฟล์ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่':'สร้างไฟล์ไม่สำเร็จ');
     }).then(function(){busy=false});
   };
@@ -2734,65 +2739,142 @@ function smCommit(){
 /* ---------- settings / more / help ---------- */
 function showMod(id,on){$(id).hidden=!on;document.body.style.overflow=on?'hidden':''}
 /* ---------- Google Sheets registry (simulation in artifact) ---------- */
-var GS_CODE="// ทะเบียนคำสั่งโรงเรียน - วางใน Apps Script แล้ว Deploy เป็น Web app\nvar SHEET = 'ทะเบียนคำสั่ง';\nvar FOLDER = 'ทะเบียนคำสั่ง PDF';\nvar HEAD = ['เลขที่', 'พ.ศ.', 'เรื่อง', 'ผู้ลงนาม', 'สั่ง ณ วันที่', 'ลงทะเบียนเมื่อ', 'ไฟล์ PDF'];\nfunction getSheet_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);\n  if (sh.getLastRow() === 0) sh.appendRow(HEAD);\n  else if (!sh.getRange(1, 7).getValue()) sh.getRange(1, 7).setValue(HEAD[6]);\n  return sh;\n}\nfunction savePdf_(d) {\n  var it = DriveApp.getFoldersByName(FOLDER);\n  var folder = it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER);\n  var name = 'คำสั่งที่ ' + d.no + '-' + d.year + '.pdf';\n  var old = folder.getFilesByName(name);\n  while (old.hasNext()) old.next().setTrashed(true);\n  var blob = Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', name);\n  return folder.createFile(blob).getUrl();\n}\nfunction doPost(e) {\n  var d = JSON.parse(e.postData.contents), sh = getSheet_();\n  var rows = sh.getDataRange().getValues(), hit = 0;\n  for (var i = 1; i < rows.length; i++) {\n    if (String(rows[i][0]) === String(d.no) && String(rows[i][1]) === String(d.year)) { hit = i + 1; break; }\n  }\n  if (d.action === 'delete') { if (hit) sh.deleteRow(hit); return ContentService.createTextOutput('ok'); }\n  var url = hit ? rows[hit - 1][6] : '';\n  if (d.pdf) { try { url = savePdf_(d); } catch (err) { url = 'บันทึกไฟล์ไม่สำเร็จ: ' + err; } }\n  var row = [d.no, d.year, d.subject, d.signer, d.orderDate, d.at, url || ''];\n  if (hit) sh.getRange(hit, 1, 1, row.length).setValues([row]); else sh.appendRow(row);\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet() {\n  var v = getSheet_().getDataRange().getValues();\n  return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// รันฟังก์ชันนี้หนึ่งครั้งเพื่อขออนุญาตเข้าถึงสเปรดชีตและ Google Drive\nfunction authorize() {\n  SpreadsheetApp.getActiveSpreadsheet().getName();\n  DriveApp.getRootFolder().getName();\n}\n";
-var GS_MANIFEST="{\n  \"timeZone\": \"Asia/Bangkok\",\n  \"exceptionLogging\": \"STACKDRIVER\",\n  \"runtimeVersion\": \"V8\",\n  \"oauthScopes\": [\n    \"https://www.googleapis.com/auth/spreadsheets.currentonly\"\n  ],\n  \"webapp\": {\n    \"executeAs\": \"USER_DEPLOYING\",\n    \"access\": \"ANYONE_ANONYMOUS\"\n  }\n}";
+var GS_CODE="/* ทะเบียนคำสั่งโรงเรียน - Google Apps Script\n   วางในโปรเจกต์ Apps Script ที่ผูกกับ Google Sheets แล้ว Deploy เป็น Web app\n   (Execute as: Me / Who has access: Anyone)\n   แนะนำ: คัดลอกโค้ดจากปุ่ม \"คัดลอกโค้ด\" ในตัวช่วยของแอป เพราะแอปจะใส่รหัสลับให้ตรงกันโดยอัตโนมัติ */\nvar TOKEN = \"เปลี่ยนเป็นรหัสลับของคุณ\";\nvar SHEET = \"ทะเบียนคำสั่ง (ระบบ)\";\nvar STSHEET = \"ข้อมูลคำสั่ง\";\nvar COLSHEET = \"คอลเล็กชั่น\";\nvar FOLDER = \"ไฟล์คำสั่ง\";   // โฟลเดอร์เก็บ PDF (สร้างให้เองข้างไฟล์ชีตนี้)\nvar HEAD = [\"เลขที่\", \"ปี พ.ศ.\", \"เรื่อง\", \"ผู้ลงนาม\", \"สั่ง ณ วันที่\", \"มีผลตั้งแต่\", \"ถึงวันที่\", \"บันทึกเมื่อ\", \"รหัส\", \"ไฟล์ PDF\", \"เปิด PDF\"];\nvar CHUNK = 40000, MAXCH = 12;\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(SHEET);\n  if (!s) s = ss.insertSheet(SHEET);\n  if (s.getLastRow() === 0) {\n    s.appendRow(HEAD); s.setFrozenRows(1);\n    s.getRange(1, 1, 1, HEAD.length).setFontWeight(\"bold\").setBackground(\"#e3eaff\");\n    s.getRange(\"E:I\").setNumberFormat(\"@\"); s.setColumnWidth(3, 360); s.setColumnWidth(4, 200);\n  }\n  return s;\n}\nfunction stSh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(STSHEET);\n  if (!s) { s = ss.insertSheet(STSHEET); s.appendRow([\"รหัส\", \"ข้อมูล (JSON แบ่งเป็นช่วง)\"]); s.getRange(\"A:A\").setNumberFormat(\"@\"); }\n  return s;\n}\nfunction colSh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(COLSHEET);\n  if (!s) {\n    s = ss.insertSheet(COLSHEET); s.appendRow([\"รหัส\", \"ชื่อรายการ\", \"เวลาแก้ไข\", \"ข้อมูล (JSON)\"]);\n    s.setFrozenRows(1); s.getRange(\"A1:D1\").setFontWeight(\"bold\").setBackground(\"#e3eaff\");\n    s.getRange(\"A:A\").setNumberFormat(\"@\"); s.setColumnWidth(2, 260);\n  }\n  return s;\n}\nfunction link_(s, row, url) {\n  var c = s.getRange(row, 11);\n  if (url) c.setRichTextValue(SpreadsheetApp.newRichTextValue().setText(\"เปิด PDF\").setLinkUrl(String(url)).build());\n  else c.clearContent();\n}\nfunction folder_() {\n  var f = DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId()), ps = f.getParents();\n  var parent = ps.hasNext() ? ps.next() : DriveApp.getRootFolder();\n  var it = parent.getFoldersByName(FOLDER);\n  return it.hasNext() ? it.next() : parent.createFolder(FOLDER);\n}\nfunction safe_(t) { return String(t || \"\").replace(/[\\\\\\/:*?\"<>|\\r\\n\\t]+/g, \"-\").replace(/\\s+/g, \" \").trim().slice(0, 120) || \"คำสั่ง\"; }\nfunction savePdf_(b64, name) {\n  var blob = Utilities.newBlob(Utilities.base64Decode(b64), \"application/pdf\", name);\n  return folder_().createFile(blob).getUrl();\n}\nfunction trashFile_(url) {\n  try { var m = /\\/d\\/([^\\/]+)/.exec(String(url || \"\")); if (m) DriveApp.getFileById(m[1]).setTrashed(true); } catch (_) {}\n}\nfunction out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\nfunction rows_(s) {\n  var n = s.getLastRow() - 1; if (n < 1) return [];\n  return s.getRange(2, 1, n, 10).getValues().map(function (r, i) {\n    return { row: i + 2, no: Number(r[0]) || 0, year: Number(r[1]) || 0, subject: String(r[2]), signer: String(r[3]), orderDate: String(r[4]),\n      effFrom: String(r[5]), effTo: String(r[6]), at: String(r[7]), id: String(r[8]), file: String(r[9] || \"\") };\n  });\n}\nfunction strip_(r) { return { no: r.no, year: r.year, subject: r.subject, signer: r.signer, orderDate: r.orderDate, effFrom: r.effFrom, effTo: r.effTo, at: r.at, id: r.id, file: r.file || \"\" }; }\nfunction stFind_(s, id) {\n  var n = s.getLastRow() - 1; if (n < 1) return 0;\n  var v = s.getRange(2, 1, n, 1).getValues();\n  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === String(id)) return i + 2;\n  return 0;\n}\nfunction stSet_(id, json) {\n  var s = stSh_(), r = stFind_(s, id), parts = [], i;\n  for (i = 0; i < json.length && parts.length < MAXCH; i += CHUNK) parts.push(json.substr(i, CHUNK));\n  if (!r) r = s.getLastRow() + 1; else s.getRange(r, 1, 1, MAXCH + 1).clearContent();\n  s.getRange(r, 1, 1, parts.length + 1).setValues([[String(id)].concat(parts)]);\n}\nfunction stGet_(id) {\n  var s = stSh_(), r = stFind_(s, id); if (!r) return \"\";\n  return s.getRange(r, 2, 1, MAXCH).getValues()[0].join(\"\");\n}\nfunction stDel_(id) { var s = stSh_(), r = stFind_(s, id); if (r) s.deleteRow(r); }\nfunction colFind_(s, id) {\n  var n = s.getLastRow() - 1; if (n < 1) return 0;\n  var v = s.getRange(2, 1, n, 1).getValues();\n  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === String(id)) return i + 2;\n  return 0;\n}\nfunction colRows_() {\n  var s = colSh_(), n = s.getLastRow() - 1; if (n < 1) return [];\n  return s.getRange(2, 1, n, 4).getValues().map(function (r) {\n    var d = {}; try { d = JSON.parse(r[3] || \"{}\"); } catch (_) {}\n    return { id: String(r[0]), name: String(r[1]), t: Number(r[2]) || 0, d: d };\n  });\n}\nfunction maxNo_(all, yr, skipId) {\n  var m = 0; all.forEach(function (r) { if (r.year === yr && r.id !== skipId && r.no > m) m = r.no; }); return m;\n}\nfunction used_(all, yr, no, skipId) {\n  for (var i = 0; i < all.length; i++) if (all[i].year === yr && all[i].no === no && all[i].id !== skipId) return true;\n  return false;\n}\nfunction rowVals_(r) { return [r.no, r.year, r.subject, r.signer, r.orderDate, r.effFrom, r.effTo, r.at, r.id, r.file]; }\n\nfunction doGet() { return out_({ ok: true, msg: \"ทะเบียนคำสั่งพร้อมใช้งาน\" }); }\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  try {\n    var q = JSON.parse(e.postData.contents);\n    if (String(TOKEN).length < 8 || String(TOKEN).indexOf(\"เปลี่ยนเป็น\") === 0) return out_({ ok: false, err: \"ยังไม่ได้ตั้งรหัสลับใน Code.gs (บรรทัดที่ TOKEN)\" });\n    if (q.token !== TOKEN) { Utilities.sleep(1500); return out_({ ok: false, err: \"รหัสลับไม่ถูกต้อง\" }); }\n    lock.waitLock(20000);\n    var s = sh_(), all = rows_(s), i;\n    if (q.op === \"ping\") {\n      var dr = true, de = \"\";\n      try { folder_().getId(); } catch (err) { dr = false; de = String(err && err.message || err); }\n      return out_({ ok: true, count: all.length, ver: \"2026-12-07\", drive: dr, driveErr: de });\n    }\n    if (q.op === \"list\") return out_({ ok: true, rows: all.map(strip_) });\n    if (q.op === \"get\") return out_({ ok: true, st: stGet_(q.id) });\n    if (q.op === \"colList\") return out_({ ok: true, rows: colRows_() });\n    if (q.op === \"colSet\") {\n      var cr = q.rec || {}, cs = colSh_(), ci = colFind_(cs, cr.id), cv = [[String(cr.id), String(cr.name || \"\"), Number(cr.t) || 0, JSON.stringify(cr.d || {})]];\n      if (!cr.id) return out_({ ok: false, err: \"ไม่มีรหัสรายการ\" });\n      if (ci) cs.getRange(ci, 1, 1, 4).setValues(cv); else cs.getRange(cs.getLastRow() + 1, 1, 1, 4).setValues(cv);\n      return out_({ ok: true });\n    }\n    if (q.op === \"colDel\") { var cs2 = colSh_(), ci2 = colFind_(cs2, q.id); if (ci2) cs2.deleteRow(ci2); return out_({ ok: true }); }\n    if (q.op === \"add\") {\n      var d = q.rec || {}, yr = Number(d.year) || 0;\n      if (!d.id || !yr) return out_({ ok: false, err: \"ข้อมูลไม่ครบ\" });\n      for (i = 0; i < all.length; i++) if (all[i].id === d.id) return out_({ ok: true, rec: strip_(all[i]), again: true }); // ส่งซ้ำจากการลองใหม่\n      var want = Number(q.want) || 0, mx = maxNo_(all, yr, \"\"), no;\n      if (want) { if (used_(all, yr, want, \"\") || want > mx + 1) return out_({ ok: false, err: \"dup\", next: mx + 1 }); no = want; } else no = mx + 1;\n      var rec = { no: no, year: yr, subject: String(d.subject || \"\"), signer: String(d.signer || \"\"), orderDate: String(d.orderDate || \"\"),\n        effFrom: String(d.effFrom || \"\"), effTo: String(d.effTo || \"\"), at: Utilities.formatDate(new Date(), \"Asia/Bangkok\", \"yyyy-MM-dd HH:mm\"), id: String(d.id), file: \"\" };\n      if (q.pdf) { try { rec.file = savePdf_(q.pdf, safe_(no + \"-\" + yr + \" \" + rec.subject) + \".pdf\"); } catch (fe) { rec.fileErr = String(fe); } }\n      var rw = s.getLastRow() + 1;\n      s.getRange(rw, 1, 1, 10).setValues([rowVals_(rec)]);\n      if (rec.file) link_(s, rw, rec.file);\n      if (q.st) stSet_(rec.id, String(q.st));\n      return out_({ ok: true, rec: rec });\n    }\n    if (q.op === \"update\") {\n      var u = q.rec || {}, yu = Number(u.year) || 0;\n      for (i = 0; i < all.length; i++) if (all[i].id === u.id) {\n        var cur = all[i], wn = Number(q.want) || cur.no, ny = yu || cur.year;\n        if ((wn !== cur.no || ny !== cur.year) && (used_(all, ny, wn, cur.id) || wn > maxNo_(all, ny, cur.id) + 1)) return out_({ ok: false, err: \"dup\", next: maxNo_(all, ny, cur.id) + 1 });\n        cur.no = wn; cur.year = ny; cur.subject = String(u.subject || \"\"); cur.signer = String(u.signer || \"\"); cur.orderDate = String(u.orderDate || \"\");\n        cur.effFrom = String(u.effFrom || \"\"); cur.effTo = String(u.effTo || \"\");\n        cur.at = Utilities.formatDate(new Date(), \"Asia/Bangkok\", \"yyyy-MM-dd HH:mm\");\n        if (q.pdf) { try { var nu = savePdf_(q.pdf, safe_(cur.no + \"-\" + cur.year + \" \" + cur.subject) + \".pdf\"); if (cur.file) trashFile_(cur.file); cur.file = nu; } catch (fe2) { cur.fileErr = String(fe2); } }\n        s.getRange(cur.row, 1, 1, 10).setValues([rowVals_(cur)]);\n        link_(s, cur.row, cur.file);\n        if (q.st) stSet_(cur.id, String(q.st));\n        return out_({ ok: true, rec: strip_(cur), fileErr: cur.fileErr || \"\" });\n      }\n      return out_({ ok: false, err: \"nf\" });\n    }\n    if (q.op === \"delete\") {\n      for (i = 0; i < all.length; i++) if (all[i].id === q.id) { trashFile_(all[i].file); s.deleteRow(all[i].row); stDel_(q.id); return out_({ ok: true }); }\n      return out_({ ok: true, gone: true });\n    }\n    return out_({ ok: false, err: \"คำสั่งไม่ถูกต้อง\" });\n  } catch (err) {\n    return out_({ ok: false, err: String(err) });\n  } finally {\n    try { lock.releaseLock(); } catch (_) {}\n  }\n}\n\n/* รันครั้งเดียวเพื่อขอสิทธิ์ Drive และชีต */\nfunction authorize() {\n  SpreadsheetApp.getActiveSpreadsheet().getName();\n  folder_();\n  Logger.log(\"ให้สิทธิ์เรียบร้อย\");\n}\n";
+var GS_MANIFEST="{\n  \"timeZone\": \"Asia/Bangkok\",\n  \"exceptionLogging\": \"STACKDRIVER\",\n  \"runtimeVersion\": \"V8\",\n  \"oauthScopes\": [\n    \"https://www.googleapis.com/auth/spreadsheets\",\n    \"https://www.googleapis.com/auth/drive\"\n  ],\n  \"webapp\": {\n    \"executeAs\": \"USER_DEPLOYING\",\n    \"access\": \"ANYONE_ANONYMOUS\"\n  }\n}";
 var G_K='bkc_gsheet';
-function gCfg(){var c=ls.get(G_K,null);return c&&typeof c.u==='string'?c:null}
+var SIMCFG={u:'sim://local',t:'simulation',sim:true};
+function gCfg(){if(window.claude&&window.claude.use)return SIMCFG;var c=ls.get(G_K,null);return c&&typeof c.u==='string'&&typeof c.t==='string'&&c.t.length>=8?c:null}
+function gTok(){var t=ls.get('bkc_gtok','');if(typeof t!=='string'||t.length<16){var a=new Uint8Array(18);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(a);t='';for(var i=0;i<a.length;i++)t+='abcdefghijkmnpqrstuvwxyz23456789'[a[i]%32];ls.set('bkc_gtok',t)}return t}
 function b64e(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}
-function gCode(u){return 'LTR1.'+b64e(JSON.stringify({u:u}))}
+function gCode(u,t){return 'LTR2.'+b64e(JSON.stringify({u:u,t:t}))}
 function gRender(){
   var c=gCfg();$('gConnected').hidden=!c;$('gJoin').hidden=!!c;$('gAdmin').hidden=!!c;
-  if(c)$('gUrlShow').textContent=c.u;
+  if(c)$('gUrlShow').textContent=c.sim?'โหมดจำลองในอาร์ติแฟกต์ — ข้อมูลเก็บในเบราว์เซอร์นี้ ไม่ส่งไป Google จริง (ตรรกะเลขที่/ลบ/คอลเล็กชั่น/PDF ทำงานเหมือนของจริง)':c.u;
 }
 function gCopy(txt,ok){
   var done=function(){toast(ok)},fb=function(){var ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast(r?ok:'คัดลอกไม่ได้ ลองเลือกข้อความแล้วคัดลอกเอง')};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
 }
 $('gConnect').addEventListener('click',function(){
-  var t=$('gCode').value.trim(),m=t.match(/LTR1\.([A-Za-z0-9_-]+)/),u='';
-  try{if(m)u=JSON.parse(b64d(m[1])).u;else if(/^https:\/\/script\.google\.com\//.test(t))u=t}catch(e){}
-  if(!u||!/^https:\/\/script\.google\.com\//.test(u)){toast('รหัสไม่ถูกต้อง ลองคัดลอกจากเพื่อนครูอีกครั้ง');return}
-  ls.set(G_K,{u:u});$('gCode').value='';gRender();toast(STANDALONE?'เชื่อมต่อแล้ว':'เชื่อมต่อแล้ว (โหมดจำลองในอาร์ติแฟกต์)');
+  var t=$('gCode').value.trim(),m=t.match(/LTR2\.([A-Za-z0-9_-]+)/),u='',k='';
+  try{if(m){var j=JSON.parse(b64d(m[1]));u=j.u;k=j.t}}catch(e){}
+  if(!u||!k||!/^https:\/\/script\.google\.com\//.test(u)){toast('รหัสไม่ถูกต้อง (ต้องขึ้นต้น LTR2.) ลองคัดลอกจากเพื่อนครูอีกครั้ง');return}
+  ls.set(G_K,{u:u,t:k});$('gCode').value='';gRender();toast(STANDALONE?'เชื่อมต่อแล้ว กำลังโหลดทะเบียน...':'เชื่อมต่อแล้ว (โหมดจำลองในอาร์ติแฟกต์)');if(STANDALONE)setTimeout(function(){location.reload()},1200);
 });
-$('gDisc').addEventListener('click',function(){ls.set(G_K,null);gRender();toast('ยกเลิกการเชื่อมต่อแล้ว')});
-$('gCopyCode').addEventListener('click',function(){var c=gCfg();if(c)gCopy(gCode(c.u),'คัดลอกรหัสแล้ว ส่งให้เพื่อนครูได้เลย')});
+$('gDisc').addEventListener('click',function(){if(gCfg()&&gCfg().sim){ls.set('bkc_sim',null);regList=[];rList();toast('ล้างข้อมูลจำลองแล้ว');return}ls.set(G_K,null);ls.set('bkc_reg_cache',[]);gRender();toast('ยกเลิกการเชื่อมต่อแล้ว (ข้อมูลใน Google Sheets ยังอยู่)');if(STANDALONE)setTimeout(function(){location.reload()},1200)});
+$('gCopyCode').addEventListener('click',function(){var c=gCfg();if(c)gCopy(gCode(c.u,c.t),'คัดลอกรหัสแล้ว ส่งให้เพื่อนครูได้เลย (อย่าโพสต์ในที่สาธารณะ)')});
 $('gWizard').addEventListener('click',function(){showMod('gwMod',true)});
 $('gwDone').addEventListener('click',function(){showMod('gwMod',false)});
-$('gwCopy').addEventListener('click',function(){gCopy(GS_CODE,'คัดลอกโค้ดแล้ว')});
+$('gwCopy').addEventListener('click',function(){gCopy(GS_CODE.replace('เปลี่ยนเป็นรหัสลับของคุณ',gTok()),'คัดลอกโค้ดแล้ว (ใส่รหัสลับให้อัตโนมัติ)')});
 $('gwCopyMf').addEventListener('click',function(){gCopy(GS_MANIFEST,'คัดลอกสิทธิ์แล้ว')});
 document.querySelectorAll('#gwMod .wdone').forEach(function(b){b.addEventListener('click',function(){var st=b.closest('.wstep');st.classList.toggle('done')})});
 $('gwMake').addEventListener('click',function(){
   var u=$('gwUrl').value.trim();
   if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u)){toast('URL ต้องขึ้นต้น https://script.google.com/ และลงท้าย /exec');return}
-  ls.set(G_K,{u:u});$('gwOut').textContent='เชื่อมต่อแล้ว รหัสแชร์ให้เพื่อนครู: '+gCode(u);gCopy(gCode(u),'เชื่อมต่อแล้ว และคัดลอกรหัสแชร์ให้เพื่อนครูแล้ว');gRender();
+  var t=gTok();ls.set(G_K,{u:u,t:t});
+  $('gwOut').textContent='กำลังทดสอบการเชื่อมต่อ...';gRender();
+  if(!STANDALONE){$('gwOut').textContent='เชื่อมต่อแล้ว (โหมดจำลอง) รหัสแชร์: '+gCode(u,t);return}
+  rcall('ping').then(function(j){
+    $('gwOut').textContent='เชื่อมต่อสำเร็จ (ทะเบียนมี '+j.count+' รายการ'+(j.drive?'':' · ยังเข้า Google Drive ไม่ได้ ให้รัน authorize และอนุญาต')+') รหัสแชร์ให้เพื่อนครู: '+gCode(u,t);
+    gCopy(gCode(u,t),'เชื่อมต่อสำเร็จ และคัดลอกรหัสแชร์ให้เพื่อนครูแล้ว');setTimeout(function(){location.reload()},2500);
+  },function(e){ls.set(G_K,null);gRender();$('gwOut').textContent='เชื่อมต่อไม่สำเร็จ: '+e.message+' — ตรวจว่าวางโค้ดจากปุ่ม "คัดลอกโค้ด" ล่าสุด และ Deploy เป็น New version';});
 });
-function sheetLoad(cb){
-  var c=gCfg();if(!c||!STANDALONE){if(cb)cb();return}
-  fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
-    sheetRows=Array.isArray(v)?v.slice(1).map(function(r){return {no:parseInt(r[0],10),year:String(r[1])}}).filter(function(o){return !isNaN(o.no)}):[];
-    scriptOld=Array.isArray(v)&&!!v[0]&&v[0].length<7;try{renderGStat()}catch(e){}
-  }).catch(function(){}).then(function(){
+var regRemoteMsg='';
+function simServer(q){
+  var D=ls.get('bkc_sim',null)||{rows:[],st:{},cols:[]};if(!D.rows)D={rows:[],st:{},cols:[]};
+  var save=function(){if(!ls.set('bkc_sim',D))throw new Error('พื้นที่เก็บข้อมูลจำลองเต็ม')};
+  var mx=function(y,sk){var m=0;D.rows.forEach(function(r){if(r.year==y&&r.id!==sk&&r.no>m)m=r.no});return m};
+  var used=function(y,n,sk){return D.rows.some(function(r){return r.year==y&&r.no==n&&r.id!==sk})};
+  var now=function(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
+  if(q.op==='ping')return {ok:true,count:D.rows.length,drive:true};
+  if(q.op==='list')return {ok:true,rows:D.rows};
+  if(q.op==='get')return {ok:true,st:D.st[q.id]||''};
+  if(q.op==='colList')return {ok:true,rows:D.cols};
+  if(q.op==='colSet'){D.cols=D.cols.filter(function(c){return c.id!==q.rec.id}).concat([q.rec]);save();return {ok:true}}
+  if(q.op==='colDel'){D.cols=D.cols.filter(function(c){return c.id!==q.id});save();return {ok:true}}
+  if(q.op==='add'){
+    var d=q.rec,y=+d.year,ex=D.rows.find(function(r){return r.id===d.id});if(ex)return {ok:true,again:true,rec:ex};
+    var no,want=+q.want||0;if(want){if(used(y,want,'')||want>mx(y,'')+1)return {ok:false,err:'dup',next:mx(y,'')+1};no=want}else no=mx(y,'')+1;
+    var rec={no:no,year:y,subject:d.subject,signer:d.signer,orderDate:d.orderDate,effFrom:d.effFrom,effTo:d.effTo,at:now(),id:d.id,file:q.pdf?'#sim-pdf:'+Math.round(q.pdf.length*0.75/1024):''};
+    D.rows.push(rec);if(q.st)D.st[d.id]=q.st;save();return {ok:true,rec:rec};
+  }
+  if(q.op==='update'){
+    var u=q.rec,c=D.rows.find(function(r){return r.id===u.id});if(!c)return {ok:false,err:'nf'};
+    var yu=+u.year||c.year,wn=+q.want||c.no;
+    if((wn!==c.no||yu!==c.year)&&(used(yu,wn,c.id)||wn>mx(yu,c.id)+1))return {ok:false,err:'dup',next:mx(yu,c.id)+1};
+    c.no=wn;c.year=yu;c.subject=u.subject;c.signer=u.signer;c.orderDate=u.orderDate;c.effFrom=u.effFrom;c.effTo=u.effTo;c.at=now();
+    if(q.pdf)c.file='#sim-pdf:'+Math.round(q.pdf.length*0.75/1024);
+    if(q.st)D.st[c.id]=q.st;save();return {ok:true,rec:c};
+  }
+  if(q.op==='delete'){D.rows=D.rows.filter(function(r){return r.id!==q.id});delete D.st[q.id];save();return {ok:true}}
+  return {ok:false,err:'คำสั่งไม่ถูกต้อง'};
+}
+function rcall(op,body){
+  var c=gCfg();if(!c)return Promise.reject(new Error('ยังไม่ได้เชื่อมต่อ'));
+  if(c.sim)return new Promise(function(ok,no){setTimeout(function(){
+    try{var j=simServer(Object.assign({op:op},body||{}));
+      if(!j.ok){var e=new Error(j.err||'ผิดพลาด');if(j.err==='dup'){e.dup=true;e.next=j.next}if(j.err==='nf')e.nf=true;no(e)}else ok(j)}
+    catch(e){no(e)}},120)});
+  return fetch(c.u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:c.t,op:op},body||{}))})
+    .then(function(r){return r.json()},function(){throw new Error('เชื่อมต่อ Google Sheets ไม่ได้ ตรวจอินเทอร์เน็ต')})
+    .then(function(j){if(!j||!j.ok){var e=new Error((j&&j.err)||'ผิดพลาด');if(j&&j.err==='dup'){e.dup=true;e.next=j.next}if(j&&j.err==='nf')e.nf=true;throw e}return j});
+}
+function mapRow(r){return {id:r.id,no:String(r.no),noNum:r.no,year:String(r.year),subject:r.subject,signer:r.signer,orderDate:r.orderDate,effFrom:r.effFrom,effTo:r.effTo,createdAt:r.at,updatedAt:r.at,pdfUrl:r.file||''}}
+function rList(cb){
+  if(!isRemote()){if(cb)cb();return}
+  rcall('list').then(function(j){
+    regList=j.rows.map(mapRow);regState='ok';regRemoteMsg='';ls.set('bkc_reg_cache',regList);
+  },function(e){
+    regRemoteMsg='⚠ '+e.message+(regList.length?' (แสดงข้อมูลที่เก็บไว้ล่าสุด)':'');regState=regList.length?'ok':'error';
+  }).then(function(){
+    $('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';
     try{if(S.noAuto&&!S.regId&&!S.savedId&&document.activeElement!==$('no')){var o0=S.no;autoNo();if(S.no!==o0){$('no').value=S.no;renderSheet();persist()}}noUi()}catch(e){}
-    if(cb)cb();
+    renderReg();colsLoad();if(cb)cb();
   });
 }
-function sheetVerify(c,d,del,wantPdf){
-  var no=String(d.no),yr=String(d.year);
-  setTimeout(function(){
-    fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
-      sheetRows=Array.isArray(v)?v.slice(1).map(function(r){return {no:parseInt(r[0],10),year:String(r[1])}}).filter(function(o){return !isNaN(o.no)}):sheetRows;
-      scriptOld=Array.isArray(v)&&!!v[0]&&v[0].length<7;try{renderGStat()}catch(e){}
-      var row=Array.isArray(v)?v.slice(1).find(function(r){return String(r[0])===no&&String(r[1])===yr}):null,has=!!row;
-      if(has&&!del&&row[6]&&/^https?:/.test(String(row[6]))&&dbh&&d.id)dbh.doc('orders/'+d.id).update({pdfUrl:String(row[6])});
-      if(del)toast(has?'ลบในทะเบียนแล้ว แต่แถวเลขที่ '+toThai(no)+' ยังอยู่ใน Google Sheets — ให้อัปเดตโค้ด Apps Script ตามไฟล์ appscript.gs แล้ว Deploy ใหม่':'ลบแถวเลขที่ '+toThai(no)+' ใน Google Sheets แล้ว');
-      else toast(has?'ยืนยันแล้ว: เลขที่ '+toThai(no+'/'+yr)+' อยู่ใน Google Sheets'+(wantPdf?(row[6]&&/^https?:/.test(String(row[6]))?' พร้อมไฟล์ PDF ใน Google Drive':' แต่ไฟล์ PDF ยังไม่ถูกบันทึก (อัปเดตโค้ด Apps Script และกดอนุญาต Drive)'):''):'ส่งแล้ว แต่ไม่พบเลขที่ '+toThai(no)+' ใน Google Sheets — ตรวจว่า Deploy สคริปต์เวอร์ชันล่าสุดและตั้งค่าผู้เข้าถึงเป็น "ทุกคน"');
-    }).catch(function(){toast((del?'ส่งคำสั่งลบ':'ส่งทะเบียน')+'ไป Google Sheets แล้ว แต่ตรวจยืนยันไม่ได้ — เปิดชีตดูอีกครั้ง')});
-  },1800);
+function b64of(blob){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(String(fr.result).split(',')[1]||'')};fr.onerror=no;fr.readAsDataURL(blob)})}
+function orderPack(){
+  var used={};
+  S.people.concat.apply(S.people,(S.groups||[]).map(function(g){return g.people})).forEach(function(x){used[x.pid]=1});
+  var roster=P.filter(function(p){return used[p.id]}).map(function(p){return {id:p.id,name:p.name,pos:p.pos||'',kind:p.kind||'other'}});
+  var snap=clone(S);snap.savedId=null;snap.regId=null;
+  return {roster:roster,snap:snap};
 }
-function sheetPush(d,del,pdf,quiet){
-  var c=gCfg();if(!c)return;
-  try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:d.no,year:d.year,subject:d.subject,signer:d.signer,orderDate:d.orderDate,at:d.updatedAt,action:del?'delete':'save',pdf:pdf||undefined})}).then(function(){if(STANDALONE&&!quiet)sheetVerify(c,d,del,!!pdf)},function(){if(STANDALONE)toast('ส่งไป Google Sheets ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือลิงก์ที่เชื่อมต่อ')})}catch(e){}
+async function registerRemote(){
+  var noS=toAr(S.no||'').trim(),yrS=toAr(S.year||'').trim();
+  if(!noS||!yrS||isNaN(parseInt(noS,10))||isNaN(parseInt(yrS,10))){toast('กรอกเลขที่คำสั่งและ พ.ศ. เป็นตัวเลขก่อนลงทะเบียน');return}
+  toast('กำลังลงทะเบียน...');
+  var b64='';
+  try{b64=await b64of(await buildPdfBlob())}catch(e){toast('สร้างไฟล์ PDF ไม่สำเร็จ ลงทะเบียนข้อมูลอย่างเดียว')}
+  var id=S.regId||('r'+Date.now()),old=regList.find(function(o){return o.id===id});
+  var pk=orderPack(),st=JSON.stringify({state:pk.snap,roster:pk.roster,tpl:S.tpl}),stWarn=false;
+  if(st.length>470000){var s2=clone(pk.snap);s2.floats=[];st=JSON.stringify({state:s2,roster:pk.roster,tpl:S.tpl});stWarn=true;if(st.length>470000)st=''}
+  var rec={id:id,year:yrS,subject:S.subject||'',signer:S.signerName||'',orderDate:S.orderDate||'',effFrom:S.effFrom||'',effTo:S.effTo||''};
+  var body={rec:rec,pdf:b64||undefined,st:st||undefined,want:S.noAuto&&!old?undefined:parseInt(noS,10)},res;
+  try{
+    try{res=await rcall(old?'update':'add',body)}
+    catch(e){if(old&&e.nf)res=await rcall('add',body);else throw e}
+  }catch(e){
+    if(e.dup){S.no=String(e.next);S.noAuto=true;S.regId=old?S.regId:null;$('no').value=S.no;noUi();renderSheet();persist();rList();toast('เลขที่ '+toThai(noS)+' ใช้ไม่ได้ (ซ้ำกับรายการอื่นหรือข้ามเลข) เปลี่ยนเป็น '+toThai(String(e.next))+' แล้ว กด "ลงทะเบียน" อีกครั้ง');return}
+    toast('ลงทะเบียนไม่สำเร็จ: '+e.message);return;
+  }
+  var r=res.rec;S.regId=id;S.no=String(r.no);S.year=String(r.year);$('no').value=S.no;noUi();renderSheet();persist();
+  rList();
+  toast('ลงทะเบียนเลขที่ '+toThai(r.no+'/'+r.year)+' แล้ว'+(r.file?' พร้อมไฟล์ PDF ใน Google Drive':(b64?' แต่เก็บไฟล์ PDF ไม่สำเร็จ (ตรวจสิทธิ์ Drive ของสคริปต์)':''))+(stWarn?' (ข้ามรูปที่แทรกเพราะข้อมูลใหญ่)':''));
+}
+function migrateLocal(){
+  if(!isRemote()){toast('ยังไม่ได้เชื่อมต่อ Google Sheets');return}
+  var loc=ls.get('bkc_reg_local',{})||{},ids=Object.keys(loc).filter(function(id){return !regList.some(function(o){return o.id===id})});
+  if(!ids.length){toast('ไม่มีทะเบียนเก่าในเครื่องนี้ที่ต้องนำเข้า');return}
+  ids.sort(function(a,b){return (loc[a].year-loc[b].year)||((loc[a].noNum||0)-(loc[b].noNum||0))});
+  var k=0,bad=0;
+  (function next(){
+    if(k>=ids.length){rList(function(){toast('นำเข้าแล้ว '+toThai(ids.length-bad)+' รายการ'+(bad?' ไม่สำเร็จ '+toThai(bad):''))});return}
+    var o=loc[ids[k++]];toast('กำลังนำเข้า '+toThai(k)+'/'+toThai(ids.length)+'...');
+    var st=o.state?JSON.stringify({state:o.state,roster:o.roster||[],tpl:o.tpl}):'';
+    rcall('add',{rec:{id:ids[k-1],year:o.year,subject:o.subject,signer:o.signer,orderDate:o.orderDate,effFrom:o.effFrom,effTo:o.effTo},want:o.noNum||parseInt(o.no,10)||undefined,st:st.length<470000?st:undefined}).then(next,function(){bad++;next()});
+  })();
 }
 gRender();
 if(STANDALONE){var eb=$('expBanner');if(eb)eb.hidden=true}
@@ -3109,7 +3191,7 @@ $('navIssue').addEventListener('click',function(){showMod('regMod',false);newOrd
 $('navReg').addEventListener('click',function(){nav('registry')});
 $('regClose').addEventListener('click',function(){nav('issue')});
 $('regHelp').addEventListener('click',function(){showMod('helpMod',true)});
-$('regRefresh').addEventListener('click',function(){renderReg();sheetLoad(function(){renderReg();toast('รีเฟรชทะเบียนแล้ว')})});
+$('regRefresh').addEventListener('click',function(){renderReg();rList(function(){renderReg();toast('รีเฟรชทะเบียนแล้ว')})});
 $('regMod').addEventListener('click',function(e){if(e.target===this)nav('issue')});
 
 function regSetNote(){
@@ -3133,6 +3215,7 @@ function regFiltered(){
 }
 function renderReg(){
   regSetNote();
+  try{var lc=ls.get('bkc_reg_local',{})||{};$('regSync').hidden=!(isRemote()&&Object.keys(lc).some(function(id){return !regList.some(function(o){return o.id===id})}))}catch(e){}
   var sel=$('regYear'),cur=sel.value;
   var years=[];regList.forEach(function(o){if(years.indexOf(String(o.year))<0)years.push(String(o.year))});
   years.sort(function(a,b){return b-a});
@@ -3155,7 +3238,7 @@ function renderReg(){
     var c3=el('td','pick sj',o.subject||'(ไม่ระบุเรื่อง)');c3.addEventListener('click',function(){openFromReg(o)});
     var c4=el('td',null,o.signer||'');
     var c5=el('td');
-    if(o.pdfId||o.pdfUrl){var a=el('a','pdfic');a.href=o.pdfUrl||('/_blob/'+o.pdfId);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','เปิดไฟล์ PDF');a.innerHTML='<svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 1h15l8 8v22a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#e5342d"/><path d="M19 1l8 8h-6a2 2 0 0 1-2-2z" fill="#f4908b"/><text x="14" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial,sans-serif">PDF</text></svg>';c5.append(a)}else c5.textContent='-';
+    if(o.pdfId||o.pdfUrl){var a=el('a','pdfic');var sim=o.pdfUrl&&o.pdfUrl.indexOf('#sim-pdf')===0;a.href=sim?'#':(o.pdfUrl||('/_blob/'+o.pdfId));if(sim)a.addEventListener('click',function(ev){ev.preventDefault();toast('(จำลอง) สร้างไฟล์ PDF สำเร็จ ขนาดประมาณ '+(o.pdfUrl.split(':')[1]||'?')+' KB — ของจริงจะเปิดไฟล์ใน Google Drive')});a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','เปิดไฟล์ PDF');a.innerHTML='<svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 1h15l8 8v22a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#e5342d"/><path d="M19 1l8 8h-6a2 2 0 0 1-2-2z" fill="#f4908b"/><text x="14" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial,sans-serif">PDF</text></svg>';c5.append(a)}else c5.textContent='-';
     var c6=el('td','acts');
     var op=el('button','btn small','แก้ไข');op.type='button';
     op.addEventListener('click',function(){openFromReg(o)});
@@ -3175,16 +3258,25 @@ function renderReg(){
 }
 function renderGStat(){
   var c=gCfg(),box=$('gStat');box.replaceChildren();box.className='gstat '+(c?'on':'off');
-  box.append(el('span',null,c?'เชื่อมต่อทะเบียน Google Sheets แล้ว'+(STANDALONE?'':' (จำลอง)'):'ยังไม่ได้เชื่อมต่อทะเบียน'));
+  box.append(el('span',null,c?'เชื่อมต่อทะเบียน Google Sheets แล้ว'+(STANDALONE?'':' (โหมดจำลองในอาร์ติแฟกต์)'):'ยังไม่ได้เชื่อมต่อทะเบียน (ใช้ทะเบียนในเครื่องนี้)'));
   var b=el('button','btn primary',c?'ตั้งค่าการเชื่อมต่อ':'เชื่อมต่อ / สร้างทะเบียน');b.type='button';
   b.addEventListener('click',function(){showMod('regMod',false);showMod('setMod',true);var g=$('gConnected').hidden?$('gJoin'):$('gConnected');g.scrollIntoView({block:'center'})});
   box.append(b);
-  if(c&&scriptOld){var w=el('div','swarn','⚠ โค้ด Apps Script ที่ Deploy ไว้ยังเป็นเวอร์ชันเก่า: ลบแถวในชีตและแนบไฟล์ PDF ยังใช้ไม่ได้ ให้วางโค้ดจากไฟล์ appscript.gs ใหม่ แล้ว Deploy → Manage deployments → ดินสอ → New version → Deploy');box.append(w)}
+  var st=el('div','gline',c?(regRemoteMsg||''):'');if(c&&regRemoteMsg)box.append(st);
 }
 $('regYear').addEventListener('change',renderReg);
 $('regQ').addEventListener('input',renderReg);
 
 function openFromReg(o){
+  if(!o.state&&isRemote()){
+    toast('กำลังเปิดคำสั่ง...');
+    rcall('get',{id:o.id}).then(function(j){
+      var d=null;try{d=j.st?JSON.parse(j.st):null}catch(e){}
+      if(!d||!d.state){toast('คำสั่งนี้ไม่มีข้อมูลสำหรับแก้ไข (ลงทะเบียนไว้แต่ไม่ได้เก็บข้อมูลฟอร์ม)');return}
+      o.state=d.state;o.roster=d.roster||[];openFromReg(o);
+    },function(e){toast('เปิดไม่ได้: '+e.message)});
+    return;
+  }
   var st=o.state;
   if(!st){toast('คำสั่งนี้ไม่มีข้อมูลสำหรับแก้ไข');return}
   (o.roster||[]).forEach(function(r){
@@ -3197,13 +3289,22 @@ function openFromReg(o){
 }
 var delAsk={};
 function delReg(o){
+  if(isRemote()){
+    rcall('delete',{id:o.id}).then(function(){
+      delete delAsk[o.id];regList=regList.filter(function(r){return r.id!==o.id});
+      if(S.regId===o.id)S.regId=null;
+      if(S.noAuto){autoNo();$('no').value=S.no}
+      noUi();renderSheet();persist();renderReg();rList();
+      toast('ลบออกจากทะเบียนและ Google Sheets แล้ว · เลขถัดไปคือ '+toThai(String(nextNo(S.year))));
+    },function(e){delete delAsk[o.id];renderReg();toast('ลบไม่สำเร็จ: '+e.message)});
+    return;
+  }
   if(!dbh){toast('ลบไม่ได้: ยังไม่ได้เชื่อมต่อฐานข้อมูล');delete delAsk[o.id];renderReg();return}
   dbh.doc('orders/'+o.id).delete().then(function(){
     delete delAsk[o.id];
     regList=regList.filter(function(r){return r.id!==o.id});
     $('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';
     renderReg();
-    sheetPush(o,true);
     if(S.regId===o.id){S.regId=null}
     if(S.noAuto){autoNo();$('no').value=S.no}
     noUi();renderSheet();persist();
@@ -3212,20 +3313,14 @@ function delReg(o){
   },function(e){delete delAsk[o.id];renderReg();toast('ลบไม่สำเร็จ ('+((e&&(e.code||e.message))||'ไม่ทราบสาเหตุ')+')')});
 }
 async function registerOrder(){
+  if(isRemote())return registerRemote();
   if(!dbh){toast('ทะเบียนใช้ได้เมื่อเปิดหน้านี้ใน claude.ai และเข้าสู่ระบบแล้วเท่านั้น');return}
   var noS=toAr(S.no||'').trim(),yrS=toAr(S.year||'').trim();
   if(!noS||!yrS||isNaN(parseInt(noS,10))||isNaN(parseInt(yrS,10))){toast('กรอกเลขที่คำสั่งและ พ.ศ. เป็นตัวเลขก่อนลงทะเบียน');return}
   var dup=regList.find(function(o){return o.noNum===parseInt(noS,10)&&String(o.year)===yrS&&o.id!==S.regId});
   if(dup){toast('เลขที่ '+toThai(noS+'/'+yrS)+' อยู่ในทะเบียนแล้ว เปลี่ยนเลขที่ หรือเปิดฉบับนั้นจากทะเบียนมาแก้');return}
-  if(STANDALONE&&gCfg()){
-    await new Promise(function(ok){sheetLoad(ok)});
-    var oldR=regList.find(function(o){return o.id===S.regId}),nn=parseInt(noS,10);
-    var clash=sheetRows.some(function(o){return o.no===nn&&String(o.year)===yrS&&!(oldR&&oldR.noNum===nn&&String(oldR.year)===yrS)})&&!regList.some(function(o){return o.id!==S.regId&&o.noNum===nn&&String(o.year)===yrS&&false});
-    if(clash){var nx2=nextNo(yrS);S.no=String(nx2);S.noAuto=true;$('no').value=S.no;noUi();renderSheet();persist();toast('เลขที่ '+toThai(noS)+' มีใน Google Sheets แล้ว (อาจลงจากเครื่องหรือหน้าอื่น) เปลี่ยนเป็นเลขถัดไป '+toThai(String(nx2))+' แล้ว กด "ลงทะเบียน" อีกครั้ง');return}
-  }
   toast('กำลังลงทะเบียน...');
-  var blob=null,b64='';
-  if(STANDALONE){if(gCfg()){try{blob=await buildPdfBlob();b64=await new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(String(fr.result).split(',')[1]||'')};fr.onerror=no;fr.readAsDataURL(blob)})}catch(e){b64='';toast('สร้างไฟล์ PDF ไม่สำเร็จ ลงทะเบียนข้อมูลอย่างเดียว')}}blob=null}else blob=await buildPdfBlob();
+  var blob=STANDALONE?null:await buildPdfBlob();
   var as=await capUse('assets'),up=null,upErr='';
   if(as){try{up=await as.upload(blob,{type:'application/pdf'})}catch(e){upErr=(e&&e.code)||'error'}}
   else upErr='noassets';
@@ -3246,8 +3341,6 @@ async function registerOrder(){
   };
   await dbh.doc('orders/'+id).set(data);
   data.id=id;
-  if(old&&(String(old.no)!==noS||String(old.year)!==yrS)){sheetPush(old,true,null,true);setTimeout(function(){sheetPush(data,false,b64)},1000)}
-  else sheetPush(data,false,b64);
   S.regId=id;persist();
   if(up&&old&&old.pdfId&&old.pdfId!==up.id&&as)as.delete(old.pdfId).catch(function(){});
   if(STANDALONE){toast('ลงทะเบียนแล้ว (เก็บในเครื่องนี้ และส่งไป Google Sheets ถ้าเชื่อมต่อไว้)');return}
@@ -3260,24 +3353,52 @@ $('regCsv').addEventListener('click',function(){
   var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
   var lines=[['เลขที่','ปี พ.ศ.','เรื่อง','วันที่สั่ง','มีผลตั้งแต่','ถึงวันที่','ผู้ลงนาม','มีไฟล์ PDF','ลงทะเบียนเมื่อ'].map(q).join(',')];
   rows.slice().reverse().forEach(function(o){
-    lines.push([o.no,o.year,o.subject,o.orderDate,o.effFrom,o.effTo,o.signer,o.pdfId?'มี':'ไม่มี',o.createdAt].map(q).join(','));
+    lines.push([o.no,o.year,o.subject,o.orderDate,o.effFrom,o.effTo,o.signer,(o.pdfId||o.pdfUrl)?'มี':'ไม่มี',o.createdAt].map(q).join(','));
   });
   saveFile('ทะเบียนคำสั่ง.csv',new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}),'บันทึกทะเบียนเป็น CSV แล้ว');
 });
-$('regSync').addEventListener('click',function(){
-  var c=gCfg();if(!c){toast('ยังไม่ได้เชื่อมต่อ Google Sheets (ไปที่ ตั้งค่า)');return}
-  var rows=regList.slice().sort(function(a,b){return (a.year-b.year)||(a.noNum-b.noNum)});
-  if(!rows.length){toast('ไม่มีรายการในทะเบียน');return}
-  var i=0;
-  (function next(){
-    if(i>=rows.length){setTimeout(function(){fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
-      var miss=rows.filter(function(o){return !v.slice(1).some(function(r){return String(r[0])===String(o.no)&&String(r[1])===String(o.year)})}).length;
-      toast(miss?'ส่งแล้ว แต่ยังขาด '+toThai(miss)+' รายการ ตรวจสอบโค้ด Apps Script':'ส่งครบ '+toThai(rows.length)+' รายการแล้ว ตรวจในชีตได้เลย');
-    }).catch(function(){toast('ส่งครบแล้ว แต่ตรวจยืนยันไม่ได้ เปิดชีตดู')})},2500);return}
-    var o=rows[i++];toast('กำลังส่ง '+toThai(i)+'/'+toThai(rows.length)+'...');
-    try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:o.no,year:o.year,subject:o.subject,signer:o.signer,orderDate:o.orderDate,at:o.updatedAt,action:'save'})}).then(function(){setTimeout(next,700)},function(){toast('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ต')})}catch(e){}
-  })();
-});
+$('regSync').addEventListener('click',migrateLocal);
+var cols=[],colAsk={};
+function colsLoad(){
+  if(isRemote()){rcall('colList').then(function(j){cols=j.rows||[];ls.set('bkc_cols_cache',cols);renderCols()},function(){cols=ls.get('bkc_cols_cache',[])||[];renderCols()})}
+  else{cols=ls.get('bkc_cols',[])||[];renderCols()}
+}
+function renderCols(){
+  var box=$('colList');if(!box)return;box.replaceChildren();
+  $('colHint').textContent=cols.length?'(กดชื่อเพื่อใช้เป็นคำสั่งใหม่)':'(ยังไม่มี — กรอกคำสั่งที่ใช้บ่อยแล้วกดบันทึกด้านล่าง)';
+  cols.slice().sort(function(a,b){return (b.t||0)-(a.t||0)}).forEach(function(c){
+    var w=el('span','colchip'),go=el('button','colgo',c.name||'(ไม่มีชื่อ)'),x=el('button','colx',colAsk[c.id]?'ลบ?':'✕');
+    go.type='button';x.type='button';x.setAttribute('aria-label','ลบคอลเล็กชั่น '+(c.name||''));
+    go.addEventListener('click',function(){colUse(c)});
+    x.addEventListener('click',function(){if(!colAsk[c.id]){colAsk[c.id]=1;renderCols();setTimeout(function(){delete colAsk[c.id];renderCols()},3000);return}delete colAsk[c.id];colDel(c)});
+    w.append(go,x);box.append(w);
+  });
+}
+function colSave(){
+  var name=$('colName').value.trim();if(!name){toast('ตั้งชื่อคอลเล็กชั่นก่อน');$('colName').focus();return}
+  var pk=orderPack();pk.snap.floats=[];pk.snap.groups=pk.snap.groups||[];
+  var d={state:pk.snap,roster:pk.roster};
+  if(JSON.stringify(d).length>45000){toast('ข้อมูลคำสั่งนี้ใหญ่เกินไปสำหรับคอลเล็กชั่น ลองตัดข้อความหรือรายชื่อที่ยาวมาก');return}
+  var ex=cols.find(function(c){return c.name===name}),rec={id:ex?ex.id:'c'+Date.now(),name:name,t:Date.now(),d:d};
+  if(isRemote()){rcall('colSet',{rec:rec}).then(function(){$('colName').value='';colsLoad();toast('บันทึกคอลเล็กชั่น "'+name+'" ใน Google Sheets แล้ว')},function(e){toast('บันทึกไม่สำเร็จ: '+e.message)});return}
+  cols=cols.filter(function(c){return c.id!==rec.id}).concat([rec]);
+  if(!ls.set('bkc_cols',cols)){toast('พื้นที่ในเครื่องเต็ม บันทึกไม่ได้');return}
+  $('colName').value='';renderCols();toast('บันทึกคอลเล็กชั่น "'+name+'" แล้ว (เก็บในเครื่องนี้)');
+}
+function colUse(c){
+  var d=c.d||{};if(!d.state){toast('คอลเล็กชั่นนี้ไม่มีข้อมูล');return}
+  (d.roster||[]).forEach(function(r){if(!P.some(function(p){return p.id===r.id}))P.push({id:r.id,name:r.name,pos:r.pos||'',kind:r.kind||'other'})});
+  ls.set('bkc_people',P);
+  var n=new Date(),iso=n.getFullYear()+'-'+pad2(n.getMonth()+1)+'-'+pad2(n.getDate());
+  S=sanitize(clone(d.state));S.regId=null;S.savedId=null;S.noAuto=true;S.yearAuto=true;S.orderDate=iso;S.effFrom=iso;
+  syncForm();persist();toast('ใช้คอลเล็กชั่น "'+c.name+'" แล้ว เลขที่ '+toThai(S.no));
+}
+function colDel(c){
+  if(isRemote()){rcall('colDel',{id:c.id}).then(function(){colsLoad();toast('ลบคอลเล็กชั่นแล้ว')},function(e){toast('ลบไม่สำเร็จ: '+e.message)});return}
+  cols=cols.filter(function(x){return x.id!==c.id});ls.set('bkc_cols',cols);renderCols();toast('ลบคอลเล็กชั่นแล้ว');
+}
+$('colSave').addEventListener('click',colSave);
+colsLoad();
 function mkLocalDb(){
   var K='bkc_reg_local',subs=[];
   function rd(){var o=ls.get(K,{});return o&&typeof o==='object'?o:{}}
@@ -3294,6 +3415,13 @@ function mkLocalDb(){
   };
 }
 function startRegistry(){
+  if(isRemote()){
+    if(!STANDALONE)capUse('db').then(function(d){if(d)cloudLoad(d)});
+    dbh={remote:true};regList=ls.get('bkc_reg_cache',[])||[];regState=regList.length?'ok':'loading';renderReg();rList();
+    setInterval(function(){if(!document.hidden&&isRemote()&&$('regMod').hidden)rList()},90000);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&isRemote())rList()});
+    return;
+  }
   (STANDALONE?Promise.resolve(mkLocalDb()):capUse('db')).then(function(d){
     if(!d){regState='nodb';renderReg();return}
     dbh=d;
@@ -3321,7 +3449,6 @@ loadFonts();
   place();
 })();
 startRegistry();
-sheetLoad();
 if(location.hash==='#registry')nav('registry');
 })();
 </script>
