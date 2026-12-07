@@ -1140,8 +1140,10 @@ function applyTpl(s,id){
   s.groups=[];
   s.effTo='';
 }
+var sheetRows=[];
 function nextNo(year){
   var m=0;
+  sheetRows.forEach(function(o){if(String(o.year)===String(year)&&o.no>m)m=o.no});
   regList.forEach(function(o){
     if(String(o.year)===String(year)&&o.noNum>m)m=o.noNum;
   });
@@ -2030,7 +2032,8 @@ function dpMove(dm){var d=new Date(DP.y,DP.m+dm,1);DP.y=d.getFullYear();DP.m=d.g
 /* ---------- form binding ---------- */
 var FIELDS=['no','year','subject','reason','authority','lead','duties','effFrom','effTo','orderDate','signerName','signerPos'];
 function noDup(n){
-  var y=String(S.year);
+  var y=String(S.year),mine=S.regId&&regList.find(function(o){return o.id===S.regId});
+  if(sheetRows.some(function(o){return String(o.year)===y&&o.no===n&&!(mine&&mine.noNum===n&&String(mine.year)===y)}))return true;
   return regList.some(function(o){return String(o.year)===y&&o.noNum===n&&o.id!==S.regId})||orders.some(function(o){return String(o.year)===y&&parseInt(String(o.no).replace(/[^0-9]/g,''),10)===n&&o.id!==S.savedId});
 }
 function noUi(){
@@ -2751,10 +2754,20 @@ $('gwMake').addEventListener('click',function(){
   if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u)){toast('URL ต้องขึ้นต้น https://script.google.com/ และลงท้าย /exec');return}
   ls.set(G_K,{u:u});$('gwOut').textContent='เชื่อมต่อแล้ว รหัสแชร์ให้เพื่อนครู: '+gCode(u);gCopy(gCode(u),'เชื่อมต่อแล้ว และคัดลอกรหัสแชร์ให้เพื่อนครูแล้ว');gRender();
 });
+function sheetLoad(cb){
+  var c=gCfg();if(!c||!STANDALONE){if(cb)cb();return}
+  fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+    sheetRows=Array.isArray(v)?v.slice(1).map(function(r){return {no:parseInt(r[0],10),year:String(r[1])}}).filter(function(o){return !isNaN(o.no)}):[];
+  }).catch(function(){}).then(function(){
+    try{if(S.noAuto&&!S.regId&&!S.savedId&&document.activeElement!==$('no')){var o0=S.no;autoNo();if(S.no!==o0){$('no').value=S.no;renderSheet();persist()}}noUi()}catch(e){}
+    if(cb)cb();
+  });
+}
 function sheetVerify(c,d,del,wantPdf){
   var no=String(d.no),yr=String(d.year);
   setTimeout(function(){
     fetch(c.u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+      sheetRows=Array.isArray(v)?v.slice(1).map(function(r){return {no:parseInt(r[0],10),year:String(r[1])}}).filter(function(o){return !isNaN(o.no)}):sheetRows;
       var row=Array.isArray(v)?v.slice(1).find(function(r){return String(r[0])===no&&String(r[1])===yr}):null,has=!!row;
       if(has&&!del&&row[6]&&/^https?:/.test(String(row[6]))&&dbh&&d.id)dbh.doc('orders/'+d.id).update({pdfUrl:String(row[6])});
       if(del)toast(has?'ลบในทะเบียนแล้ว แต่แถวเลขที่ '+toThai(no)+' ยังอยู่ใน Google Sheets — ให้อัปเดตโค้ด Apps Script ตามไฟล์ appscript.gs แล้ว Deploy ใหม่':'ลบแถวเลขที่ '+toThai(no)+' ใน Google Sheets แล้ว');
@@ -2762,9 +2775,9 @@ function sheetVerify(c,d,del,wantPdf){
     }).catch(function(){toast((del?'ส่งคำสั่งลบ':'ส่งทะเบียน')+'ไป Google Sheets แล้ว แต่ตรวจยืนยันไม่ได้ — เปิดชีตดูอีกครั้ง')});
   },1800);
 }
-function sheetPush(d,del,pdf){
+function sheetPush(d,del,pdf,quiet){
   var c=gCfg();if(!c)return;
-  try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:d.no,year:d.year,subject:d.subject,signer:d.signer,orderDate:d.orderDate,at:d.updatedAt,action:del?'delete':'save',pdf:pdf||undefined})}).then(function(){if(STANDALONE)sheetVerify(c,d,del,!!pdf)},function(){if(STANDALONE)toast('ส่งไป Google Sheets ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือลิงก์ที่เชื่อมต่อ')})}catch(e){}
+  try{fetch(c.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({no:d.no,year:d.year,subject:d.subject,signer:d.signer,orderDate:d.orderDate,at:d.updatedAt,action:del?'delete':'save',pdf:pdf||undefined})}).then(function(){if(STANDALONE&&!quiet)sheetVerify(c,d,del,!!pdf)},function(){if(STANDALONE)toast('ส่งไป Google Sheets ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือลิงก์ที่เชื่อมต่อ')})}catch(e){}
 }
 gRender();
 if(STANDALONE){var eb=$('expBanner');if(eb)eb.hidden=true}
@@ -3081,7 +3094,7 @@ $('navIssue').addEventListener('click',function(){showMod('regMod',false);newOrd
 $('navReg').addEventListener('click',function(){nav('registry')});
 $('regClose').addEventListener('click',function(){nav('issue')});
 $('regHelp').addEventListener('click',function(){showMod('helpMod',true)});
-$('regRefresh').addEventListener('click',function(){renderReg();toast('รีเฟรชทะเบียนแล้ว')});
+$('regRefresh').addEventListener('click',function(){renderReg();sheetLoad(function(){renderReg();toast('รีเฟรชทะเบียนแล้ว')})});
 $('regMod').addEventListener('click',function(e){if(e.target===this)nav('issue')});
 
 function regSetNote(){
@@ -3188,6 +3201,12 @@ async function registerOrder(){
   if(!noS||!yrS||isNaN(parseInt(noS,10))||isNaN(parseInt(yrS,10))){toast('กรอกเลขที่คำสั่งและ พ.ศ. เป็นตัวเลขก่อนลงทะเบียน');return}
   var dup=regList.find(function(o){return o.noNum===parseInt(noS,10)&&String(o.year)===yrS&&o.id!==S.regId});
   if(dup){toast('เลขที่ '+toThai(noS+'/'+yrS)+' อยู่ในทะเบียนแล้ว เปลี่ยนเลขที่ หรือเปิดฉบับนั้นจากทะเบียนมาแก้');return}
+  if(STANDALONE&&gCfg()){
+    await new Promise(function(ok){sheetLoad(ok)});
+    var oldR=regList.find(function(o){return o.id===S.regId}),nn=parseInt(noS,10);
+    var clash=sheetRows.some(function(o){return o.no===nn&&String(o.year)===yrS&&!(oldR&&oldR.noNum===nn&&String(oldR.year)===yrS)})&&!regList.some(function(o){return o.id!==S.regId&&o.noNum===nn&&String(o.year)===yrS&&false});
+    if(clash){var nx2=nextNo(yrS);S.no=String(nx2);S.noAuto=true;$('no').value=S.no;noUi();renderSheet();persist();toast('เลขที่ '+toThai(noS)+' มีใน Google Sheets แล้ว (อาจลงจากเครื่องหรือหน้าอื่น) เปลี่ยนเป็นเลขถัดไป '+toThai(String(nx2))+' แล้ว กด "ลงทะเบียน" อีกครั้ง');return}
+  }
   toast('กำลังลงทะเบียน...');
   var blob=null,b64='';
   if(STANDALONE){if(gCfg()){try{blob=await buildPdfBlob();b64=await new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(String(fr.result).split(',')[1]||'')};fr.onerror=no;fr.readAsDataURL(blob)})}catch(e){b64='';toast('สร้างไฟล์ PDF ไม่สำเร็จ ลงทะเบียนข้อมูลอย่างเดียว')}}blob=null}else blob=await buildPdfBlob();
@@ -3210,7 +3229,9 @@ async function registerOrder(){
     createdAt:(old&&old.createdAt)||now,updatedAt:now
   };
   await dbh.doc('orders/'+id).set(data);
-  data.id=id;sheetPush(data,false,b64);
+  data.id=id;
+  if(old&&(String(old.no)!==noS||String(old.year)!==yrS)){sheetPush(old,true,null,true);setTimeout(function(){sheetPush(data,false,b64)},1000)}
+  else sheetPush(data,false,b64);
   S.regId=id;persist();
   if(up&&old&&old.pdfId&&old.pdfId!==up.id&&as)as.delete(old.pdfId).catch(function(){});
   if(STANDALONE){toast('ลงทะเบียนแล้ว (เก็บในเครื่องนี้ และส่งไป Google Sheets ถ้าเชื่อมต่อไว้)');return}
@@ -3278,6 +3299,7 @@ $('schoolTitle').textContent=school.name;
 syncForm();
 loadFonts();
 startRegistry();
+sheetLoad();
 if(location.hash==='#registry')nav('registry');
 })();
 </script>
