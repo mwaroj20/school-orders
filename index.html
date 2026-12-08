@@ -12,7 +12,7 @@
 <title>คำสั่งโรงเรียนบ้านแก่งเจริญ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Sarabun:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;700&display=swap">
 <style>
 /* Layout: sticky action bar on top, form cards on the left, live A4 preview on the right; phones switch with tabs. */
 :root{
@@ -20,7 +20,7 @@
   --accent:#1d4e89; --accent-ink:#ffffff; --soft:#e4edf7; --danger:#a4362b;
   --paper:#ffffff; --paper-ink:#111111; --warn-bg:#fff0b8; --warn-ink:#5a4300;
   --shadow:0 1px 3px rgba(20,30,45,.18),0 8px 24px rgba(20,30,45,.12);
-  --ui:'IBM Plex Sans Thai','Sarabun','Noto Sans Thai',Tahoma,sans-serif;
+  --ui:'Inter','Noto Sans Thai','Leelawadee UI','Segoe UI','Sarabun',Tahoma,system-ui,sans-serif;
   --doc:'THPSK','TH Sarabun PSK','TH SarabunPSK','Sarabun','Noto Sans Thai',Tahoma,sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -286,8 +286,10 @@ summary{cursor:pointer;font-weight:500;font-size:14px}
 .s-item{padding-left:31mm;text-indent:-6mm;margin:0 0 1mm}
 .s-grp{margin:3mm 0 1mm 10mm;font-weight:700}
 .s-people{margin:2mm 0 3mm 10mm;display:grid;gap:1mm}
-.s-p{display:block;padding-left:8.5mm;text-indent:-8.5mm}
-.s-p .pn{display:inline-block;width:7mm;margin-right:1.5mm;text-align:right;text-indent:0}
+.s-p{display:grid;grid-template-columns:8mm 56mm minmax(0,1fr) 40mm;column-gap:2mm;align-items:start}
+.s-people.norole .s-p{grid-template-columns:8mm 62mm minmax(0,1fr)}
+.s-people.norole .prole{display:none}
+.s-p .pn{text-align:right}
 .s-sig{width:85mm;margin:8mm 5mm 0 auto;text-align:center}
 .s-sig .gap{height:15mm;display:flex;align-items:center;justify-content:center}
 .s-sig .signimg{max-height:15mm;max-width:60mm;display:block;mix-blend-mode:multiply}
@@ -574,11 +576,81 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
   .tblbar.top{transform:translateX(-50%)}
 }
 @media (min-width:1500px){body{font-size:16px}}
+/* v96 */
+.tbldlg .tsh{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+.tbldlg .tsh:first-child{margin-top:2px;padding-top:0;border-top:0}
+.tbldlg .trow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tbldlg .tl{font-size:14px;color:var(--ink);min-width:84px}
+.tbldlg .tbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tblbar{align-items:center}
+.tblbar .vsep{width:1px;height:22px;background:var(--line);flex:none;margin:0 2px}
+.tblbar .btn.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;padding:0 9px;color:var(--ink)}
+.tblbar .btn.ib.danger{color:var(--danger)}
+.tblbar .btn.primary{display:inline-flex;align-items:center;gap:6px}
+.tblbar .seg2 .ic{flex:none;color:var(--muted)}
+.tblbar .seg2 .btn.ib{min-width:30px;min-height:30px;padding:0 8px;font-size:16px;font-weight:600}
+.tblbar .seg2{padding:2px 4px 2px 9px}
+@media (min-width:900px){
+  .brand h1{font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .brand .crest{height:38px}
+  .top .mainnav button,.top .mainnav .bgrp .btn{font-size:13.5px;padding:6px 12px;border-radius:9px}
+  .top .mainnav .ic{width:16px;height:16px}
+  .top .helpbtn{font-size:13.5px;padding:6px 12px}
+  .top{padding:6px 0}
+  .pvtools{flex-wrap:wrap!important;overflow:visible!important;gap:4px 6px;padding-bottom:6px}
+  .pvtools .tg{padding:0 3px;border-radius:12px}
+  .pvtools .tb,.pvtools .tb.wide{min-width:30px;height:28px;font-size:15px;padding:0 6px}
+  .pvtools .ic{width:18px;height:18px}
+  .pvtools #ptTable,.pvtools #ptImg{min-width:32px;height:28px;border-radius:10px}
+  .pvtools #ptTable .ic,.pvtools #ptImg .ic{width:19px;height:19px}
+  .pvtools select{font-size:13.5px;height:28px;padding:0 2px}
+  .pvtools .aa{padding:0 2px 0 6px}.pvtools .zi{padding:0 2px 0 6px}
+}
+@media (pointer:fine) and (min-width:900px){
+  .tblbar{position:fixed;transform:translateX(-50%);bottom:auto;top:auto;max-width:calc(100vw - 32px)}
+  .tblbar #tbFlip{display:none}
+}
+.guide details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface)}
+.guide summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+.guide details[open]>summary::before{transform:rotate(90deg)}
+.guide details>ul,.guide details>ol{margin:0;padding:2px 14px 12px 32px;color:var(--ink);line-height:1.65}
+.guide li{margin:4px 0}
+.tblbar{z-index:150!important}.joy{z-index:151!important}
+.gstatus{font-weight:600;font-size:16px;margin:2px 0 10px;color:var(--muted)}
+.gstatus.on{color:#1d7a46}
+:root[data-theme="dark"] .gstatus.on{color:#6fd39a}
+.ginv{margin:0 0 10px}
+.gadv{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--surface)}
+.gadv>summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center}
+.gadv>summary::-webkit-details-marker{display:none}
+.gadv>summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+.gadv[open]>summary::before{transform:rotate(90deg)}
+.gadv[open]{padding-bottom:12px}
+#gTestOut:empty{display:none}
+#gSec .f input{width:100%}
+#gSec .f{margin:0 0 12px}
+#gSec .f label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.gact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.gact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 12px;text-align:center;line-height:1.25;font-size:14.5px;border-radius:12px}
+.gact .btn.wide{grid-column:1 / -1;min-height:50px;font-size:15.5px;font-weight:600}
+.gact .btn .ic{flex:none}
+.gact .btn.danger{background:transparent}
+.gact .btn[hidden]{display:none}
+#gTest+*,#gTestOut{margin-top:10px}
+@media (max-width:380px){.gact{grid-template-columns:1fr}}
+.gbox{padding:16px}
+#gJoin .send-row{display:grid;grid-template-columns:1fr auto}
+#gJoin .send-row .btn{min-height:46px}
+#gSec .f input{border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;padding:0 14px;min-height:48px}
+#gSec .f input:focus{outline:2px solid #3558d6;outline-offset:1px}
+.gact .btn#gWizard,.gact .btn#gDisc{grid-column:1 / -1}
 </style>
 
 <div class="page" lang="th">
   <header class="top">
-    <div class="brand"><img id="topCrest" class="crest" alt="ตราครุฑ" width="44" height="52"><h1>ระบบเขียนคำสั่งโรงเรียน<span id="schoolTitle" hidden></span></h1></div>
+    <div class="brand"><img id="topCrest" class="crest" alt="ตราครุฑ" width="44" height="52"><h1>ระบบคำสั่งโรงเรียน<span id="schoolTitle" hidden></span></h1></div>
     <button type="button" class="helpbtn" id="helpBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2.2-2.5 3.8"/><path d="M12 17.5h.01"/></svg>คู่มือ</button>
   </header>
 
@@ -596,8 +668,8 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <div class="menuwrap">
         <button type="button" class="btn" id="moreBtn" aria-haspopup="true" aria-expanded="false"><span>···</span> เพิ่มเติม ▾</button>
         <div class="menu" id="moreMenu" hidden>
-          <button type="button" id="colBtn" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>คอลเล็กชั่น</span></button>
-          <button type="button" id="saveBtn" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 16l1-3 4-4 2 2-4 4z"/></svg><span>ฉบับร่าง</span></button>
+          <button type="button" id="colBtn" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>ฉบับร่างที่เก็บไว้<small>เปิดกลับมาแก้ไขต่อ</small></span></button>
+          <button type="button" id="saveBtn" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 16l1-3 4-4 2 2-4 4z"/></svg><span>เก็บเป็นฉบับร่าง<small>เก็บงานที่ทำอยู่ไว้ในเครื่องนี้</small></span></button>
           <button type="button" class="mi mtog" id="tgFile" aria-expanded="false"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span>บันทึกเป็นไฟล์</span><i>▾</i></button>
           <div class="msub" id="subFile" hidden>
             <button type="button" id="pdfBtn" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>PDF<small>เปิดดูและพิมพ์ได้ทุกเครื่อง</small></span></button>
@@ -639,11 +711,12 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         <p class="hint">ช่วง “……” ในข้อความตัวอย่างคือจุดที่ต้องเติมเอง จะไฮไลต์สีเหลืองในหน้าตัวอย่าง และไม่ติดไปในไฟล์ที่ส่งออก</p>
                 <div class="f">
           <label id="tplLb">แบบคำสั่ง <small class="muted">(กดเลือก)</small></label>
-          <div class="tchips" id="tchips" role="group" aria-labelledby="tplLb"><button type="button" class="tchip" data-t="committee" aria-pressed="false"><span class="te" aria-hidden="true">👥</span><span class="tt">แต่งตั้งคณะกรรมการ</span></button><button type="button" class="tchip" data-t="duty" aria-pressed="false"><span class="te" aria-hidden="true">📋</span><span class="tt">มอบหมายหน้าที่ครูและบุคลากร</span></button><button type="button" class="tchip" data-t="travel" aria-pressed="false"><span class="te" aria-hidden="true">🚌</span><span class="tt">ให้ไปราชการ</span></button><button type="button" class="tchip" data-t="janitor" aria-pressed="false"><span class="te" aria-hidden="true">🧹</span><span class="tt">มอบหมายหน้าที่นักการภารโรง</span></button><button type="button" class="tchip" data-t="inspect" aria-pressed="false"><span class="te" aria-hidden="true">🔍</span><span class="tt">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</span></button><button type="button" class="tchip" data-t="supply" aria-pressed="false"><span class="te" aria-hidden="true">📦</span><span class="tt">แต่งตั้งเจ้าหน้าที่พัสดุ</span></button><button type="button" class="tchip" data-t="spec" aria-pressed="false"><span class="te" aria-hidden="true">💰</span><span class="tt">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</span></button><button type="button" class="tchip" data-t="finance" aria-pressed="false"><span class="te" aria-hidden="true">🧾</span><span class="tt">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</span></button><button type="button" class="tchip" data-t="lunch" aria-pressed="false"><span class="te" aria-hidden="true">🍚</span><span class="tt">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</span></button><button type="button" class="tchip" data-t="dayduty" aria-pressed="false"><span class="te" aria-hidden="true">📅</span><span class="tt">แต่งตั้งครูเวรประจำวัน</span></button><button type="button" class="tchip" data-t="homeroom" aria-pressed="false"><span class="te" aria-hidden="true">🏫</span><span class="tt">แต่งตั้งครูประจำชั้น</span></button><button type="button" class="tchip" data-t="project" aria-pressed="false"><span class="te" aria-hidden="true">🎯</span><span class="tt">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</span></button><button type="button" class="tchip" data-t="other" aria-pressed="false"><span class="te" aria-hidden="true">✏️</span><span class="tt">อื่น ๆ (เขียนเอง)</span></button></div>
-          <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="travel">ให้ไปราชการ</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="other">อื่น ๆ (เขียนเอง)</option></select>
+          <div class="tchips" id="tchips" role="group" aria-labelledby="tplLb"><button type="button" class="tchip" data-t="committee" aria-pressed="false"><span class="te" aria-hidden="true">👥</span><span class="tt">แต่งตั้งคณะกรรมการ</span></button><button type="button" class="tchip" data-t="duty" aria-pressed="false"><span class="te" aria-hidden="true">📋</span><span class="tt">มอบหมายหน้าที่ครูและบุคลากร</span></button><button type="button" class="tchip" data-t="travel" aria-pressed="false"><span class="te" aria-hidden="true">🚌</span><span class="tt">ให้ไปราชการ</span></button><button type="button" class="tchip" data-t="janitor" aria-pressed="false"><span class="te" aria-hidden="true">🧹</span><span class="tt">มอบหมายหน้าที่นักการภารโรง</span></button><button type="button" class="tchip" data-t="inspect" aria-pressed="false"><span class="te" aria-hidden="true">🔍</span><span class="tt">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</span></button><button type="button" class="tchip" data-t="supply" aria-pressed="false"><span class="te" aria-hidden="true">📦</span><span class="tt">แต่งตั้งเจ้าหน้าที่พัสดุ</span></button><button type="button" class="tchip" data-t="spec" aria-pressed="false"><span class="te" aria-hidden="true">💰</span><span class="tt">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</span></button><button type="button" class="tchip" data-t="finance" aria-pressed="false"><span class="te" aria-hidden="true">🧾</span><span class="tt">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</span></button><button type="button" class="tchip" data-t="lunch" aria-pressed="false"><span class="te" aria-hidden="true">🍚</span><span class="tt">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</span></button><button type="button" class="tchip" data-t="dayduty" aria-pressed="false"><span class="te" aria-hidden="true">📅</span><span class="tt">แต่งตั้งครูเวรประจำวัน</span></button><button type="button" class="tchip" data-t="homeroom" aria-pressed="false"><span class="te" aria-hidden="true">🏫</span><span class="tt">แต่งตั้งครูประจำชั้น</span></button><button type="button" class="tchip" data-t="project" aria-pressed="false"><span class="te" aria-hidden="true">🎯</span><span class="tt">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</span></button><button type="button" class="tchip" data-t="sdc" aria-pressed="false"><span class="te" aria-hidden="true">🤝</span><span class="tt">แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน</span></button><button type="button" class="tchip" data-t="safety" aria-pressed="false"><span class="te" aria-hidden="true">🛡️</span><span class="tt">แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย</span></button><button type="button" class="tchip" data-t="sports" aria-pressed="false"><span class="te" aria-hidden="true">🏅</span><span class="tt">แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา</span></button><button type="button" class="tchip" data-t="qa" aria-pressed="false"><span class="te" aria-hidden="true">✅</span><span class="tt">แต่งตั้งคณะกรรมการประกันคุณภาพภายใน</span></button><button type="button" class="tchip" data-t="curric" aria-pressed="false"><span class="te" aria-hidden="true">📚</span><span class="tt">แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา</span></button><button type="button" class="tchip" data-t="audit" aria-pressed="false"><span class="te" aria-hidden="true">🗂️</span><span class="tt">แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี</span></button><button type="button" class="tchip" data-t="acting" aria-pressed="false"><span class="te" aria-hidden="true">🪪</span><span class="tt">มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ</span></button><button type="button" class="tchip" data-t="stucouncil" aria-pressed="false"><span class="te" aria-hidden="true">🗳️</span><span class="tt">แต่งตั้งครูที่ปรึกษาสภานักเรียน</span></button><button type="button" class="tchip" data-t="other" aria-pressed="false"><span class="te" aria-hidden="true">✏️</span><span class="tt">อื่น ๆ (เขียนเอง)</span></button></div>
+          <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="travel">ให้ไปราชการ</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="sdc">แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน</option><option value="safety">แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย</option><option value="sports">แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา</option><option value="qa">แต่งตั้งคณะกรรมการประกันคุณภาพภายใน</option><option value="curric">แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา</option><option value="audit">แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี</option><option value="acting">มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ</option><option value="stucouncil">แต่งตั้งครูที่ปรึกษาสภานักเรียน</option><option value="other">อื่น ๆ (เขียนเอง)</option></select>
         </div>
         <div class="f cols" id="colBox">
-          <label>คอลเล็กชั่นของฉัน <small class="muted" id="colHint"></small></label>
+          <label>คอลเล็กชั่นของฉัน — ต้นแบบคำสั่งที่ใช้บ่อย <small class="muted" id="colHint"></small></label>
+          <p class="hint" style="margin:0 0 6px">กดชื่อเพื่อเริ่มคำสั่งใหม่จากต้นแบบ (เลขที่และวันที่เริ่มใหม่ให้) ใช้ซ้ำได้ไม่จำกัด ต่างจาก “ฉบับร่าง” ที่เก็บไว้แก้ไขฉบับเดิม</p>
           <div class="colchips" id="colList"></div>
           <div class="send-row"><input type="text" id="colName" maxlength="60" autocomplete="off" placeholder="ตั้งชื่อ เช่น แต่งตั้งครูเวรประจำวัน" aria-label="ชื่อคอลเล็กชั่น"><button type="button" class="btn" id="colSave">บันทึกคำสั่งนี้เป็นคอลเล็กชั่น</button></div>
         </div>
@@ -765,7 +838,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
   </div>
 </div>
 <div class="joy" id="tblJoy" hidden role="group" aria-label="เลื่อนตาราง"><button type="button" data-d="u" aria-label="เลื่อนขึ้น">▲</button><button type="button" data-d="l" aria-label="เลื่อนซ้าย">◀</button><button type="button" data-d="c" class="c" aria-label="รีเซ็ตตำแหน่ง" title="แตะ = กลับตำแหน่งเดิม · ลาก = ย้ายจอยสติ๊ก">●</button><button type="button" data-d="r" aria-label="เลื่อนขวา">▶</button><button type="button" data-d="d" aria-label="เลื่อนลง">▼</button></div>
-<div class="tblbar" id="tblBar" hidden role="toolbar" aria-label="จัดการตาราง"><button type="button" class="hbtn" id="tbBarHelp" aria-label="วิธีใช้ตาราง" title="วิธีใช้ตาราง">?</button><span class="seg2"><span class="sl">ความสูงแถว</span><button type="button" class="btn small" id="tbRhM" aria-label="ลดความสูงแถว">−</button><button type="button" class="btn small" id="tbRhP" aria-label="เพิ่มความสูงแถว">+</button></span><span class="seg2"><span class="sl">ลากช่อง:</span><span class="seg" id="tbMode"><button type="button" class="on" data-m="all">ทุกแถว</button><button type="button" data-m="row">เฉพาะแถว</button></span></span><button type="button" class="btn" id="tbAlignLn">จัดเส้นให้ตรง</button><button type="button" class="btn primary" id="tbSize">↔ ปรับขนาด / ปิดแป้นพิมพ์</button><button type="button" class="btn" id="tbEdit">แก้ข้อมูล</button><button type="button" class="btn danger" id="tbRemove">ลบตาราง</button><button type="button" class="btn" id="tbOk">เสร็จ</button><button type="button" class="btn" id="tbFlip" aria-label="ย้ายแถบไปบน/ล่าง" title="ย้ายแถบไปบน/ล่าง">⇅</button></div>
+<div class="tblbar" id="tblBar" hidden role="toolbar" aria-label="จัดการตาราง"><span class="seg2" title="ความสูงแถว"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 18h16"/><path d="M12 9v6M9.5 11.5L12 9l2.5 2.5M9.5 12.5L12 15l2.5-2.5"/></svg><button type="button" class="btn small ib" id="tbRhM" aria-label="ลดความสูงแถว" title="ลดความสูงแถว">−</button><button type="button" class="btn small ib" id="tbRhP" aria-label="เพิ่มความสูงแถว" title="เพิ่มความสูงแถว">+</button></span><span class="seg2" title="โหมดลากปรับความกว้างช่อง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span class="seg" id="tbMode"><button type="button" class="on" data-m="all" title="ลากแล้วขยับทุกแถว">ทุกแถว</button><button type="button" data-m="row" title="ลากแล้วขยับเฉพาะแถวนั้น">เฉพาะแถว</button></span></span><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbAlignLn" aria-label="จัดเส้นให้ตรงกัน" title="จัดเส้นให้ตรงกัน"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></svg></button><button type="button" class="btn primary" id="tbSize">↔ ปรับขนาด / ปิดแป้นพิมพ์</button><button type="button" class="btn ib" id="tbEdit" aria-label="แก้ข้อมูลตาราง" title="แก้ข้อมูลตาราง (เพิ่ม/ลดแถว คอลัมน์ แก้ข้อความ)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="btn ib danger" id="tbRemove" aria-label="ลบตาราง" title="ลบตาราง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbFlip" aria-label="ย้ายแถบไปบน/ล่าง" title="ย้ายแถบไปบน/ล่าง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button><button type="button" class="btn ib" id="tbBarHelp" aria-label="วิธีใช้ตาราง" title="วิธีใช้ตาราง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2.2-2.5 3.8M12 17.5h.01"/></svg></button><button type="button" class="btn primary" id="tbOk" title="เสร็จ ปิดแถบนี้"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>เสร็จ</span></button></div>
 <div class="dlgmod" id="imgMod" hidden role="dialog" aria-modal="true" aria-label="แทรกรูปภาพหรือ QR Code">
   <div class="dlg">
     <h3>แทรกรูปภาพหรือ QR Code</h3>
@@ -781,12 +854,15 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
   <div class="dlg tbldlg">
     <div class="thead"><h3 id="tbTitle">แทรกตาราง</h3><button type="button" class="hbtn" id="tbHelpBtn" aria-label="วิธีใช้ตาราง" title="วิธีใช้ตาราง">?</button></div>
     <div class="tbody">
+    <div class="tsh">ข้อมูลในตาราง</div>
     <div class="tbtns"><button type="button" class="btn small" id="tbAddR">+ แถว</button><button type="button" class="btn small" id="tbDelR">− แถว</button><button type="button" class="btn small" id="tbAddC">+ คอลัมน์</button><button type="button" class="btn small" id="tbDelC">− คอลัมน์</button></div>
     <div class="tgrid" id="tbGrid"></div>
+    <div class="tsh">รูปแบบ</div>
     <div class="topts"><label class="tgo"><input type="checkbox" id="tbHead" checked><span>หัวตาราง</span></label><label class="tgo"><input type="checkbox" id="tbBorder" checked><span>เส้นขอบ</span></label><label class="tgo"><input type="checkbox" id="tbVA"><span>กลางแนวตั้ง</span></label></div>
+    <div class="tsh">ขนาดและตำแหน่งตาราง</div>
     <div class="trow2"><label for="tbW">กว้าง</label><input type="number" id="tbW" value="100" min="10" max="200" inputmode="numeric" title="100 = เต็มระหว่างขอบ ใส่เกินได้"><span>%</span><label for="tbInd">เยื้อง</label><input type="number" id="tbInd" value="0" min="-60" max="150" step="1" inputmode="numeric" title="ติดลบ = ล้ำขอบ"><span>มม.</span></div>
-    <div class="trow"><span>ตำแหน่ง</span><span class="seg" id="tbPos"><button type="button" class="on" data-p="left">ชิดซ้าย</button><button type="button" data-p="center">กึ่งกลาง</button><button type="button" data-p="right">ชิดขวา</button></span></div>
-    <p class="hint">พิมพ์ในช่องได้เลย กด Tab ไปช่องถัดไป · “กว้าง %” ใส่ตัวเลขเทียบกัน · ↔ หน้าแถว = ตั้งความกว้างแถวนั้นแยก · เยื้องติดลบ = ล้ำขอบ</p>
+    <div class="trow"><span class="tl">ตำแหน่งตาราง</span><span class="seg" id="tbPos"><button type="button" class="on" data-p="left">ชิดซ้าย</button><button type="button" data-p="center">กึ่งกลาง</button><button type="button" data-p="right">ชิดขวา</button></span></div>
+    <p class="hint">พิมพ์ในช่องได้เลย กด Tab ไปช่องถัดไป · ช่อง “กว้าง %” ใส่ตัวเลขเทียบสัดส่วนกัน · เยื้องติดลบ = ล้ำขอบ · ปุ่ม ↔ หน้าแถว = ตั้งความกว้างแถวนั้นแยก</p>
     </div>
     <div class="dlg-act"><button type="button" class="btn" id="tbNo">ยกเลิก</button><button type="button" class="btn primary" id="tbYes">ตกลง</button></div>
   </div>
@@ -798,10 +874,10 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
     <div class="dlg-act"><button type="button" class="btn" id="clrNo">ยกเลิก</button><button type="button" class="btn danger" id="clrYes">เอาออกทั้งหมด</button></div>
   </div>
 </div>
-<div class="dlgmod" id="colMod" hidden role="dialog" aria-modal="true" aria-label="คอลเล็กชั่น">
+<div class="dlgmod" id="colMod" hidden role="dialog" aria-modal="true" aria-label="ฉบับร่างที่เก็บไว้">
   <div class="dlg" style="max-height:86vh;overflow:auto">
-    <h3>คอลเล็กชั่น</h3>
-    <p class="hint">ร่างที่กด "เก็บร่าง" เก็บไว้ในเบราว์เซอร์เครื่องนี้ กด "เปิด" เพื่อนำกลับมาแก้ไข</p>
+    <h3>ฉบับร่างที่เก็บไว้</h3>
+    <p class="hint">ฉบับร่างคือคำสั่งที่เก็บไว้เพื่อ<b>แก้ไขต่อ</b> เก็บในเบราว์เซอร์เครื่องนี้ กด "เปิด" เพื่อกลับมาทำต่อ · ถ้าต้องการต้นแบบไว้ทำคำสั่งใหม่ซ้ำ ๆ ใช้ “คอลเล็กชั่น” ในหน้ากรอกข้อมูล</p>
     <ul class="saved" id="saved"></ul>
     <div class="dlg-act"><button type="button" id="colDone" class="btn primary">ปิด</button></div>
   </div>
@@ -863,22 +939,23 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         <div class="sigbtns"><button type="button" class="btn" id="mBackup">สำรองข้อมูลเป็นไฟล์</button><button type="button" class="btn" id="mRestore">นำเข้าข้อมูลจากไฟล์</button></div>
         <p class="hint" id="lastBk">ยังไม่เคยสำรองข้อมูลในเครื่องนี้</p>
       </section>
-      <section class="ss"><h4>ทะเบียนคำสั่ง (Google Sheets)</h4>
-        <p class="hint">ตั้งครั้งเดียวต่อเครื่อง เลือกทางที่ตรงกับคุณ</p>
+      <section class="ss" id="gSec"><h4>ทะเบียนคำสั่ง (Google Sheets)</h4>
+        <div class="gstatus" id="gStatus"></div>
         <div class="gbox" id="gConnected" hidden>
-          <b>เชื่อมต่อทะเบียน Google Sheets แล้ว</b>
-          <p class="hint" id="gUrlShow" style="word-break:break-all"></p>
-          <div class="sigbtns"><button type="button" class="btn small" id="gCopyCode">คัดลอกรหัสแชร์ให้เพื่อนครู</button><button type="button" class="btn small danger" id="gDisc">ยกเลิกการเชื่อมต่อ</button></div>
+          <p class="hint ginv"><b>ชวนเพื่อนครูในโรงเรียน:</b> ส่งลิงก์ทางไลน์ให้ครูในโรงเรียนเท่านั้น เปิดแล้วเชื่อมต่อให้เองทันที <b>ลิงก์มีรหัสลับรวมอยู่ อย่าโพสต์ในที่สาธารณะ</b></p>
+          <div class="gact"><button type="button" class="btn primary wide" id="gCopyLink"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>คัดลอกลิงก์ชวนเพื่อนครู</span></button><button type="button" class="btn" id="gCopyCode"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>คัดลอกรหัสเชื่อมต่อ</span></button><button type="button" class="btn" id="gTest"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>ทดสอบการเชื่อมต่อ</span></button></div>
+          <p class="hint" id="gTestOut" role="status"></p>
         </div>
         <div class="gbox" id="gJoin">
-          <b>① ฉันได้รับรหัสหรือลิงก์จากเพื่อนครู</b>
-          <p class="hint">วางรหัสที่ขึ้นต้นด้วย LTR2. ตรงนี้ เครื่องจะเชื่อมต่อให้เอง</p>
-          <div class="send-row"><input id="gCode" type="text" autocomplete="off" spellcheck="false" placeholder="วางรหัส LTR2.… ที่นี่"><button type="button" class="btn" id="gConnect">เชื่อมต่อ</button></div>
+          <b>ฉันได้รับลิงก์หรือรหัสจากเพื่อนครู</b>
+          <p class="hint">เปิดลิงก์ที่เพื่อนส่งมาจะเชื่อมต่อให้เอง หรือวางลิงก์/รหัส (ขึ้นต้น LTR2.) ตรงนี้</p>
+          <div class="send-row"><input id="gCode" type="text" autocomplete="off" spellcheck="false" placeholder="วางลิงก์หรือรหัส LTR2.… ที่นี่" aria-label="ลิงก์หรือรหัสเชื่อมต่อ"><button type="button" class="btn" id="gConnect">เชื่อมต่อ</button></div>
         </div>
-        <div class="gbox" id="gAdmin">
-          <b>② ฉันเป็นผู้ดูแล สร้างทะเบียนใหม่ของโรงเรียน</b>
-          <p class="hint">ตัวช่วย 5 ขั้นตอน มีปุ่มคัดลอกให้ ใช้เวลาประมาณ 10–15 นาที ทำครั้งเดียวทั้งโรงเรียน</p>
-          <button type="button" class="btn primary" id="gWizard">เริ่มตัวช่วยสร้างทะเบียน</button>
+        <details class="gadv" id="gAdv">
+          <summary>ตั้งค่าขั้นสูง / เปลี่ยนทะเบียน</summary>
+          <div class="f"><label for="gUrlIn">ลิงก์เว็บแอป (ลงท้ายด้วย /exec)</label><input type="text" id="gUrlIn" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></div>
+          <div class="f"><label for="gTokIn">รหัสลับ</label><input type="password" id="gTokIn" autocomplete="off" spellcheck="false" placeholder="รหัสลับเดียวกับในโค้ด Apps Script"></div>
+          <div class="gact"><button type="button" class="btn primary wide" id="gSave"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>บันทึกและทดสอบ</span></button><button type="button" class="btn" id="gWizard"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>เปิดตัวช่วยสร้างทะเบียน</span></button><button type="button" class="btn danger" id="gDisc"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l-2 2a3.5 3.5 0 0 1-5-5l2-2M15 9l2-2a3.5 3.5 0 0 1 5 5l-2 2M3 3l18 18"/></svg><span>ยกเลิกการเชื่อมต่อในเครื่องนี้</span></button></div>
         </div>
       </section>
     </div>
@@ -898,18 +975,94 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
   </div>
 </div>
 <div class="dlgmod" id="helpMod" hidden role="dialog" aria-modal="true" aria-label="คู่มือการใช้งาน">
-  <div class="dlg" style="max-height:86vh;overflow:auto">
+  <div class="dlg guide" style="max-height:88vh;overflow:auto">
     <h3>คู่มือการใช้งาน</h3>
-    <ol class="manual">
-      <li><b>จัดทำคำสั่งใหม่</b> เลือกแบบคำสั่ง กรอกเลขที่ เรื่อง เหตุผล รายชื่อ หน้าที่ วันที่ และผู้ลงนาม ดูตัวอย่างหน้า A4 ได้ที่แท็บ "ดูตัวอย่าง" (จุด …… สีเหลืองคือส่วนที่ต้องแก้)</li>
-      <li><b>เก็บร่าง</b> ข้อมูลถูกบันทึกอัตโนมัติ ปิดแล้วเปิดใหม่ข้อมูลยังอยู่</li>
-      <li><b>ลงทะเบียน</b> เก็บคำสั่งเป็นไฟล์ PDF เข้าทะเบียน</li>
-      <li><b>ดูทะเบียน</b> ค้นหา เปิดดู แก้ไข ลบ และส่งออกเป็น Excel</li>
-      <li><b>พิมพ์ / บันทึกไฟล์ / แชร์</b> ตั้งชื่อไฟล์ได้ก่อนบันทึก เลือก PDF, Word หรือรูป JPG</li>
-      <li><b>เอกสารแนบ</b> แนบ PDF/รูป หรือสแกนด้วยกล้อง ลากมุมตัดขอบ หมุน และปรับเป็นขาวดำได้ ระบบรวมต่อท้ายคำสั่งเป็น PDF</li>
-      <li><b>ตาราง</b> ในหน้าดูตัวอย่าง กดไอคอนตาราง หรือแตะตารางที่แทรกไว้ แล้วกดปุ่ม <b>?</b> เพื่อดูวิธีใช้ <button type="button" class="btn small" id="manTbl">ดูวิธีใช้ตาราง</button></li>
-      <li><b>ตั้งค่า</b> เปลี่ยนชื่อโรงเรียนและเลือกเลขไทย / <b>เพิ่มเติม</b> สำรองและนำเข้าข้อมูลทั้งหมด</li>
-    </ol>
+    <p class="hint">กดหัวข้อเพื่อเปิด/ปิด · อ่านเฉพาะข้อที่ต้องการได้</p>
+    <details open><summary>1. เริ่มทำคำสั่งฉบับแรก (4 ขั้นตอน)</summary>
+      <ol>
+        <li>กด <b>จัดทำคำสั่งใหม่</b> แล้วเลือก <b>แบบคำสั่ง</b> ที่ใกล้เคียงที่สุด เช่น แต่งตั้งคณะกรรมการ ให้ไปราชการ ครูเวรประจำวัน (ถ้าไม่มีแบบที่ต้องการ เลือก “อื่น ๆ (เขียนเอง)”)</li>
+        <li>กรอกข้อมูลทีละส่วน: เลขที่คำสั่ง → เนื้อหา (เรื่อง เหตุผล รายชื่อ หน้าที่) → วันที่ → ผู้ลงนาม ข้อความที่เป็น “……” คือจุดที่ต้องเติมเอง จะไฮไลต์สีเหลืองในตัวอย่าง</li>
+        <li>เปิดแท็บ <b>ดูตัวอย่าง</b> (บนมือถือ) หรือดูฝั่งขวา (บนคอมพิวเตอร์) ตรวจหน้ากระดาษ A4 จริง ถ้าข้อความเกินหน้า ระบบขึ้นหน้าใหม่ให้อัตโนมัติ</li>
+        <li>กด <b>ลงทะเบียน</b> เพื่อรับเลขที่และเก็บเข้าทะเบียน หรือกด <b>พิมพ์</b> / <b>เพิ่มเติม</b> เพื่อบันทึกเป็นไฟล์หรือแชร์</li>
+      </ol>
+    </details>
+    <details><summary>2. ปุ่มหลักด้านบน</summary>
+      <ul>
+        <li><b>จัดทำคำสั่งใหม่</b> เริ่มคำสั่งใหม่ (ฉบับที่ทำอยู่จะถูกเก็บเป็นฉบับร่างก่อน)</li>
+        <li><b>ลงทะเบียน</b> ขอเลขที่คำสั่งจากทะเบียน และเก็บคำสั่งพร้อมไฟล์ PDF</li>
+        <li><b>ดูทะเบียน</b> ค้นหา เปิดดู แก้ไข ลบ และส่งออกเป็น Excel (CSV)</li>
+        <li><b>พิมพ์</b> บันทึกเป็น PDF แล้วสั่งพิมพ์ / <b>ตั้งค่า</b> ข้อมูลโรงเรียน ผู้ลงนาม ลายเซ็น รายชื่อบุคลากร / <b>เพิ่มเติม</b> ฉบับร่าง บันทึกเป็นไฟล์ แชร์ และเอกสารแนบ</li>
+        <li><b>คู่มือ</b> (มุมขวาบน) เปิดหน้านี้</li>
+      </ul>
+    </details>
+    <details><summary>3. กรอกฟอร์มคำสั่ง</summary>
+      <ul>
+        <li><b>เลขที่คำสั่ง</b> ระบบเสนอเลขถัดไปให้เอง กด − / + หรือพิมพ์แก้ได้ ถ้าเลขข้ามหรือซ้ำ จะมีคำเตือนขึ้นใต้ช่อง</li>
+        <li><b>แบบคำสั่ง</b> เลือกแล้วข้อความตัวอย่าง รายชื่อ และอำนาจตามกฎหมายจะถูกเติมให้ทันที แก้ไขเพิ่มเติมได้ทุกช่อง</li>
+        <li><b>รายชื่อบุคลากร</b> เลือกจากรายชื่อที่ตั้งไว้ในตั้งค่า เรียงลำดับด้วย ↑ ↓ และเพิ่มบุคคลภายนอก (พิมพ์ชื่อและตำแหน่งเอง) ได้</li>
+        <li><b>ตำแหน่ง</b> พิมพ์เฉพาะชื่อตำแหน่ง เช่น “ครู” ในคำสั่งจะขึ้นเป็น “ตำแหน่ง ครู” ให้เอง</li>
+        <li><b>คอลเล็กชั่นของฉัน = ต้นแบบ</b> กรอกคำสั่งที่ใช้บ่อยแล้วกด “บันทึกคำสั่งนี้เป็นคอลเล็กชั่น” คราวหน้ากดชื่อเพื่อเริ่มคำสั่งใหม่จากต้นแบบ (เลขที่และวันที่เริ่มใหม่ให้) ใช้ซ้ำได้ไม่จำกัด</li>
+        <li><b>ฉบับร่าง = งานที่ยังไม่เสร็จ</b> เมนู เพิ่มเติม → “เก็บเป็นฉบับร่าง” เก็บงานไว้แก้ต่อ และ “ฉบับร่างที่เก็บไว้” เปิดกลับมาแก้ไขฉบับเดิม (ไม่ใช่ต้นแบบ)</li>
+      </ul>
+    </details>
+    <details><summary>4. แก้ไขในหน้าตัวอย่าง (แถบเครื่องมือ)</summary>
+      <ul>
+        <li>คลิกที่ข้อความในตัวอย่างแล้วพิมพ์แก้ได้เลย เหมือนโปรแกรมเอกสารทั่วไป</li>
+        <li><b>↶ ↷</b> เลิกทำ / ทำซ้ำ · <b>B I U</b> ตัวหนา เอียง ขีดเส้นใต้ · <b>Aa</b> ขนาดตัวอักษรของข้อความที่เลือก</li>
+        <li><b>ปุ่มจัดแนว</b> ชิดซ้าย กึ่งกลาง ชิดขวา ชิดสองข้าง และหัวเรื่อง (กึ่งกลาง + ตัวหนา)</li>
+        <li><b>▦ ตาราง</b> และ <b>รูปภาพ / QR Code</b> แทรกที่ตำแหน่งเคอร์เซอร์ · <b>ซูม</b> เลือก “พอดีจอ” หรือเปอร์เซ็นต์</li>
+        <li><b>ไม้บรรทัด</b> แสดงสเกลเป็นมิลลิเมตร · <b>ขอบกระดาษ</b> ตั้งระยะขอบบน/ล่าง/ซ้าย/ขวา (ค่ามาตรฐานราชการ บน 25 ขวา 20 ล่าง 20 ซ้าย 30 มม.)</li>
+        <li>ถ้าแก้ในฟอร์มอีกครั้ง ส่วนที่แก้ในตัวอย่างจะถูกล้าง จึงควรกรอกฟอร์มให้เสร็จก่อนแล้วค่อยแต่งในตัวอย่าง</li>
+      </ul>
+    </details>
+    <details><summary>5. ตาราง <button type="button" class="btn small" id="manTbl">ดูวิธีใช้ตารางแบบละเอียด</button></summary>
+      <ul>
+        <li>กดไอคอน ▦ เลือกจำนวนแถว/คอลัมน์ พิมพ์ข้อมูลในช่อง แล้วกด <b>ตกลง</b></li>
+        <li>คลิกที่ตารางในตัวอย่างจะมี <b>แถบเครื่องมือตาราง</b> ลอยอยู่กลางตัวอย่าง (เลื่อนหลบไม่ให้บังตารางเอง) มีปุ่ม ความสูงแถว − + · โหมดลากช่อง · จัดเส้นให้ตรง · แก้ข้อมูล · ลบ · เสร็จ</li>
+        <li>ลากแท่งสีน้ำเงินระหว่างคอลัมน์เพื่อปรับความกว้าง ลากแท่งที่เส้นล่างของแถวเพื่อปรับความสูง</li>
+        <li>แก้ตารางภายหลัง: คลิกตาราง → ไอคอนดินสอ เพื่อเพิ่ม/ลดแถว คอลัมน์ และ <b>ตำแหน่งตาราง</b> (ชิดซ้าย กึ่งกลาง ชิดขวา)</li>
+      </ul>
+    </details>
+    <details><summary>6. เอกสารแนบ และสแกนด้วยกล้อง</summary>
+      <ul>
+        <li>เมนู <b>เพิ่มเติม</b> หรือส่วนเอกสารแนบ: แนบไฟล์ PDF/รูป หรือสแกนด้วยกล้อง ลากมุมทั้ง 4 ให้ตรงขอบกระดาษ หมุนภาพ และเลือกโหมดขาวดำ/สี</li>
+        <li>เมื่อบันทึกเป็น PDF ระบบรวมเอกสารแนบต่อท้ายคำสั่งเป็นไฟล์เดียว (ไฟล์ Word และ JPG ไม่รวมเอกสารแนบ)</li>
+        <li>เมนู “เอาเอกสารแนบออกทั้งหมด” ล้างเอกสารแนบของคำสั่งนี้</li>
+      </ul>
+    </details>
+    <details><summary>7. พิมพ์ บันทึกเป็นไฟล์ และแชร์</summary>
+      <ul>
+        <li><b>พิมพ์</b> ตั้งชื่อไฟล์แล้วบันทึกเป็น PDF จากนั้นเปิดไฟล์และสั่งพิมพ์</li>
+        <li><b>เพิ่มเติม → บันทึกเป็นไฟล์</b> เลือก PDF หรือ Word (.docx) ตั้งชื่อไฟล์ได้ก่อนบันทึก</li>
+        <li><b>เพิ่มเติม → แชร์</b> เลือก PDF / Word / รูป JPG ระบบสร้างไฟล์แล้วเปิดหน้าต่างแชร์ของเครื่อง (เลือกแอป เช่น LINE ได้ทันที ไม่ต้องบันทึกไฟล์ก่อน) ถ้าเครื่องแชร์ตรงไม่ได้ จะบันทึกเป็นไฟล์แทน</li>
+        <li><b>คัดลอกรูปภาพ</b> แล้ววางในแชตได้เลย</li>
+      </ul>
+    </details>
+    <details><summary>8. ลงทะเบียนและดูทะเบียน</summary>
+      <ul>
+        <li>กด <b>ลงทะเบียน</b> เลขที่คำสั่งจะถูกจองโดยระบบ ไม่ซ้ำและไม่ข้าม ถ้าลบรายการ เลขจะไม่ถูกนำกลับมาใช้ซ้ำ</li>
+        <li><b>ดูทะเบียน</b> ค้นหาเลขที่/เรื่อง/ผู้ลงนาม เลือกปี เปิดคำสั่งกลับมาแก้ไข ลบ และกดไอคอน PDF เพื่อเปิดไฟล์</li>
+        <li>เชื่อม Google Sheets: ตั้งค่า → ทะเบียนคำสั่ง (Google Sheets) → ทำตามขั้นตอนบนหน้าจอ (วางโค้ดใน Apps Script, ติ๊กสิทธิ์ ไดรฟ์ + ชีต แล้ว “ทำให้ใช้งานได้” เป็นเว็บแอป ผู้มีสิทธิ์: ทุกคน) จากนั้นวางลิงก์และรหัสลับ</li>
+        <li>เปลี่ยนโค้ดหรือรหัสลับใน Apps Script แล้ว ต้องสร้างเวอร์ชันใหม่ของการทำให้ใช้งานได้ทุกครั้ง</li>
+      </ul>
+    </details>
+    <details><summary>9. ตั้งค่า</summary>
+      <ul>
+        <li><b>หน่วยงาน</b> ชื่อโรงเรียน ตราครุฑ และข้อความที่ใช้หัวคำสั่ง</li>
+        <li><b>ผู้ลงนาม</b> ชื่อ-ตำแหน่ง และเลือกส่วนลงชื่อท้ายคำสั่ง 4 แบบ: ใช้ลายเซ็นประจำ / ใช้รูปลายเซ็นอื่น / เว้นว่างไว้เซ็นด้วยปากกา / ไม่แสดงส่วนลงชื่อ</li>
+        <li><b>จัดการรายชื่อบุคลากร</b> เพิ่ม แก้ไข เรียงลำดับ ลบ ใช้เป็นรายชื่อเริ่มต้นของคำสั่งใหม่</li>
+        <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี และตัวอักษรใหญ่ขึ้น</li>
+        <li><b>สำรองข้อมูลเป็นไฟล์</b> ควรทำเป็นระยะ ใช้ย้ายเครื่องหรือกู้ข้อมูล และ <b>นำเข้าข้อมูลจากไฟล์</b> เพื่อกลับคืน</li>
+      </ul>
+    </details>
+    <details><summary>10. แก้ปัญหาที่พบบ่อย</summary>
+      <ul>
+        <li><b>ข้อมูลหาย</b> ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนั้น ถ้าล้างข้อมูลเว็บจะหาย ให้สำรองข้อมูลเป็นไฟล์ไว้เสมอ</li>
+        <li><b>ตัวอักษรในตัวอย่างไม่เหมือน PDF</b> รอให้ฟอนต์โหลดครบ (ครั้งแรกใช้เวลาสักครู่) แล้วลองใหม่</li>
+        <li><b>ลงทะเบียนไม่ได้</b> ตรวจว่าลิงก์ลงท้าย /exec รหัสลับตรงกับใน Apps Script และสร้างเวอร์ชันใหม่แล้ว</li>
+        <li><b>หน้าจอแสดงของเก่า</b> กด Ctrl+F5 (คอม) หรือปิดแล้วเปิดแอปใหม่ (มือถือ)</li>
+      </ul>
+    </details>
     <div class="dlg-act"><button type="button" id="helpDone" class="btn primary">ปิด</button></div>
   </div>
 </div>
@@ -934,14 +1087,13 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <li>เมื่อแป้นพิมพ์เปิด จุดจับและจอยสติ๊กจะซ่อน เพื่อไม่บังข้อความ และแถบปุ่มจะย้ายขึ้นด้านบนจอ</li>
       <li>กด <b>↔ ปรับขนาด / ปิดแป้นพิมพ์</b> เพื่อปิดแป้นพิมพ์และแสดงจุดจับกับจอยสติ๊ก แตะสองครั้งที่ช่องเพื่อกลับไปพิมพ์</li>
     </ol>
-    <h4>แถบปุ่มด้านล่าง (เลื่อนซ้าย–ขวาดูปุ่มที่เหลือ)</h4>
+    <h4>แถบปุ่มตาราง (ลอยกลางตัวอย่าง เลื่อนหลบไม่ให้บังตาราง)</h4>
     <ol>
-      <li><b>จอยสติ๊กวงกลม ▲ ◀ ▶ ▼</b> เลื่อนตารางทีละน้อยทั้ง 4 ทิศ กดค้างเพื่อเลื่อนเร็วขึ้น แตะ ● กลางวงเพื่อกลับตำแหน่งเดิม ลาก ● เพื่อย้ายจอยสติ๊กไปมุมอื่น</li>
-      <li><b>ความสูงแถว − / +</b> ปรับแถวที่แตะอยู่ (ถ้าไม่ได้แตะแถวใด จะปรับทุกแถว)</li>
+      <li><b>ความสูงแถว − / +</b> ปรับแถวที่คลิกอยู่ (ถ้าไม่ได้คลิกแถวใด จะปรับทุกแถว)</li>
       <li><b>ลากช่อง: ทุกแถว / เฉพาะแถว</b> เลือกว่าแท่งที่ลากจะขยับทุกแถวหรือเฉพาะแถวนั้น</li>
-      <li><b>จัดเส้นให้ตรง</b> ปรับเส้นทุกแถวให้ตรงกับแถวแรก</li>
-      <li><b>แก้ข้อมูล</b> เปิดกล่องตารางเดิมเพื่อเพิ่มลดแถว คอลัมน์ หรือแก้ข้อความ</li>
-      <li><b>ลบตาราง</b> ลบทั้งตาราง / <b>เสร็จ</b> ปิดแถบ / <b>⇅</b> ย้ายแถบไปบนหรือล่างจอ</li>
+      <li><b>ไอคอนเส้นตาราง</b> จัดเส้นทุกแถวให้ตรงกับแถวแรก · <b>ไอคอนดินสอ</b> เปิดกล่องตารางเดิมเพื่อเพิ่มลดแถว คอลัมน์ แก้ข้อความ และตั้ง <b>ตำแหน่งตาราง</b></li>
+      <li><b>ไอคอนถังขยะ</b> ลบทั้งตาราง · <b>เสร็จ</b> ปิดแถบ · <b>?</b> เปิดหน้านี้</li>
+      <li>บนมือถือยังมีจอยสติ๊กวงกลม ▲ ◀ ▶ ▼ เลื่อนตารางทีละน้อย (กดค้างเพื่อเลื่อนเร็ว แตะ ● เพื่อกลับตำแหน่งเดิม) และปุ่ม ⇅ ย้ายแถบไปบนหรือล่างจอ</li>
       <li>กด <span class="k">Tab</span> ในตารางเพื่อไปช่องถัดไป (ช่องสุดท้ายจะเพิ่มแถวใหม่)</li>
     </ol>
     <h4>ควรรู้</h4>
@@ -1077,12 +1229,13 @@ var AUTH_MAP={
   janitor:[L_REG,L_EDU],
   other:[L_REG,L_TEACH,L_EDU],
   inspect:[L_REG,L_PROC],supply:[L_REG,L_PROC],spec:[L_REG,L_PROC],
-  finance:[L_REG,L_TEACH],lunch:[L_REG,L_EDU],dayduty:[L_REG,L_TEACH],homeroom:[L_REG,L_TEACH],project:[L_REG,L_TEACH,L_EDU]
+  finance:[L_REG,L_TEACH],lunch:[L_REG,L_EDU],sdc:[L_REG,L_TEACH,L_EDU],safety:[L_REG,L_TEACH,L_EDU],sports:[L_REG,L_TEACH,L_EDU],qa:[L_REG,L_TEACH,L_EDU],curric:[L_REG,L_TEACH,L_EDU],audit:[L_REG,L_PROC],acting:[L_REG,L_TEACH],stucouncil:[L_REG,L_TEACH],dayduty:[L_REG,L_TEACH],homeroom:[L_REG,L_TEACH],project:[L_REG,L_TEACH,L_EDU]
 };
 function authFor(id){return 'อาศัยอำนาจตามความใน'+(AUTH_MAP[id]||AUTH_MAP.other).join(' ประกอบกับ')}
 var DUTY_CLOSE='ให้ผู้ได้รับมอบหมายปฏิบัติหน้าที่ด้วยความรับผิดชอบ ซื่อสัตย์สุจริต และเกิดประโยชน์สูงสุดแก่ทางราชการ';
 var byKind=function(k){return P.filter(function(p){return p.kind===k}).map(function(p){return p.id})};
 
+function commPeople(){var ids=byKind('dir').concat(byKind('teacher'));return ids.map(function(id,i){return {pid:id,role:i===0?'ประธานกรรมการ':(i===ids.length-1?'กรรมการและเลขานุการ':'กรรมการ')}})}
 var TPL={
   committee:{
     subject:function(y){return 'แต่งตั้งคณะกรรมการดำเนินงานโรงเรียน ประจำปีการศึกษา '+y},
@@ -1173,6 +1326,62 @@ var TPL={
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการดำเนินงาน ประกอบด้วย',
     duties:DUTY_CLOSE,
     people:function(){var ids=byKind('dir').concat(byKind('teacher'));return ids.map(function(id,i){return {pid:id,role:i===0?'ประธานกรรมการ':(i===ids.length-1?'กรรมการและเลขานุการ':'กรรมการ')}})}
+  },
+  sdc:{
+    subject:function(y){return 'แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน ประจำปีการศึกษา '+y},
+    reason:'เพื่อให้การดำเนินงานระบบดูแลช่วยเหลือนักเรียนของโรงเรียนบ้านแก่งเจริญ เป็นไปอย่างมีประสิทธิภาพ ครอบคลุมการคัดกรอง ส่งเสริม ป้องกัน และแก้ไขปัญหานักเรียน',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการระบบดูแลช่วยเหลือนักเรียน ประกอบด้วย',
+    duties:'ให้คณะกรรมการมีหน้าที่รู้จักนักเรียนเป็นรายบุคคล คัดกรอง ส่งเสริมและพัฒนา ป้องกันและแก้ไขปัญหา ส่งต่อ และรายงานผลต่อผู้อำนวยการโรงเรียน',
+    people:function(){return commPeople()}
+  },
+  safety:{
+    subject:function(y){return 'แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย ประจำปีการศึกษา '+y},
+    reason:'เพื่อให้การดูแลความปลอดภัยของนักเรียน ครู และบุคลากรของโรงเรียนบ้านแก่งเจริญ เป็นไปอย่างมีประสิทธิภาพ ทั้งด้านอุบัติเหตุ ภัยธรรมชาติ และภัยจากการใช้ความรุนแรง',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการสถานศึกษาปลอดภัย ประกอบด้วย',
+    duties:'ให้คณะกรรมการมีหน้าที่วางแผนป้องกัน ตรวจสอบความปลอดภัยของอาคารสถานที่ ซักซ้อมแผนเผชิญเหตุ และรายงานผลต่อผู้อำนวยการโรงเรียน',
+    people:function(){return commPeople()}
+  },
+  sports:{
+    subject:function(){return 'แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬาภายในโรงเรียน ประจำปีการศึกษา ……'},
+    reason:'เพื่อให้การจัดการแข่งขันกีฬาภายในโรงเรียนบ้านแก่งเจริญ เป็นไปด้วยความเรียบร้อย ส่งเสริมสุขภาพและความสามัคคีของนักเรียน',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการจัดการแข่งขันกีฬา ประกอบด้วย',
+    duties:'ให้คณะกรรมการมีหน้าที่วางแผน จัดเตรียมสถานที่และอุปกรณ์ ดำเนินการแข่งขัน ตัดสิน และสรุปผลการแข่งขัน ให้เป็นไปด้วยความเรียบร้อย',
+    people:function(){return commPeople()}
+  },
+  qa:{
+    subject:function(y){return 'แต่งตั้งคณะกรรมการประกันคุณภาพภายในสถานศึกษา ประจำปีการศึกษา '+y},
+    reason:'เพื่อให้การประกันคุณภาพภายในของโรงเรียนบ้านแก่งเจริญ เป็นไปตามมาตรฐานการศึกษาและมีการพัฒนาอย่างต่อเนื่อง',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการประกันคุณภาพภายในสถานศึกษา ประกอบด้วย',
+    duties:'ให้คณะกรรมการมีหน้าที่ดำเนินงานประกันคุณภาพภายใน จัดทำรายงานผลการดำเนินงานของสถานศึกษา (SAR) และพัฒนาคุณภาพการศึกษาอย่างต่อเนื่อง',
+    people:function(){return commPeople()}
+  },
+  curric:{
+    subject:function(y){return 'แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา ประจำปีการศึกษา '+y},
+    reason:'เพื่อให้หลักสูตรสถานศึกษาของโรงเรียนบ้านแก่งเจริญ สอดคล้องกับหลักสูตรแกนกลางการศึกษาขั้นพื้นฐานและบริบทของท้องถิ่น',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการพัฒนาหลักสูตรสถานศึกษา ประกอบด้วย',
+    duties:'ให้คณะกรรมการมีหน้าที่พัฒนา ปรับปรุง ติดตามและประเมินผลการใช้หลักสูตรสถานศึกษา ให้เกิดประโยชน์สูงสุดแก่ผู้เรียน',
+    people:function(){return commPeople()}
+  },
+  audit:{
+    subject:function(y){return 'แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี ประจำปีงบประมาณ '+y},
+    reason:'เพื่อให้การตรวจสอบพัสดุประจำปีของโรงเรียนบ้านแก่งเจริญ เป็นไปตามกฎหมายและระเบียบที่เกี่ยวข้อง',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการตรวจสอบพัสดุประจำปี ประกอบด้วย',
+    duties:'ให้คณะกรรมการมีหน้าที่ตรวจสอบการรับ การจ่าย และพัสดุคงเหลือ เปรียบเทียบกับหลักฐานทางบัญชี แล้วรายงานผลต่อผู้อำนวยการโรงเรียนภายในเวลาที่กำหนด',
+    people:function(){var ids=byKind('teacher').slice(0,3);return ids.map(function(id,i){return {pid:id,role:i===0?'ประธานกรรมการ':(i===ids.length-1?'กรรมการและเลขานุการ':'กรรมการ')}})}
+  },
+  acting:{
+    subject:function(){return 'มอบหมายให้ปฏิบัติหน้าที่แทนผู้อำนวยการโรงเรียน'},
+    reason:'เนื่องจากผู้อำนวยการโรงเรียนบ้านแก่งเจริญ ไม่อยู่ปฏิบัติราชการ ตั้งแต่วันที่ …… ถึงวันที่ …… จึงจำเป็นต้องมอบหมายผู้ปฏิบัติหน้าที่แทน เพื่อมิให้เสียหายแก่ราชการ',
+    lead:'จึงมอบหมายให้บุคคลที่มีรายชื่อต่อไปนี้ปฏิบัติหน้าที่แทนผู้อำนวยการโรงเรียน',
+    duties:'ให้ผู้ได้รับมอบหมายปฏิบัติหน้าที่ด้วยความรับผิดชอบ ซื่อสัตย์สุจริต และรายงานผลต่อผู้อำนวยการโรงเรียนเมื่อกลับมาปฏิบัติราชการ',
+    people:function(){return byKind('teacher').slice(0,1).map(function(id){return {pid:id,role:'ผู้ปฏิบัติหน้าที่แทน'}})}
+  },
+  stucouncil:{
+    subject:function(y){return 'แต่งตั้งครูที่ปรึกษาสภานักเรียน ประจำปีการศึกษา '+y},
+    reason:'เพื่อส่งเสริมกระบวนการประชาธิปไตยและการมีส่วนร่วมของนักเรียนโรงเรียนบ้านแก่งเจริญ ผ่านกิจกรรมสภานักเรียน',
+    lead:'จึงแต่งตั้งข้าราชการครูที่มีรายชื่อต่อไปนี้เป็นครูที่ปรึกษาสภานักเรียน ดังนี้',
+    duties:'ให้ครูที่ปรึกษาให้คำแนะนำ ส่งเสริมและสนับสนุนการดำเนินกิจกรรมของสภานักเรียนให้เป็นไปด้วยความเรียบร้อย',
+    people:function(){return byKind('teacher').slice(0,2).map(function(id){return {pid:id,role:'ครูที่ปรึกษาสภานักเรียน'}})}
   },
   other:{
     subject:function(){return '……'},
@@ -1311,11 +1520,10 @@ function renderSheet(){
   if(d.body)sh.append(el('p','s-par',d.body));
   var addPeople=function(list){
     if(!list.length)return;
-    var box=el('div','s-people');
+    var box=el('div','s-people'+(list.some(function(p){return p.role})?'':' norole'));
     list.forEach(function(p){
       var r=el('div','s-p');
-      var pn=el('span','pn',p.n),pt=el('span','pt',p.name+(p.pos?'  '+p.pos:'')+(p.role?'  '+p.role:''));
-      r.append(pn,pt);
+      r.append(el('span','pn',p.n),el('span','pnm',p.name),el('span','ppos',p.pos||''),el('span','prole',p.role||''));
       box.append(r);
     });
     sh.append(box);
@@ -1997,13 +2205,34 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   sh.addEventListener('dblclick',function(e){var t=e.target&&e.target.closest?e.target.closest('table'):null;if(t&&sh.contains(t)&&selT===t&&isLocked(t))startTyping(t,e.clientX,e.clientY)});
   sh.addEventListener('pointerup',tapSel);sh.addEventListener('touchend',tapSel);sh.addEventListener('click',tapSel);
   /* keep controls above the on-screen keyboard */
+  var FINE=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
+  function placeBarDesk(bar){
+    var col=document.querySelector('.previewcol');if(!col)return;
+    var cr=col.getBoundingClientRect(),vh=window.innerHeight,bw=bar.offsetWidth||520,bh=bar.offsetHeight||48,gap=14;
+    var cx=Math.min(Math.max(cr.left+cr.width/2,bw/2+16),window.innerWidth-bw/2-16);
+    var hd=document.querySelector('.top'),topLim=Math.max(hd?hd.getBoundingClientRect().bottom+8:8,cr.top+8);
+    var eb=document.getElementById('expBanner'),ebh=(eb&&getComputedStyle(eb).display!=='none')?eb.offsetHeight:0;var yB=Math.max(topLim,Math.min(cr.bottom,vh-ebh)-bh-gap),yT=topLim;
+    var tr=selT?selT.getBoundingClientRect():null;
+    function ov(y){
+      if(!tr)return 0;
+      var hx=Math.min(cx+bw/2,tr.right)-Math.max(cx-bw/2,tr.left);if(hx<=0)return 0;
+      var vy=Math.min(y+bh,tr.bottom)-Math.max(y,tr.top);return vy>0?vy*hx:0;
+    }
+    var first=userTop?yT:yB,second=userTop?yB:yT,y=first;
+    if(ov(first)>0)y=ov(second)<ov(first)?second:first;
+    bar.style.left=cx+'px';bar.style.right='auto';bar.style.top=Math.round(y)+'px';bar.style.bottom='auto';
+  }
   function placeBar(){
-    var bar=$('tblBar'),joy=$('tblJoy'),vv=window.visualViewport,kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0,
+    var bar=$('tblBar'),joy=$('tblJoy');
+    if(FINE&&window.innerWidth>=900){if(!bar.hidden)placeBarDesk(bar);return}
+    var vv=window.visualViewport,kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0,
       bb=kb>60?kb+8:76,top=bar.classList.contains('top');
     bar.style.bottom=top?'':bb+'px';
     var bh=top?0:(bar.offsetHeight||64)+8;
     if(!joy.style.top)joy.style.bottom=(bb+bh+6)+'px';
   }
+  window.addEventListener('scroll',function(){if(selT)placeBar()},{passive:true});
+  (function(){var h=document.getElementById('hold');if(h)h.addEventListener('scroll',function(){if(selT)placeBar()},{passive:true})})();
   if(window.visualViewport){window.visualViewport.addEventListener('resize',placeBar);window.visualViewport.addEventListener('scroll',placeBar)}
   window.addEventListener('resize',placeBar);
     $('tbAlignLn').addEventListener('click',function(){
@@ -2425,7 +2654,7 @@ function renderSaved(){
   var ul=$('saved');ul.replaceChildren();
   if(!orders.length){
     var li=el('li');li.style.display='block';
-    li.append(el('p','empty','ยังไม่มีร่าง กด เพิ่มเติม → เก็บร่าง'));
+    li.append(el('p','empty','ยังไม่มีฉบับร่าง กด เพิ่มเติม → เก็บเป็นฉบับร่าง'));
     ul.append(li);return;
   }
   orders.forEach(function(o){
@@ -2461,7 +2690,7 @@ $('saveBtn').addEventListener('click',function(){
   S.savedId=rec.id;
   var ok=ls.set('bkc_orders',orders);
   renderSaved();persist();
-  toast(ok?'เก็บร่างแล้ว':'เก็บไม่ได้ในเบราว์เซอร์นี้');
+  toast(ok?'เก็บเป็นฉบับร่างแล้ว':'เก็บไม่ได้ในเบราว์เซอร์นี้');
 });
 function newOrder(){
   var mg=S.margins;S=sanitize(Object.assign(defaults(S.tpl),mg?{margins:mg}:{}));syncForm();persist();toast('เริ่มคำสั่งใหม่ เลขที่ '+toThai(S.no));if(isRemote())rList();
@@ -2783,9 +3012,18 @@ function gTok(){var t=ls.get('bkc_gtok','');if(typeof t!=='string'||t.length<16)
 function b64e(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}
 function gCode(u,t){return 'LTR2.'+b64e(JSON.stringify({u:u,t:t}))}
+function gBase(){
+  var h=STANDALONE?(location.origin+location.pathname):'https://mwaroj20.github.io/school-orders/';
+  return h;
+}
 function gRender(){
-  var c=gCfg();$('gConnected').hidden=!c;$('gJoin').hidden=!!c;$('gAdmin').hidden=!!c;
-  if(c)$('gUrlShow').textContent=c.sim?'โหมดจำลองในอาร์ติแฟกต์ — ข้อมูลเก็บในเบราว์เซอร์นี้ ไม่ส่งไป Google จริง (ตรรกะเลขที่/ลบ/คอลเล็กชั่น/PDF ทำงานเหมือนของจริง)':c.u;
+  var c=gCfg();$('gConnected').hidden=!c;$('gJoin').hidden=!!c;
+  var st=$('gStatus');st.className='gstatus '+(c?'on':'off');
+  st.textContent=c?(c.sim?'✓ เชื่อมต่อทะเบียนแล้ว (โหมดจำลองในอาร์ติแฟกต์ ข้อมูลเก็บในเบราว์เซอร์นี้ ไม่ส่งไป Google จริง)':'✓ เชื่อมต่อทะเบียนแล้ว'):'ยังไม่ได้เชื่อมต่อทะเบียน';
+  var adv=$('gAdv');
+  if(c&&!c.sim){$('gUrlIn').value=c.u;$('gTokIn').value=c.t}else if(!c){$('gUrlIn').value='';$('gTokIn').value=''}
+  if(!adv.dataset.touched)adv.open=!c;
+  $('gDisc').hidden=!c;
 }
 function gCopy(txt,ok){
   var done=function(){toast(ok)},fb=function(){var ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast(r?ok:'คัดลอกไม่ได้ ลองเลือกข้อความแล้วคัดลอกเอง')};
@@ -2798,7 +3036,26 @@ $('gConnect').addEventListener('click',function(){
   ls.set(G_K,{u:u,t:k});$('gCode').value='';gRender();toast(STANDALONE?'เชื่อมต่อแล้ว กำลังโหลดทะเบียน...':'เชื่อมต่อแล้ว (โหมดจำลองในอาร์ติแฟกต์)');if(STANDALONE)setTimeout(function(){location.reload()},1200);
 });
 $('gDisc').addEventListener('click',function(){if(gCfg()&&gCfg().sim){ls.set('bkc_sim',null);regList=[];rList();toast('ล้างข้อมูลจำลองแล้ว');return}ls.set(G_K,null);ls.set('bkc_reg_cache',[]);gRender();toast('ยกเลิกการเชื่อมต่อแล้ว (ข้อมูลใน Google Sheets ยังอยู่)');if(STANDALONE)setTimeout(function(){location.reload()},1200)});
-$('gCopyCode').addEventListener('click',function(){var c=gCfg();if(c)gCopy(gCode(c.u,c.t),'คัดลอกรหัสแล้ว ส่งให้เพื่อนครูได้เลย (อย่าโพสต์ในที่สาธารณะ)')});
+$('gCopyCode').addEventListener('click',function(){var c=gCfg();if(c)gCopy(gCode(c.u,c.t),'คัดลอกรหัสเชื่อมต่อแล้ว ส่งให้เพื่อนครูได้เลย (อย่าโพสต์ในที่สาธารณะ)')});
+$('gCopyLink').addEventListener('click',function(){var c=gCfg();if(c)gCopy(gBase()+'#join='+gCode(c.u,c.t),'คัดลอกลิงก์ชวนเพื่อนครูแล้ว ส่งทางไลน์ให้ครูในโรงเรียนเท่านั้น')});
+$('gAdv').addEventListener('toggle',function(){this.dataset.touched='1'});
+function gPing(out){
+  out.textContent='กำลังทดสอบการเชื่อมต่อ...';
+  return rcall('ping').then(function(j){
+    out.textContent='✓ เชื่อมต่อได้ ทะเบียนมี '+j.count+' รายการ'+(j.drive===false?' · แต่ยังเข้า Google Drive ไม่ได้ (ให้รัน authorize ใน Apps Script และอนุญาต)':' · เข้า Google Drive ได้');
+    return j;
+  },function(e){out.textContent='✗ เชื่อมต่อไม่สำเร็จ: '+e.message+' — ตรวจลิงก์ รหัสลับ และ Deploy เวอร์ชันใหม่';throw e});
+}
+$('gTest').addEventListener('click',function(){gPing($('gTestOut')).catch(function(){})});
+$('gSave').addEventListener('click',function(){
+  var u=$('gUrlIn').value.trim(),t=$('gTokIn').value.trim(),out=$('gTestOut');
+  if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u)){toast('ลิงก์ต้องขึ้นต้น https://script.google.com/ และลงท้าย /exec');return}
+  if(t.length<8){toast('รหัสลับต้องยาวอย่างน้อย 8 ตัวอักษร');return}
+  if(!STANDALONE){toast('ในอาร์ติแฟกต์เป็นโหมดจำลอง บันทึกจริงได้เมื่อเปิดจากไฟล์ที่อัปโหลดบน GitHub');return}
+  var old=ls.get(G_K,null);ls.set(G_K,{u:u,t:t});
+  $('gConnected').hidden=false;
+  gPing(out).then(function(){gRender();toast('บันทึกและเชื่อมต่อสำเร็จ');setTimeout(function(){location.reload()},1200)},function(){ls.set(G_K,old);gRender();$('gConnected').hidden=!gCfg()});
+});
 $('gWizard').addEventListener('click',function(){showMod('gwMod',true)});
 $('gwDone').addEventListener('click',function(){showMod('gwMod',false)});
 $('gwCopy').addEventListener('click',function(){gCopy(GS_CODE.replace('เปลี่ยนเป็นรหัสลับของคุณ',gTok()),'คัดลอกโค้ดแล้ว (ใส่รหัสลับให้อัตโนมัติ)')});
@@ -2927,7 +3184,7 @@ showLastBk();
 $('setBtn').addEventListener('click',function(){showLastBk();$('schoolName').value=school.name;showMod('setMod',true)});
 $('setDone').addEventListener('click',function(){showMod('setMod',false)});
 $('helpBtn').addEventListener('click',function(){showMod('helpMod',true)});
-['tbHelpBtn','tbBarHelp','manTbl'].forEach(function(id){$(id).addEventListener('click',function(){showMod('tblHelp',true)})});
+['tbHelpBtn','tbBarHelp','manTbl'].forEach(function(id){$(id).addEventListener('click',function(e){e.preventDefault();showMod('tblHelp',true)})});
 $('tblHelpDone').addEventListener('click',function(){showMod('tblHelp',false)});
 $('helpDone').addEventListener('click',function(){showMod('helpMod',false)});
 ['setMod','helpMod','gwMod'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target===this)showMod(id,false)})});
@@ -3069,18 +3326,18 @@ $('printBtn').addEventListener('click',function(){exportAs('pdf','บันท�
 function menu2(){}
 var shrState=null,SHR_MIME={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',jpg:'image/jpeg'};
 function shareAs(kind){
-  var x=EXPORTS[kind];
-  askName(x.ext,x.title,x.info()).then(function(nm){
-    if(nm==null)return;
-    guard(function(){return x.build().then(function(blob){
-      var fn=nm+x.ext,file=new File([blob],fn,{type:blob.type||SHR_MIME[kind]}),can=false;
-      try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
-      if(!can)return saveFile(fn,blob,'เครื่องนี้แชร์ตรงไม่ได้ จึงบันทึกเป็นไฟล์แทน');
+  var x=EXPORTS[kind],nm=fileBase();
+  guard(function(){return x.build().then(function(blob){
+    var fn=nm+x.ext,file=new File([blob],fn,{type:blob.type||SHR_MIME[kind]}),can=false;
+    try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+    if(!can)return saveFile(fn,blob,'เครื่องนี้แชร์ตรงไม่ได้ จึงบันทึกเป็นไฟล์แทน');
+    return navigator.share({files:[file],title:nm}).catch(function(e){
+      if(e&&e.name==='AbortError')return;
       shrState={file:file,blob:blob,name:fn};
       $('shrInfo').textContent=fn+' · '+fmtSize(blob.size);
       $('shrMod').hidden=false;
-    })})();
-  });
+    });
+  })})();
 }
 function shrClose(){$('shrMod').hidden=true}
 $('shrCancel').addEventListener('click',function(){shrClose();shrState=null});
@@ -3129,12 +3386,12 @@ function buildDocx(){
       if(!list.length)return;
       var none={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};
       var nb={top:none,bottom:none,left:none,right:none};
-      var cw4=[510,5700,2294];
+      var cw4=[510,3400,2800,1794];
       var cell=function(t,w){return new D.TableCell({width:{size:w,type:D.WidthType.DXA},borders:nb,children:[Pg(t)]})};
       kids.push(new D.Table({
         width:{size:8504,type:D.WidthType.DXA},columnWidths:cw4,indent:{size:567,type:D.WidthType.DXA},
         borders:D.TableBorders?D.TableBorders.NONE:undefined,
-        rows:list.map(function(p){return new D.TableRow({children:[cell(p.n,cw4[0]),cell(p.name+(p.pos?'  '+p.pos:''),cw4[1]),cell(p.role,cw4[2])]})})
+        rows:list.map(function(p){return new D.TableRow({children:[cell(p.n,cw4[0]),cell(p.name,cw4[1]),cell(p.pos||'',cw4[2]),cell(p.role||'',cw4[3])]})})
       }));
       kids.push(Pg('',{p:{spacing:{after:60}}}));
     };
@@ -3488,6 +3745,14 @@ loadFonts();
     try{fit()}catch(e){}}
   if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
   place();
+})();
+(function(){
+  var m=(location.hash||'').match(/^#join=(LTR2\.[A-Za-z0-9_-]+)/);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  var u='',k='';try{var j=JSON.parse(b64d(m[1].slice(5)));u=j.u;k=j.t}catch(e){}
+  if(!u||!k||!/^https:\/\/script\.google\.com\//.test(u)||String(k).length<8){toast('ลิงก์ชวนไม่ถูกต้อง ขอลิงก์ใหม่จากเพื่อนครู');return}
+  if(!STANDALONE){toast('ลิงก์ชวนใช้ได้เมื่อเปิดจากเว็บจริง (อาร์ติแฟกต์เป็นโหมดจำลอง)');return}
+  ls.set(G_K,{u:u,t:k});gRender();toast('เชื่อมต่อทะเบียนให้เรียบร้อยแล้ว');
 })();
 startRegistry();
 if(location.hash==='#registry')nav('registry');
