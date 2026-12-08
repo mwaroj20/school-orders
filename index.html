@@ -277,8 +277,8 @@ summary{cursor:pointer;font-weight:500;font-size:14px}
 .dlg-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .status{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
 .status .pill{background:var(--warn-bg);color:var(--warn-ink);border-radius:99px;padding:2px 10px;font-weight:500}
-.sheet .crest{display:block;height:30mm;width:auto;margin:0 auto 4mm}
-.sheet .crest-ph{width:30mm;height:30mm;margin:0 auto 4mm}
+.sheet .crest{display:block;height:24mm;width:auto;margin:0 auto 4mm}
+.sheet .crest-ph{width:24mm;height:24mm;margin:0 auto 4mm}
 .s-head{text-align:center;font-weight:700;font-size:1.25em}
 .s-no,.s-sub{text-align:center}
 .s-rule{width:60mm;border-top:1px solid var(--paper-ink);margin:3mm auto 5mm}
@@ -286,8 +286,8 @@ summary{cursor:pointer;font-weight:500;font-size:14px}
 .s-item{padding-left:31mm;text-indent:-6mm;margin:0 0 1mm}
 .s-grp{margin:3mm 0 1mm 10mm;font-weight:700}
 .s-people{margin:2mm 0 3mm 10mm;display:grid;gap:1mm}
-.s-p{display:grid;grid-template-columns:7mm 56mm 34mm minmax(0,1fr);column-gap:1.5mm}
-.s-p>span:first-child{text-align:right}
+.s-p{display:block;padding-left:8.5mm;text-indent:-8.5mm}
+.s-p .pn{display:inline-block;width:7mm;margin-right:1.5mm;text-align:right;text-indent:0}
 .s-sig{width:85mm;margin:8mm 5mm 0 auto;text-align:center}
 .s-sig .gap{height:15mm;display:flex;align-items:center;justify-content:center}
 .s-sig .signimg{max-height:15mm;max-width:60mm;display:block;mix-blend-mode:multiply}
@@ -361,13 +361,35 @@ body{padding-bottom:70px}
   .regtbl td,.regtbl th{padding:10px 14px}
   #regSwipe{display:none!important}
   .tblwrap{overflow-x:visible}
-  .mainnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);justify-content:center;align-items:center;padding:8px 0;margin:0}
   .mainnav .bgrp{flex:0 0 auto;margin:0;gap:6px;flex-wrap:nowrap}
   .mainnav .bgrp .btn{min-height:0;padding:8px 16px}
   .bar.empty{display:none}
+  body{max-width:none!important}
+  .page{max-width:none}
+  .page>#issueView{max-width:1560px;margin-left:auto;margin-right:auto}
+  .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:12px;padding:8px 0;margin:0 0 6px}
+  .top .helpbtn{justify-self:end}
+  .top .mainnav{position:static;padding:0;margin:0;justify-content:center;flex-wrap:nowrap}
+  .pvtools{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start;gap:6px}
+  .pvtools .tb{min-width:34px}
+  .pvtools .tb.on{background:var(--soft);color:var(--accent)}
+}
+@media (min-width:900px) and (max-width:1279px){
+  .top{grid-template-columns:minmax(0,1fr) auto}
+  .top .mainnav{grid-column:1 / -1;order:3;margin-top:6px}
 }
 .colchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.colchip{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}.colchip button{font:inherit;border:0;background:none;color:var(--ink);cursor:pointer;padding:6px 12px;min-height:36px}.colchip .colgo{font-weight:500}.colchip .colx{color:var(--muted);padding:6px 10px;border-left:1px solid var(--line)}.colchip .colgo:hover{background:var(--soft)}
 .gline{flex:1 1 100%;margin-top:6px;font-size:13px;color:#a15c00}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}@media (max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}}
+.sigh{margin-top:6px;padding-top:12px;border-top:1px dashed var(--line);font-weight:600;color:var(--ink)}.sigh small{font-weight:400;color:var(--muted);margin-left:6px}
+#sigopts{display:grid;gap:8px}
+#sigopts .tgo{display:flex;align-items:center;gap:0;position:relative}
+#sigopts .tgo>span:not(.signprev){flex:1;border-radius:12px;padding:11px 14px 11px 40px;color:var(--ink);font-weight:500;position:relative}
+#sigopts .tgo>span:not(.signprev)::before{content:"";position:absolute;left:13px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid var(--line);background:var(--surface);box-sizing:border-box}
+#sigopts .tgo input:checked+span::before{border-color:#3558d6;background:radial-gradient(#3558d6 0 38%,transparent 42%)}
+#sigopts .tgo .signprev{position:absolute;right:12px;top:50%;transform:translateY(-50%);min-width:0;min-height:0;height:30px;max-width:46%;padding:0 10px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;font-size:12px}
+#sigopts .tgo .signprev img{max-height:32px;display:block}
+#sigopts .sigbtns{margin:0 0 2px 4px}
 .swarn{flex:1 1 100%;margin-top:8px;padding:8px 12px;border-radius:8px;background:#fff3cd;color:#664d03;font-size:13px;line-height:1.5}
 .regtbl{min-width:640px}
 .regtbl td{white-space:nowrap;vertical-align:middle;padding:8px 12px}
@@ -683,14 +705,20 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 
     <section class="previewcol" aria-label="ดูตัวอย่าง">
     <div class="pvtools" id="pvtools" role="toolbar" aria-label="เครื่องมือตัวอย่าง">
-      <div class="tg"><button type="button" class="tb" id="ptUndo" aria-label="เลิกทำ"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="tb" id="ptRedo" aria-label="ทำซ้ำ"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div>
-      <div class="tg"><button type="button" class="tb" id="ptB" aria-label="ตัวหนา"><b>B</b></button><button type="button" class="tb" id="ptI" aria-label="ตัวเอียง"><i>I</i></button><button type="button" class="tb" id="ptU" aria-label="ขีดเส้นใต้"><u>U</u></button></div>
-      <div class="tg"><span class="aa">Aa</span><select id="ptSize" aria-label="ขนาดตัวอักษร"><option value="normal">ปกติ</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>22</option><option>24</option><option>28</option><option>32</option></select></div>
-      <div class="tg"><select id="ptStyle" aria-label="จัดแนวย่อหน้า"><option value="" selected disabled>จัดแนว</option><option value="left">ชิดซ้าย</option><option value="center">กึ่งกลาง</option><option value="right">ชิดขวา</option><option value="full">ชิดสองข้าง</option><option value="title">หัวเรื่อง</option></select></div>
-      <div class="tg"><button type="button" class="tb" id="ptTable" aria-label="แทรกตาราง"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button><button type="button" class="tb" id="ptImg" aria-label="แทรกรูปภาพ"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
-      <div class="tg"><span class="zi"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><select id="ptZoom" aria-label="ซูม"><option value="fit">พอดีจอ</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></div>
-      <div class="tg"><button type="button" class="tb wide" id="ptRuler" aria-pressed="false"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg> ไม้บรรทัด</button></div>
-      <div class="tg"><button type="button" class="tb wide" id="ptGuide" aria-pressed="false"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg> ขอบกระดาษ</button></div>
+      <div class="tg"><button type="button" class="tb" id="ptUndo" title="เลิกทำ" aria-label="เลิกทำ"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="tb" id="ptRedo" title="ทำซ้ำ" aria-label="ทำซ้ำ"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div>
+      <div class="tg"><button type="button" class="tb" id="ptB" title="ตัวหนา" aria-label="ตัวหนา"><b>B</b></button><button type="button" class="tb" id="ptI" title="ตัวเอียง" aria-label="ตัวเอียง"><i>I</i></button><button type="button" class="tb" id="ptU" title="ขีดเส้นใต้" aria-label="ขีดเส้นใต้"><u>U</u></button></div>
+      <div class="tg"><span class="aa" title="ขนาดตัวอักษร"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19L9 5l6 14M5.2 14h7.6"/><path d="M16 19l3-8 3 8M17 17h4"/></svg></span><select id="ptSize" title="ขนาดตัวอักษร" aria-label="ขนาดตัวอักษร"><option value="normal">ปกติ</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>22</option><option>24</option><option>28</option><option>32</option></select></div>
+      <div class="tg" role="group" aria-label="จัดแนวย่อหน้า">
+        <button type="button" class="tb" id="ptAL" aria-label="ชิดซ้าย" title="ชิดซ้าย"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button>
+        <button type="button" class="tb" id="ptAC" aria-label="กึ่งกลาง" title="กึ่งกลาง"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
+        <button type="button" class="tb" id="ptAR" aria-label="ชิดขวา" title="ชิดขวา"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button>
+        <button type="button" class="tb" id="ptAJ" aria-label="ชิดสองข้าง" title="ชิดสองข้าง"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button>
+        <button type="button" class="tb" id="ptHead" aria-label="หัวเรื่อง (กึ่งกลางและตัวหนา)" title="หัวเรื่อง (กึ่งกลางและตัวหนา)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16M18 4v16M6 12h12"/></svg></button>
+      </div>
+      <div class="tg"><button type="button" class="tb" id="ptTable" title="แทรกตาราง" aria-label="แทรกตาราง"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button><button type="button" class="tb" id="ptImg" title="แทรกรูปภาพหรือ QR Code" aria-label="แทรกรูปภาพ"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
+      <div class="tg"><span class="zi"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><select id="ptZoom" aria-label="ซูม" title="ซูม"><option value="fit">พอดีจอ</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></div>
+      <div class="tg"><button type="button" class="tb wide" id="ptRuler" aria-pressed="false" aria-label="ไม้บรรทัด" title="ไม้บรรทัด"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button></div>
+      <div class="tg"><button type="button" class="tb wide" id="ptGuide" aria-pressed="false" aria-label="ขอบกระดาษ" title="ขอบกระดาษ (ปรับระยะขอบ)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg></button></div>
     </div>
     <div class="mpanel" id="mpanel" hidden>
       <div class="mgrid"><div class="f"><label for="mgT">บน (มม.)</label><input type="number" id="mgT" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgR">ขวา (มม.)</label><input type="number" id="mgR" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgB">ล่าง (มม.)</label><input type="number" id="mgB" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgL">ซ้าย (มม.)</label><input type="number" id="mgL" step="0.1" min="0" max="80" inputmode="decimal"></div></div>
@@ -786,9 +814,9 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         <div class="f"><label for="schoolName">ชื่อโรงเรียน (ตั้งครั้งเดียว บันทึกไว้ในเครื่องนี้)</label><input type="text" id="schoolName"></div>
       </section>
       <section class="ss"><h4>ผู้ลงนาม</h4>
-        <div class="f"><label for="signerName">ชื่อ-สกุล</label><input type="text" id="signerName"></div>
-        <div class="f"><label for="signerPos">ตำแหน่ง</label><input type="text" id="signerPos"></div>
-        <div class="lab">ส่วนลงชื่อท้ายคำสั่ง</div>
+        <div class="f2"><div class="f"><label for="signerName">ชื่อ-สกุลผู้ลงนาม</label><input type="text" id="signerName"></div>
+        <div class="f"><label for="signerPos">ตำแหน่งผู้ลงนาม</label><input type="text" id="signerPos"></div></div>
+        <div class="lab sigh">ส่วนลงชื่อท้ายคำสั่ง <small>เลือกรูปแบบที่จะแสดงใต้ชื่อผู้ลงนาม</small></div>
         <div id="sigopts" role="radiogroup" aria-label="ส่วนลงชื่อท้ายคำสั่ง">
           <label class="tgo"><input type="radio" name="sigmode" value="default"><span>ใช้ลายเซ็นประจำของผู้ลงนาม</span><span class="signprev" id="sigDefPrev"></span></label>
           <label class="tgo"><input type="radio" name="sigmode" value="custom"><span>ใช้รูปลายเซ็นอื่น</span><span class="signprev" id="sigAltPrev"></span></label>
@@ -815,9 +843,10 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <section class="ss"><h4>จัดการรายชื่อบุคลากร</h4>
         <p class="hint">ใช้ ↑ ↓ เรียงลำดับ ✎ แก้ชื่อหรือตำแหน่ง ลำดับนี้ใช้กับรายชื่อเริ่มต้นของคำสั่งใหม่ที่สร้างจากแบบ ชื่อผู้ลงนามแก้แยกต่างหากในหัวข้อ "ผู้ลงนาม"</p>
         <ul class="plist" id="plist"></ul>
+        <p class="hint">พิมพ์เฉพาะชื่อตำแหน่ง เช่น “ครู” ในคำสั่งจะขึ้นเป็น “ตำแหน่ง ครู” ให้เองอัตโนมัติ</p>
         <div class="addp">
           <input type="text" id="newName" placeholder="ชื่อ-สกุล" aria-label="ชื่อ-สกุล">
-          <input type="text" id="newPos" placeholder="ตำแหน่ง" aria-label="ตำแหน่ง">
+          <input type="text" id="newPos" placeholder="ตำแหน่ง เช่น ครู" aria-label="ตำแหน่ง">
           <button type="button" class="btn" id="addPerson">+ เพิ่ม</button>
         </div>
       </section>
@@ -1235,7 +1264,7 @@ function buildDoc(){
     var out=[];
     (list||[]).forEach(function(x){
       var p=pinfo(x);
-      if(p)out.push({name:c(p.name),pos:c(p.pos),role:c(x.role)});
+      if(p){var ps=c(p.pos);out.push({name:c(p.name),pos:ps?(/^ตำแหน่ง/.test(ps)?ps:'ตำแหน่ง '+ps):'',role:c(x.role)})}
     });
     out.forEach(function(p,i){p.n=fm((i+1)+'.')});
     return out;
@@ -1285,7 +1314,8 @@ function renderSheet(){
     var box=el('div','s-people');
     list.forEach(function(p){
       var r=el('div','s-p');
-      r.append(el('span',null,p.n),el('span',null,p.name),el('span',null,p.pos),el('span',null,p.role));
+      var pn=el('span','pn',p.n),pt=el('span','pt',p.name+(p.pos?'  '+p.pos:'')+(p.role?'  '+p.role:''));
+      r.append(pn,pt);
       box.append(r);
     });
     sh.append(box);
@@ -1624,10 +1654,15 @@ var manualDirty=false,lastRange=null;
   $('ptB').addEventListener('click',function(){ex('bold')});
   $('ptI').addEventListener('click',function(){ex('italic')});
   $('ptU').addEventListener('click',function(){ex('underline')});
-  $('ptStyle').addEventListener('change',function(){
-    var v=this.value;this.value='';
-    if(v==='left')ex('justifyLeft');else if(v==='center')ex('justifyCenter');else if(v==='right')ex('justifyRight');else if(v==='full')ex('justifyFull');
-    else if(v==='title'){ex('justifyCenter');ex('bold')}
+  $('ptAL').addEventListener('click',function(){ex('justifyLeft')});
+  $('ptAC').addEventListener('click',function(){ex('justifyCenter')});
+  $('ptAR').addEventListener('click',function(){ex('justifyRight')});
+  $('ptAJ').addEventListener('click',function(){ex('justifyFull')});
+  $('ptHead').addEventListener('click',function(){ex('justifyCenter');ex('bold')});
+  document.addEventListener('selectionchange',function(){
+    var sel=window.getSelection();if(!sel.rangeCount||!sh.contains(sel.anchorNode))return;
+    var q=function(c){try{return document.queryCommandState(c)}catch(e){return false}};
+    [['ptB','bold'],['ptI','italic'],['ptU','underline'],['ptAL','justifyLeft'],['ptAC','justifyCenter'],['ptAR','justifyRight'],['ptAJ','justifyFull']].forEach(function(a){var b=$(a[0]);if(b){var on=q(a[1]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}});
   });
   $('ptSize').addEventListener('change',function(){
     var v=this.value,base=parseFloat(getComputedStyle(sh).fontSize)*0.75;
@@ -3081,7 +3116,7 @@ function buildDocx(){
   var jobs=[crest?imgInfo(crest):Promise.resolve(null),d.sign?imgInfo(d.sign):Promise.resolve(null)];
   return Promise.all(jobs).then(function(info){
     var ci=info[0],si=info[1];
-    if(ci){var ch=113,cw=Math.round(ch*ci.w/ci.h);
+    if(ci){var ch=91,cw=Math.round(ch*ci.w/ci.h);
       kids.push(new D.Paragraph({alignment:C,spacing:{after:120},children:[new D.ImageRun({type:imgType(crest),data:urlBytes(crest),transformation:{width:cw,height:ch}})]}));
     }else kids.push(Pg('',{p:{spacing:{after:1500}}}));
     kids.push(Pg(d.head,{run:{size:40,bold:true},p:{alignment:C}}));
@@ -3094,12 +3129,12 @@ function buildDocx(){
       if(!list.length)return;
       var none={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};
       var nb={top:none,bottom:none,left:none,right:none};
-      var cw4=[510,3062,2041,2891];
+      var cw4=[510,5700,2294];
       var cell=function(t,w){return new D.TableCell({width:{size:w,type:D.WidthType.DXA},borders:nb,children:[Pg(t)]})};
       kids.push(new D.Table({
         width:{size:8504,type:D.WidthType.DXA},columnWidths:cw4,indent:{size:567,type:D.WidthType.DXA},
         borders:D.TableBorders?D.TableBorders.NONE:undefined,
-        rows:list.map(function(p){return new D.TableRow({children:[cell(p.n,cw4[0]),cell(p.name,cw4[1]),cell(p.pos,cw4[2]),cell(p.role,cw4[3])]})})
+        rows:list.map(function(p){return new D.TableRow({children:[cell(p.n,cw4[0]),cell(p.name+(p.pos?'  '+p.pos:''),cw4[1]),cell(p.role,cw4[2])]})})
       }));
       kids.push(Pg('',{p:{spacing:{after:60}}}));
     };
@@ -3446,7 +3481,11 @@ syncForm();
 loadFonts();
 (function(){
   var mq=window.matchMedia('(min-width:900px)'),nav=document.querySelector('.mainnav'),bar=document.querySelector('.bar'),g=bar&&bar.querySelector('.bgrp');
-  function place(){if(!g||!nav)return;if(mq.matches){nav.appendChild(g);bar.classList.add('empty')}else{bar.appendChild(g);bar.classList.remove('empty')}try{fit()}catch(e){}}
+  var hdr=document.querySelector('.top'),hb=document.getElementById('helpBtn'),iv=document.getElementById('issueView');
+  function place(){if(!g||!nav)return;
+    if(mq.matches){nav.appendChild(g);bar.classList.add('empty');if(hdr&&hb&&nav.parentNode!==hdr)hdr.insertBefore(nav,hb)}
+    else{bar.appendChild(g);bar.classList.remove('empty');if(hdr&&nav.parentNode===hdr&&iv)iv.parentNode.insertBefore(nav,iv)}
+    try{fit()}catch(e){}}
   if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
   place();
 })();
