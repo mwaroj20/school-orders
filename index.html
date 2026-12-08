@@ -475,12 +475,6 @@ body{padding-bottom:70px}
 .tblbar .hbtn{width:32px;height:32px;font-size:16px}
 .tblbar .seg2{padding:2px 2px 2px 10px;gap:6px;font-size:13px}
 .tblbar .seg button{padding:5px 10px;font-size:14px}
-.joy{position:fixed;right:12px;bottom:150px;z-index:251;width:112px;height:112px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px;padding:4px;border-radius:50%;background:var(--surface);border:2px solid #3558d6;box-shadow:var(--shadow);opacity:.92;touch-action:none}
-.joy[hidden]{display:none}
-.joy button{border:0;background:none;color:#243f95;font-size:17px;line-height:1;padding:0;border-radius:50%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
-.joy button:active{background:rgba(53,88,214,.18)}
-.joy button[data-d=u]{grid-area:1/2}.joy button[data-d=l]{grid-area:2/1}.joy button[data-d=c]{grid-area:2/2;font-size:12px;color:var(--muted)}.joy button[data-d=r]{grid-area:2/3}.joy button[data-d=d]{grid-area:3/2}
-:root[data-theme="dark"] .joy button{color:#9db4ff}
 .tblbar.top{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}
 .tblov .rbar{position:absolute;height:12px;margin-top:-6px;cursor:row-resize;touch-action:none}
 .tblov .rbar::after{content:"";position:absolute;top:4px;left:calc(50% - 16px);width:32px;height:4px;border-radius:2px;background:#3558d6}
@@ -539,7 +533,7 @@ body{padding-bottom:70px}
 .tblov .tcor{width:calc(34px / var(--k));height:calc(34px / var(--k));margin:calc(-17px / var(--k)) 0 0 calc(-17px / var(--k));border-width:calc(3px / var(--k));box-sizing:border-box}
 .tblov .tbar,.tblov .rbar,.tblov .tcor{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media print{
-  .tblbar,.tblov,.joy{display:none!important}
+  .tblbar,.tblov{display:none!important}
   .sheet table.tsel{outline:none}
   .mpanel,.flbar{display:none!important}
   .fl{outline:none!important}.fl .flh{display:none!important}
@@ -617,7 +611,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 .guide details[open]>summary::before{transform:rotate(90deg)}
 .guide details>ul,.guide details>ol{margin:0;padding:2px 14px 12px 32px;color:var(--ink);line-height:1.65}
 .guide li{margin:4px 0}
-.tblbar{z-index:150!important}.joy{z-index:151!important}
+.tblbar{z-index:150!important}
 .gstatus{font-weight:600;font-size:16px;margin:2px 0 10px;color:var(--muted)}
 .gstatus.on{color:#1d7a46}
 :root[data-theme="dark"] .gstatus.on{color:#6fd39a}
@@ -646,6 +640,13 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 #gSec .f input{border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;padding:0 14px;min-height:48px}
 #gSec .f input:focus{outline:2px solid #3558d6;outline-offset:1px}
 .gact .btn#gWizard,.gact .btn#gDisc{grid-column:1 / -1}
+.gact .btn:not(.wide){white-space:nowrap;gap:6px;padding:8px 8px;font-size:14px}
+.gact .btn:not(.wide) .ic{width:17px;height:17px}
+@supports (grid-template-columns:subgrid){
+.s-people{grid-template-columns:8mm repeat(3,minmax(0,max-content));column-gap:3mm}
+.s-people.norole{grid-template-columns:8mm repeat(2,minmax(0,max-content))}
+.s-people .s-p{grid-column:1 / -1;grid-template-columns:subgrid}
+}
 </style>
 
 <div class="page" lang="th">
@@ -837,8 +838,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
     </div>
   </div>
 </div>
-<div class="joy" id="tblJoy" hidden role="group" aria-label="เลื่อนตาราง"><button type="button" data-d="u" aria-label="เลื่อนขึ้น">▲</button><button type="button" data-d="l" aria-label="เลื่อนซ้าย">◀</button><button type="button" data-d="c" class="c" aria-label="รีเซ็ตตำแหน่ง" title="แตะ = กลับตำแหน่งเดิม · ลาก = ย้ายจอยสติ๊ก">●</button><button type="button" data-d="r" aria-label="เลื่อนขวา">▶</button><button type="button" data-d="d" aria-label="เลื่อนลง">▼</button></div>
-<div class="tblbar" id="tblBar" hidden role="toolbar" aria-label="จัดการตาราง"><span class="seg2" title="ความสูงแถว"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 18h16"/><path d="M12 9v6M9.5 11.5L12 9l2.5 2.5M9.5 12.5L12 15l2.5-2.5"/></svg><button type="button" class="btn small ib" id="tbRhM" aria-label="ลดความสูงแถว" title="ลดความสูงแถว">−</button><button type="button" class="btn small ib" id="tbRhP" aria-label="เพิ่มความสูงแถว" title="เพิ่มความสูงแถว">+</button></span><span class="seg2" title="โหมดลากปรับความกว้างช่อง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span class="seg" id="tbMode"><button type="button" class="on" data-m="all" title="ลากแล้วขยับทุกแถว">ทุกแถว</button><button type="button" data-m="row" title="ลากแล้วขยับเฉพาะแถวนั้น">เฉพาะแถว</button></span></span><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbAlignLn" aria-label="จัดเส้นให้ตรงกัน" title="จัดเส้นให้ตรงกัน"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></svg></button><button type="button" class="btn primary" id="tbSize">↔ ปรับขนาด / ปิดแป้นพิมพ์</button><button type="button" class="btn ib" id="tbEdit" aria-label="แก้ข้อมูลตาราง" title="แก้ข้อมูลตาราง (เพิ่ม/ลดแถว คอลัมน์ แก้ข้อความ)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="btn ib danger" id="tbRemove" aria-label="ลบตาราง" title="ลบตาราง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbFlip" aria-label="ย้ายแถบไปบน/ล่าง" title="ย้ายแถบไปบน/ล่าง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button><button type="button" class="btn ib" id="tbBarHelp" aria-label="วิธีใช้ตาราง" title="วิธีใช้ตาราง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2.2-2.5 3.8M12 17.5h.01"/></svg></button><button type="button" class="btn primary" id="tbOk" title="เสร็จ ปิดแถบนี้"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>เสร็จ</span></button></div>
+<div class="tblbar" id="tblBar" hidden role="toolbar" aria-label="จัดการตาราง"><span class="seg2" title="ความสูงแถว"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 18h16"/><path d="M12 9v6M9.5 11.5L12 9l2.5 2.5M9.5 12.5L12 15l2.5-2.5"/></svg><button type="button" class="btn small ib" id="tbRhM" aria-label="ลดความสูงแถว" title="ลดความสูงแถว">−</button><button type="button" class="btn small ib" id="tbRhP" aria-label="เพิ่มความสูงแถว" title="เพิ่มความสูงแถว">+</button></span><span class="seg2" title="เลื่อนตารางขึ้น/ลง (กดค้างเพื่อเลื่อนต่อเนื่อง)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><button type="button" class="btn small ib" id="tbUp" aria-label="เลื่อนตารางขึ้น" title="เลื่อนตารางขึ้น"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="btn small ib" id="tbDn" aria-label="เลื่อนตารางลง" title="เลื่อนตารางลง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="btn small ib" id="tbHome" hidden aria-label="กลับตำแหน่งเดิม" title="กลับตำแหน่งเดิม"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span><span class="seg2" title="โหมดลากปรับความกว้างช่อง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span class="seg" id="tbMode"><button type="button" class="on" data-m="all" title="ลากแล้วขยับทุกแถว">ทุกแถว</button><button type="button" data-m="row" title="ลากแล้วขยับเฉพาะแถวนั้น">เฉพาะแถว</button></span></span><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbAlignLn" aria-label="จัดเส้นให้ตรงกัน" title="จัดเส้นให้ตรงกัน"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></svg></button><button type="button" class="btn primary" id="tbSize">↔ ปรับขนาด / ปิดแป้นพิมพ์</button><button type="button" class="btn ib" id="tbEdit" aria-label="แก้ข้อมูลตาราง" title="แก้ข้อมูลตาราง (เพิ่ม/ลดแถว คอลัมน์ แก้ข้อความ)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="btn ib danger" id="tbRemove" aria-label="ลบตาราง" title="ลบตาราง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbFlip" aria-label="ย้ายแถบไปบน/ล่าง" title="ย้ายแถบไปบน/ล่าง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button><button type="button" class="btn ib" id="tbBarHelp" aria-label="วิธีใช้ตาราง" title="วิธีใช้ตาราง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2.2-2.5 3.8M12 17.5h.01"/></svg></button><button type="button" class="btn primary" id="tbOk" title="เสร็จ ปิดแถบนี้"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>เสร็จ</span></button></div>
 <div class="dlgmod" id="imgMod" hidden role="dialog" aria-modal="true" aria-label="แทรกรูปภาพหรือ QR Code">
   <div class="dlg">
     <h3>แทรกรูปภาพหรือ QR Code</h3>
@@ -943,7 +943,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         <div class="gstatus" id="gStatus"></div>
         <div class="gbox" id="gConnected" hidden>
           <p class="hint ginv"><b>ชวนเพื่อนครูในโรงเรียน:</b> ส่งลิงก์ทางไลน์ให้ครูในโรงเรียนเท่านั้น เปิดแล้วเชื่อมต่อให้เองทันที <b>ลิงก์มีรหัสลับรวมอยู่ อย่าโพสต์ในที่สาธารณะ</b></p>
-          <div class="gact"><button type="button" class="btn primary wide" id="gCopyLink"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>คัดลอกลิงก์ชวนเพื่อนครู</span></button><button type="button" class="btn" id="gCopyCode"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>คัดลอกรหัสเชื่อมต่อ</span></button><button type="button" class="btn" id="gTest"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>ทดสอบการเชื่อมต่อ</span></button></div>
+          <div class="gact"><button type="button" class="btn primary wide" id="gCopyLink"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>คัดลอกลิงก์ชวนเพื่อนครู</span></button><button type="button" class="btn" id="gCopyCode" title="คัดลอกรหัสเชื่อมต่อ" aria-label="คัดลอกรหัสเชื่อมต่อ"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>คัดลอกรหัส</span></button><button type="button" class="btn" id="gTest" title="ทดสอบการเชื่อมต่อ" aria-label="ทดสอบการเชื่อมต่อ"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>ทดสอบเชื่อมต่อ</span></button></div>
           <p class="hint" id="gTestOut" role="status"></p>
         </div>
         <div class="gbox" id="gJoin">
@@ -1093,7 +1093,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <li><b>ลากช่อง: ทุกแถว / เฉพาะแถว</b> เลือกว่าแท่งที่ลากจะขยับทุกแถวหรือเฉพาะแถวนั้น</li>
       <li><b>ไอคอนเส้นตาราง</b> จัดเส้นทุกแถวให้ตรงกับแถวแรก · <b>ไอคอนดินสอ</b> เปิดกล่องตารางเดิมเพื่อเพิ่มลดแถว คอลัมน์ แก้ข้อความ และตั้ง <b>ตำแหน่งตาราง</b></li>
       <li><b>ไอคอนถังขยะ</b> ลบทั้งตาราง · <b>เสร็จ</b> ปิดแถบ · <b>?</b> เปิดหน้านี้</li>
-      <li>บนมือถือยังมีจอยสติ๊กวงกลม ▲ ◀ ▶ ▼ เลื่อนตารางทีละน้อย (กดค้างเพื่อเลื่อนเร็ว แตะ ● เพื่อกลับตำแหน่งเดิม) และปุ่ม ⇅ ย้ายแถบไปบนหรือล่างจอ</li>
+      <li><b>ปุ่มลูกศรขึ้น/ลง</b> เลื่อนทั้งตารางขึ้นหรือลงทีละน้อย (กดค้างเพื่อเลื่อนต่อเนื่องและเร็วขึ้น) ถ้าเลื่อนแล้วจะมีปุ่ม <b>↺ กลับตำแหน่งเดิม</b> ขึ้นมา · เลื่อนซ้ายขวาใช้ “ตำแหน่งตาราง” ในปุ่มดินสอ</li>
       <li>กด <span class="k">Tab</span> ในตารางเพื่อไปช่องถัดไป (ช่องสุดท้ายจะเพิ่มแถวใหม่)</li>
     </ol>
     <h4>ควรรู้</h4>
@@ -1569,6 +1569,30 @@ function pgSetPos(c){
   while((n=w.nextNode())){if(n.parentElement&&n.parentElement.closest('.pgsp'))continue;var L=n.nodeValue.length;if(c<=acc+L)return [n,c-acc];acc+=L}
   return null;
 }
+function pgMark(sg){
+  var a=sg.getRangeAt(0).cloneRange(),back=false;
+  try{back=!sg.isCollapsed&&(sg.anchorNode!==a.startContainer||sg.anchorOffset!==a.startOffset)}catch(e){}
+  var e=a.cloneRange();e.collapse(false);var st=a.cloneRange();st.collapse(true);
+  var me=document.createElement('span');me.className='pgmk';
+  var ms=null;
+  try{e.insertNode(me);if(!a.collapsed){ms=document.createElement('span');ms.className='pgmk';st.insertNode(ms)}}catch(x){me.remove();if(ms)ms.remove();return null}
+  return {s:ms,e:me,back:back};
+}
+function pgUnmark(mk,sg){
+  if(!mk||!mk.e.parentNode){return}
+  var r=document.createRange();
+  try{
+    if(mk.s&&mk.s.parentNode)r.setStartBefore(mk.s);else r.setStartBefore(mk.e);
+    r.setEndBefore(mk.e);
+  }catch(x){}
+  var ps=[mk.s&&mk.s.parentNode,mk.e.parentNode];
+  if(mk.s)mk.s.remove();mk.e.remove();
+  ps.forEach(function(q){if(q&&q.normalize)q.normalize()});
+  try{
+    sg.removeAllRanges();sg.addRange(r);
+    if(mk.back&&!r.collapsed)sg.setBaseAndExtent(r.endContainer,r.endOffset,r.startContainer,r.startOffset);
+  }catch(x){}
+}
 function pgClear(){
   var sh=$('sheet');
   sh.querySelectorAll('.pgsp').forEach(function(sp){var par=sp.parentNode;sp.remove();if(par&&par.normalize)par.normalize()});
@@ -1584,11 +1608,11 @@ function pgItems(){
     for(var i=0;i<rs.length;i++)add(rs[i],{node:n});
   }
   sh.querySelectorAll('*').forEach(function(e){
-    if(e.closest('.pgsp'))return;
+    if(e.closest('.pgsp')||e.classList.contains('pgmk'))return;
     var tg=e.tagName;
     if(tg==='BR'||tg==='COL'||tg==='COLGROUP'||tg==='TBODY'||tg==='THEAD'||tg==='TABLE'||tg==='TR'||tg==='TD'||tg==='TH')return;
     var cs=getComputedStyle(e);if(cs.position==='absolute'||cs.position==='fixed')return;
-    var hasEl=false;for(var c=e.firstElementChild;c;c=c.nextElementSibling){if(c.tagName!=='BR'){hasEl=true;break}}
+    var hasEl=false;for(var c=e.firstElementChild;c;c=c.nextElementSibling){if(c.tagName!=='BR'&&!c.classList.contains('pgmk')){hasEl=true;break}}
     if(tg==='IMG'||(!hasEl&&!/\S/.test(e.textContent)&&e.getBoundingClientRect().height>1))add(e.getBoundingClientRect(),{el:e});
   });
   out.sort(function(a,b){return a.t-b.t});
@@ -1629,9 +1653,10 @@ function paginate(){
   var sh=$('sheet');if(!sh||!sh.offsetHeight||PG.comp)return;
   var m=S.margins,mt=m.t*MM,mb=m.b*MM,H=PGH;
   if(mt+mb>H-100)return;
-  var focused=document.activeElement===sh,sel=null,sg=window.getSelection();
-  if(focused&&sg.rangeCount&&sh.contains(sg.anchorNode)){sel={a:pgCharPos(sg.anchorNode,sg.anchorOffset),f:pgCharPos(sg.focusNode,sg.focusOffset)}}
+  var focused=document.activeElement===sh,mk=null,sg=window.getSelection();
+  sh.querySelectorAll('.pgmk').forEach(function(x){x.remove()});
   if(PG.mo)PG.mo.disconnect();
+  if(focused&&sg.rangeCount&&sh.contains(sg.anchorNode))mk=pgMark(sg);
   var before=Array.prototype.map.call(sh.querySelectorAll('.pgsp'),function(x){return x.dataset.h}).join(',');
   pgClear();sh.style.minHeight='';
   var k=1,guard=0,skip=new Set(),pages=1;
@@ -1669,10 +1694,7 @@ function paginate(){
   fin.forEach(function(q){var pg=Math.floor((q.b-1)/H)+1;if(pg>n)n=pg});
   PG.n=Math.max(1,n);
   sh.style.minHeight=(PG.n*H)+'px';
-  if(sel){
-    var pa=pgSetPos(sel.a),pf=pgSetPos(sel.f);
-    if(pa&&pf){try{var r=document.createRange();r.setStart(pa[0],pa[1]);r.setEnd(pa[0],pa[1]);sg.removeAllRanges();sg.addRange(r);if(sel.f!==sel.a)sg.extend(pf[0],pf[1])}catch(e){}}
-  }
+  pgUnmark(mk,sg);
   var sig=Array.prototype.map.call(sh.querySelectorAll('.pgsp'),function(x){return x.dataset.h}).join(',')+'|'+PG.n;
   var changed=sig!==before+'|'+PG.n||sig!==PG.sig;
   PG.sig=sig;
@@ -1855,7 +1877,12 @@ var manualDirty=false,lastRange=null;
   document.addEventListener('selectionchange',function(){saveSel();
     try{$('ptB').classList.toggle('on',document.queryCommandState('bold'));$('ptI').classList.toggle('on',document.queryCommandState('italic'));$('ptU').classList.toggle('on',document.queryCommandState('underline'))}catch(e){}});
   sh.addEventListener('input',markDirty);
-  sh.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){}});
+  sh.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){
+      var sg=window.getSelection(),n=sg.anchorNode,q=n&&(n.nodeType===1?n:n.parentElement);
+      if(q&&q.closest&&q.closest('.s-p')){e.preventDefault();try{document.execCommand('insertLineBreak')}catch(x){}markDirty()}
+    }
+  });
   document.querySelectorAll('#pvtools .tb,#pvtools select').forEach(function(b){b.addEventListener('mousedown',function(e){if(b.tagName!=='SELECT')e.preventDefault()})});
   $('ptUndo').addEventListener('click',function(){ex('undo')});
   $('ptRedo').addEventListener('click',function(){ex('redo')});
@@ -2074,8 +2101,8 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   var COARSE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
   function isTyping(){return COARSE&&!!selT&&document.activeElement===sh&&!sizeMode}
   function updateUi(){
-    var bar=$('tblBar'),joy=$('tblJoy'),ov=$('tblOv'),on=!!selT,ty=isTyping();
-    bar.hidden=!on;joy.hidden=!on||ty||!COARSE;
+    var bar=$('tblBar'),ov=$('tblOv'),on=!!selT,ty=isTyping();
+    bar.hidden=!on;homeUi();
     ov.classList.toggle('typing',ty);bar.classList.toggle('typing',ty);
     bar.classList.toggle('top',ty||userTop);
     if(on)placeBar();
@@ -2151,7 +2178,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   }
   $('tbRhM').addEventListener('click',function(){rowHeight(-6)});
   $('tbRhP').addEventListener('click',function(){rowHeight(6)});
-  /* joystick: nudge table in 4 directions (hold to repeat/accelerate) */
+  /* nudge table (up/down buttons) */
   function nudge(dx,dy){
     if(!selT)return;var mm=function(v){return parseFloat(v)||0};
     selT.style.position='relative';
@@ -2159,28 +2186,24 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
     selT.style.top=(mm(selT.style.top)+dy).toFixed(1)+'mm';
     manualDirty=true;$('pvNote').hidden=false;drawOvKeep();
   }
+  function homeUi(){var h=$('tbHome');if(!h)return;h.hidden=!(selT&&(parseFloat(selT.style.top)||parseFloat(selT.style.left)))}
   (function(){
     var timer=null,t0=0;
-    function stop(){if(timer){clearInterval(timer);timer=null;drawOv()}}
-    document.querySelectorAll('#tblJoy button').forEach(function(b){
-      var d=b.dataset.d;
-      function step(){var e=Date.now()-t0,st=e>1800?2:e>900?1:0.5;
-        if(d==='l')nudge(-st,0);else if(d==='r')nudge(st,0);else if(d==='u')nudge(0,-st);else if(d==='d')nudge(0,st)}
+    function stop(){if(timer){clearInterval(timer);timer=null;drawOv();persist()}}
+    [['tbUp',-1],['tbDn',1]].forEach(function(x){
+      var b=$(x[0]),dir=x[1];
+      function step(){var e=Date.now()-t0,st=e>1800?2:e>900?1:0.5;nudge(0,dir*st);homeUi()}
       b.addEventListener('pointerdown',function(e){
-        e.preventDefault();
-        if(d==='c'){
-          var j=$('tblJoy'),r=j.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,moved=false;
-          var mv=function(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<8)return;moved=true;
-            j.style.right='auto';j.style.bottom='auto';j.style.left=Math.max(4,Math.min(innerWidth-r.width-4,r.left+dx))+'px';j.style.top=Math.max(4,Math.min(innerHeight-r.height-4,r.top+dy))+'px'};
-          var up=function(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
-            if(!moved&&selT){selT.style.left='';selT.style.top='';selT.style.position='';manualDirty=true;drawOv();toast('กลับตำแหน่งเดิมแล้ว')}};
-          document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);return}
-        t0=Date.now();step();stop();timer=setInterval(function(){step()},70);
-        try{b.setPointerCapture(e.pointerId)}catch(x){}
+        e.preventDefault();t0=Date.now();step();stop();timer=setInterval(step,70);
+        try{b.setPointerCapture(e.pointerId)}catch(z){}
       });
       ['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,stop)});
+      b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nudge(0,dir*1);homeUi()}});
       b.addEventListener('contextmenu',function(e){e.preventDefault()});
     });
+    $('tbHome').addEventListener('click',function(){
+      if(!selT)return;selT.style.left='';selT.style.top='';selT.style.position='';
+      manualDirty=true;$('pvNote').hidden=false;drawOv();homeUi();toast('กลับตำแหน่งเดิมแล้ว')});
   })();
   /* touching a table shows the controls immediately */
   var lastTap={t:null,at:0};
@@ -2223,13 +2246,12 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
     bar.style.left=cx+'px';bar.style.right='auto';bar.style.top=Math.round(y)+'px';bar.style.bottom='auto';
   }
   function placeBar(){
-    var bar=$('tblBar'),joy=$('tblJoy');
+    var bar=$('tblBar');
     if(FINE&&window.innerWidth>=900){if(!bar.hidden)placeBarDesk(bar);return}
     var vv=window.visualViewport,kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0,
       bb=kb>60?kb+8:76,top=bar.classList.contains('top');
     bar.style.bottom=top?'':bb+'px';
     var bh=top?0:(bar.offsetHeight||64)+8;
-    if(!joy.style.top)joy.style.bottom=(bb+bh+6)+'px';
   }
   window.addEventListener('scroll',function(){if(selT)placeBar()},{passive:true});
   (function(){var h=document.getElementById('hold');if(h)h.addEventListener('scroll',function(){if(selT)placeBar()},{passive:true})})();
