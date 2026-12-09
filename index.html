@@ -295,19 +295,19 @@ summary{cursor:pointer;font-weight:500;font-size:14px}
 .dlg-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .status{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
 .status .pill{background:var(--warn-bg);color:var(--warn-ink);border-radius:99px;padding:2px 10px;font-weight:500}
-.sheet .crest{display:block;height:24mm;width:auto;margin:0 auto -1.5mm}
+.sheet .crest{display:block;height:24mm;width:auto;margin:0 auto calc(5pt - 1.5mm)}
 .sheet .crest-ph{width:24mm;height:24mm;margin:0 auto 0}
-.s-head{text-align:center;font-weight:700;font-size:1.25em}
+.s-head{text-align:center;font-weight:700;font-size:16pt}
 .s-no,.s-sub{text-align:center}
 .s-rule{width:60mm;border-top:1px solid var(--paper-ink);margin:3mm auto 5mm}
 .s-par{text-indent:25mm;text-align:left;margin:0 0 2mm}
 .s-item{padding-left:31mm;text-indent:-6mm;margin:0 0 1mm}
 .s-grp{margin:3mm 0 1mm 10mm;font-weight:700}
 .s-people{margin:2mm 0 3mm 10mm;display:grid;gap:1mm}
-.s-p{display:grid;grid-template-columns:8mm 56mm minmax(0,1fr) 40mm;column-gap:2mm;align-items:start}
+.s-p{display:grid;grid-template-columns:8mm 56mm minmax(0,1fr) 40mm;column-gap:5mm;align-items:start}
 .s-people.norole .s-p{grid-template-columns:8mm 62mm minmax(0,1fr)}
 .s-people.norole .prole{display:none}
-.s-p .pn{text-align:right}
+.s-p .pn{text-align:right;margin-right:-4.5mm}
 .s-sig{width:85mm;margin:8mm 5mm 0 auto;text-align:center}
 .s-sig .gap{height:15mm;display:flex;align-items:center;justify-content:center}
 .s-sig .signimg{max-height:15mm;max-width:60mm;display:block;mix-blend-mode:multiply}
@@ -623,10 +623,10 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
   .tblbar #tbFlip{display:none}
 }
 .guide details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface)}
-.guide summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guide summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
 .guide summary::-webkit-details-marker{display:none}
-.guide summary::before{content:"▸";color:var(--muted);transition:transform .15s}
-.guide details[open]>summary::before{transform:rotate(90deg)}
+.guide summary::after{content:"▾";flex:none;margin-left:auto;color:var(--muted);transition:transform .15s}
+.guide details[open]>summary::after{transform:rotate(180deg)}
 .guide details>ul,.guide details>ol{margin:0;padding:2px 14px 12px 32px;color:var(--ink);line-height:1.65}
 .guide li{margin:4px 0}
 .tblbar{z-index:150!important}
@@ -661,9 +661,10 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 .gact .btn:not(.wide){white-space:nowrap;gap:6px;padding:8px 8px;font-size:14px}
 .gact .btn:not(.wide) .ic{width:17px;height:17px}
 @supports (grid-template-columns:subgrid){
-.s-people{grid-template-columns:8mm repeat(3,minmax(0,max-content));column-gap:3mm}
-.s-people.norole{grid-template-columns:8mm repeat(2,minmax(0,max-content))}
-.s-people .s-p{grid-column:1 / -1;grid-template-columns:subgrid}
+.s-people{grid-template-columns:8mm repeat(3,minmax(0,max-content));column-gap:7mm}
+.s-people.norole{grid-template-columns:8mm repeat(2,minmax(0,max-content));column-gap:7mm}
+.s-people .s-p{grid-column:1 / -1;grid-template-columns:subgrid;column-gap:7mm}
+.s-people .s-p .pn{margin-right:-6.5mm}
 }
 
 .cammod{position:fixed;inset:0;z-index:205;background:#0b0d14;color:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:var(--ui)}
@@ -697,6 +698,10 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 .sethead .btn{min-height:36px;padding:4px 14px;font-size:14px;flex:none}
 .sethead h3 .cnt{color:var(--accent);font-weight:600}
 .btn.wide{width:100%}
+#hlpQ{width:100%;box-sizing:border-box}
+.guide .gdo{display:flex;margin:8px 0;max-width:100%;text-align:left;border-color:#243f95;color:#243f95;background:var(--surface)}
+.guide .gdo.primary{background:#243f95;color:#fff;margin:4px 0 10px}
+.guide code{background:var(--field);padding:1px 6px;border-radius:6px;font-size:.92em}
 #colMod #saveBtn{margin:6px 0 4px}
 .menu{position:fixed;top:0;left:0;z-index:120;width:min(320px,calc(100vw - 24px));overflow:auto;padding:8px;gap:2px;border-radius:14px}
 .menu .mi{min-height:48px;padding:8px 12px}
@@ -795,8 +800,8 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         <p class="hint">ช่วง “……” ในข้อความตัวอย่างคือจุดที่ต้องเติมเอง จะไฮไลต์สีเหลืองในหน้าตัวอย่าง และไม่ติดไปในไฟล์ที่ส่งออก</p>
                 <div class="f">
           <label id="tplLb">แบบคำสั่ง <small class="muted">(กดเลือก)</small></label>
-          <div class="tchips" id="tchips" role="group" aria-labelledby="tplLb"><div class="tgrp"><div class="tgh">คณะกรรมการและโครงการ</div><div class="tgl"><button type="button" class="tchip" data-t="committee" aria-pressed="false" title="แต่งตั้งคณะกรรมการ">คณะกรรมการทั่วไป</button><button type="button" class="tchip" data-t="project" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม">โครงการ / กิจกรรม</button><button type="button" class="tchip" data-t="actionplan" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี">แผนปฏิบัติการ</button><button type="button" class="tchip" data-t="party4" aria-pressed="false" title="แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย">ภาคี 4 ฝ่าย</button><button type="button" class="tchip" data-t="curric" aria-pressed="false" title="แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา">พัฒนาหลักสูตร</button><button type="button" class="tchip" data-t="qa" aria-pressed="false" title="แต่งตั้งคณะกรรมการประกันคุณภาพภายใน">ประกันคุณภาพ</button><button type="button" class="tchip" data-t="sar" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)">ประเมินตนเอง (SAR)</button><button type="button" class="tchip" data-t="sdc" aria-pressed="false" title="แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน">ดูแลนักเรียน</button><button type="button" class="tchip" data-t="safety" aria-pressed="false" title="แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย">สถานศึกษาปลอดภัย</button><button type="button" class="tchip" data-t="sports" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา">แข่งขันกีฬา</button><button type="button" class="tchip" data-t="lunch" aria-pressed="false" title="แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน">อาหารกลางวัน</button><button type="button" class="tchip" data-t="freefund" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานเงินอุดหนุนเรียนฟรี 15 ปี">เงินเรียนฟรี 15 ปี</button></div></div><div class="tgrp"><div class="tgh">พัสดุและการเงิน</div><div class="tgl"><button type="button" class="tchip" data-t="spec" aria-pressed="false" title="แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง">ราคากลาง / TOR</button><button type="button" class="tchip" data-t="inspect" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจรับพัสดุ">ตรวจรับพัสดุ</button><button type="button" class="tchip" data-t="supply" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่พัสดุ">เจ้าหน้าที่พัสดุ</button><button type="button" class="tchip" data-t="audit" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี">ตรวจสอบพัสดุ</button><button type="button" class="tchip" data-t="finance" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่การเงินและบัญชี">การเงินและบัญชี</button></div></div><div class="tgrp"><div class="tgh">บุคลากรและงานประจำ</div><div class="tgl"><button type="button" class="tchip" data-t="duty" aria-pressed="false" title="มอบหมายหน้าที่ครูและบุคลากร">มอบหมายหน้าที่</button><button type="button" class="tchip" data-t="dayduty" aria-pressed="false" title="แต่งตั้งครูเวรประจำวัน">ครูเวรประจำวัน</button><button type="button" class="tchip" data-t="homeroom" aria-pressed="false" title="แต่งตั้งครูประจำชั้น">ครูประจำชั้น</button><button type="button" class="tchip" data-t="stucouncil" aria-pressed="false" title="แต่งตั้งครูที่ปรึกษาสภานักเรียน">สภานักเรียน</button><button type="button" class="tchip" data-t="janitor" aria-pressed="false" title="มอบหมายหน้าที่นักการภารโรง">นักการภารโรง</button><button type="button" class="tchip" data-t="acting" aria-pressed="false" title="มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ">แทน ผอ.</button><button type="button" class="tchip" data-t="travel" aria-pressed="false" title="ให้ไปราชการ">ให้ไปราชการ</button></div></div><div class="tgrp"><div class="tgh">อื่น ๆ</div><div class="tgl"><button type="button" class="tchip" data-t="other" aria-pressed="false" title="อื่น ๆ (เขียนเอง)">เขียนเอง</button></div></div></div>
-          <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="actionplan">แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี</option><option value="party4">แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย</option><option value="curric">แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา</option><option value="qa">แต่งตั้งคณะกรรมการประกันคุณภาพภายใน</option><option value="sar">แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)</option><option value="sdc">แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน</option><option value="safety">แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย</option><option value="sports">แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="freefund">แต่งตั้งคณะกรรมการดำเนินงานเงินอุดหนุนเรียนฟรี 15 ปี</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="audit">แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="stucouncil">แต่งตั้งครูที่ปรึกษาสภานักเรียน</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="acting">มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ</option><option value="travel">ให้ไปราชการ</option><option value="other">อื่น ๆ (เขียนเอง)</option></select>
+          <div class="tchips" id="tchips" role="group" aria-labelledby="tplLb"><div class="tgrp"><div class="tgh">คณะกรรมการและโครงการ</div><div class="tgl"><button type="button" class="tchip" data-t="committee" aria-pressed="false" title="แต่งตั้งคณะกรรมการ">คณะกรรมการทั่วไป</button><button type="button" class="tchip" data-t="project" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม">โครงการ / กิจกรรม</button><button type="button" class="tchip" data-t="actionplan" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี">แผนปฏิบัติการ</button><button type="button" class="tchip" data-t="party4" aria-pressed="false" title="แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย">ภาคี 4 ฝ่าย</button><button type="button" class="tchip" data-t="curric" aria-pressed="false" title="แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา">พัฒนาหลักสูตร</button><button type="button" class="tchip" data-t="qa" aria-pressed="false" title="แต่งตั้งคณะกรรมการประกันคุณภาพภายใน">ประกันคุณภาพ</button><button type="button" class="tchip" data-t="sar" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)">ประเมินตนเอง (SAR)</button><button type="button" class="tchip" data-t="sdc" aria-pressed="false" title="แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน">ดูแลนักเรียน</button><button type="button" class="tchip" data-t="safety" aria-pressed="false" title="แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย">สถานศึกษาปลอดภัย</button><button type="button" class="tchip" data-t="sports" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา">แข่งขันกีฬา</button><button type="button" class="tchip" data-t="lunch" aria-pressed="false" title="แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน">อาหารกลางวัน</button><button type="button" class="tchip" data-t="freefund" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี)">เรียนฟรี 15 ปี</button></div></div><div class="tgrp"><div class="tgh">พัสดุและการเงิน</div><div class="tgl"><button type="button" class="tchip" data-t="spec" aria-pressed="false" title="แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง">ราคากลาง / TOR</button><button type="button" class="tchip" data-t="inspect" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจรับพัสดุ">ตรวจรับพัสดุ</button><button type="button" class="tchip" data-t="supply" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่พัสดุ">เจ้าหน้าที่พัสดุ</button><button type="button" class="tchip" data-t="audit" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี">ตรวจสอบพัสดุ</button><button type="button" class="tchip" data-t="finance" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่การเงินและบัญชี">การเงินและบัญชี</button></div></div><div class="tgrp"><div class="tgh">บุคลากรและงานประจำ</div><div class="tgl"><button type="button" class="tchip" data-t="duty" aria-pressed="false" title="มอบหมายหน้าที่ครูและบุคลากร">มอบหมายหน้าที่</button><button type="button" class="tchip" data-t="dayduty" aria-pressed="false" title="แต่งตั้งครูเวรประจำวัน">ครูเวรประจำวัน</button><button type="button" class="tchip" data-t="homeroom" aria-pressed="false" title="แต่งตั้งครูประจำชั้น">ครูประจำชั้น</button><button type="button" class="tchip" data-t="stucouncil" aria-pressed="false" title="แต่งตั้งครูที่ปรึกษาสภานักเรียน">สภานักเรียน</button><button type="button" class="tchip" data-t="janitor" aria-pressed="false" title="มอบหมายหน้าที่นักการภารโรง">นักการภารโรง</button><button type="button" class="tchip" data-t="acting" aria-pressed="false" title="มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ">แทน ผอ.</button><button type="button" class="tchip" data-t="travel" aria-pressed="false" title="ให้ไปราชการ">ให้ไปราชการ</button></div></div><div class="tgrp"><div class="tgh">อื่น ๆ</div><div class="tgl"><button type="button" class="tchip" data-t="other" aria-pressed="false" title="อื่น ๆ (เขียนเอง)">เขียนเอง</button></div></div></div>
+          <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="actionplan">แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี</option><option value="party4">แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย</option><option value="curric">แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา</option><option value="qa">แต่งตั้งคณะกรรมการประกันคุณภาพภายใน</option><option value="sar">แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)</option><option value="sdc">แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน</option><option value="safety">แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย</option><option value="sports">แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="freefund">แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี)</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="audit">แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="stucouncil">แต่งตั้งครูที่ปรึกษาสภานักเรียน</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="acting">มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ</option><option value="travel">ให้ไปราชการ</option><option value="other">อื่น ๆ (เขียนเอง)</option></select>
         </div>
         <div class="f cols" id="colBox">
           <label>คอลเล็กชั่นของฉัน — ต้นแบบคำสั่งที่ใช้บ่อย <small class="muted" id="colHint"></small></label>
@@ -1077,8 +1082,10 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
   <div class="dlg setdlg guide">
     <div class="sethead"><h3>คู่มือการใช้งาน</h3><button type="button" id="helpDone" class="btn">ปิด</button></div>
     <div class="setbody">
-    <p class="hint">กดหัวข้อเพื่อเปิด/ปิด · อ่านเฉพาะข้อที่ต้องการได้ · คู่มือนี้มีที่เดียว เปิดจากปุ่ม “คู่มือ” มุมขวาบนของหน้าจอหลัก</p>
-    <details open><summary>1. เริ่มทำคำสั่งฉบับแรก (4 ขั้นตอน)</summary>
+    <div class="f"><input type="search" id="hlpQ" placeholder="ค้นหา เช่น เชื่อมทะเบียน, คัดลอกโค้ด, สแกน, ลายเซ็น" autocomplete="off" aria-label="ค้นหาในคู่มือ"></div>
+    <p class="hint" id="hlpCnt">18 หัวข้อ — พิมพ์คำค้นเพื่อกรอง · คู่มือนี้มีที่เดียว เปิดจากปุ่ม “คู่มือ” หน้าจอหลัก</p>
+    <p class="hint" id="hlpNone" hidden>ไม่พบหัวข้อที่ตรงกับคำค้น</p>
+    <details><summary>1. เริ่มทำคำสั่งฉบับแรก (4 ขั้นตอน)</summary>
       <ol>
         <li>กด <b>จัดทำคำสั่งใหม่</b> แล้วเลือก <b>แบบคำสั่ง</b> ที่ใกล้เคียงที่สุด (จัดเป็นหมวด: คณะกรรมการและโครงการ / พัสดุและการเงิน / บุคลากรและงานประจำ)</li>
         <li>กรอกข้อมูลทีละส่วน: เลขที่คำสั่ง → เนื้อหา (เรื่อง เหตุผล รายชื่อ หน้าที่) → ผู้ลงนาม → วันที่</li>
@@ -1147,15 +1154,61 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         <li><b>เพิ่มเติม → แชร์</b> เลือก PDF / Word / รูป JPG ระบบสร้างไฟล์ (ตั้งชื่ออัตโนมัติ) แล้วเปิดหน้าต่างแชร์ของเครื่อง เลือกแอป เช่น LINE ได้ทันที ถ้าเครื่องแชร์ตรงไม่ได้ จะบันทึกเป็นไฟล์แทน · <b>คัดลอกรูปภาพ</b> แล้ววางในแชตได้เลย</li>
       </ul>
     </details>
-    <details><summary>10. ลงทะเบียนและดูทะเบียน</summary>
+    <details><summary>10. ลงทะเบียนและดูทะเบียน (ใช้ทุกวัน)</summary>
       <ul>
-        <li>กด <b>ลงทะเบียน</b> เลขที่คำสั่งจะถูกจองโดยระบบ ไม่ซ้ำและไม่ข้าม ถ้าลบรายการ เลขจะไม่ถูกนำกลับมาใช้ซ้ำ</li>
-        <li><b>ดูทะเบียน</b> ค้นหาเลขที่/เรื่อง/ผู้ลงนาม เลือกปี เปิดคำสั่งกลับมาแก้ไข ลบ และกดไอคอน PDF เพื่อเปิดไฟล์</li>
-        <li>เชื่อม Google Sheets: ตั้งค่า → ทะเบียนคำสั่ง (Google Sheets) → ทำตามขั้นตอนบนหน้าจอ (วางโค้ดใน Apps Script, ติ๊กสิทธิ์ ไดรฟ์ + ชีต แล้ว “ทำให้ใช้งานได้” เป็นเว็บแอป ผู้มีสิทธิ์: ทุกคน) จากนั้นวางลิงก์และรหัสลับ เพื่อนครูเชื่อมต่อได้ด้วยลิงก์ชวนในหน้าตั้งค่า</li>
-        <li>เปลี่ยนโค้ดหรือรหัสลับใน Apps Script แล้ว ต้องสร้างเวอร์ชันใหม่ของการทำให้ใช้งานได้ทุกครั้ง</li>
+        <li>กด <b>ลงทะเบียน</b> ระบบจองเลขที่คำสั่งให้ ไม่ซ้ำและไม่ข้าม พร้อมเก็บไฟล์ PDF ของคำสั่ง ถ้าลบรายการ เลขจะไม่ถูกนำกลับมาใช้ซ้ำ</li>
+        <li>กด <b>ดูทะเบียน (n)</b> ค้นหาด้วยเลขที่ เรื่อง หรือผู้ลงนาม เลือกปี พ.ศ. เปิดคำสั่งกลับมาแก้ไข ลบ หรือกดไอคอน PDF เพื่อเปิดไฟล์ · ปุ่ม <b>ส่งออก</b> ได้เป็นไฟล์ Excel (CSV)</li>
+        <li>ถ้ายังไม่ได้เชื่อม Google Sheets ทะเบียนจะเก็บในเครื่องนี้เท่านั้น และไม่ซิงก์กับเครื่องอื่น ควรเชื่อมตามหัวข้อถัดไป</li>
       </ul>
     </details>
-    <details><summary>11. ตั้งค่า</summary>
+    <details><summary>11. สร้างทะเบียน Google Sheets ทีละขั้น (ทำครั้งเดียว)</summary>
+      <button type="button" class="btn primary gdo" data-do="wiz">เปิดตัวช่วยสร้างทะเบียน (แนะนำ ง่ายกว่า)</button>
+      <p class="hint">ใช้เวลาประมาณ 10–15 นาที ทำบนคอมพิวเตอร์ ใช้บัญชี Google ของโรงเรียน/ผู้ดูแล <b>ไม่ต้องคิดรหัสลับเอง</b> ปุ่มคัดลอกโค้ดจะสุ่มรหัสลับที่คาดเดายากและใส่ในแอปนี้ให้แล้ว</p>
+      <ol>
+        <li>เปิด <b>sheets.google.com</b> › สร้างสเปรดชีตเปล่า ตั้งชื่อว่า “ทะเบียนคำสั่ง” (แผ่นงานข้างในระบบสร้างให้เอง)</li>
+        <li>เมนู <b>ส่วนขยาย › Apps Script</b> จะเปิดแท็บใหม่</li>
+        <li>คลิกในช่องโค้ด กด <b>Ctrl+A</b> แล้ว Delete เพื่อลบของเดิม จากนั้นกดปุ่มข้างล่าง แล้ววางด้วย <b>Ctrl+V</b>
+          <button type="button" class="btn gdo" data-do="code">คัดลอกโค้ด Code.gs (พร้อมรหัสลับสุ่ม)</button></li>
+        <li>กด <b>Ctrl+S</b> (บันทึก) <b>ไม่ต้องแก้รหัสลับ</b> เพราะโค้ดที่คัดลอกมีรหัสสุ่มใส่ไว้แล้ว และแอปนี้จำรหัสเดียวกันไว้ให้</li>
+        <li><b>ตั้งสิทธิ์:</b> กดไอคอนฟันเฟือง “การตั้งค่าโครงการ” ทางซ้าย › ติ๊ก <b>แสดงไฟล์ Manifest “appsscript.json” ในตัวแก้ไข</b> › กลับไป “ตัวแก้ไข” (ไอคอน &lt; &gt;) › คลิกไฟล์ <b>appsscript.json</b> › Ctrl+A ลบของเดิม › กดปุ่มข้างล่าง วาง Ctrl+V แล้ว Ctrl+S
+          <button type="button" class="btn gdo" data-do="mf">คัดลอกสิทธิ์ (appsscript.json)</button></li>
+        <li><b>ให้สิทธิ์ Google Drive:</b> คลิกกลับไปไฟล์โค้ด (Code.gs) › ในช่องข้างปุ่ม “เรียกใช้” เลือกฟังก์ชัน <b>authorize</b> › กด <b>เรียกใช้</b> › ตรวจสอบสิทธิ์ › เลือกบัญชี › <b>ขั้นสูง</b> › <b>ไปที่ … (ไม่ปลอดภัย)</b> › ติ๊กสิทธิ์ ไดรฟ์ และ ชีต ให้ครบ › <b>อนุญาต</b> (คำเตือน “Google ยังไม่ได้ตรวจสอบแอป” เป็นเรื่องปกติ เพราะเป็นสคริปต์ที่คุณสร้างเอง ถ้ามีหน้าต่างถามเปิดแอปอีเมล กด Esc ปิดได้)</li>
+        <li><b>Deploy:</b> ปุ่มสีน้ำเงิน <b>การทำให้ใช้งานได้ › การทำให้ใช้งานได้รายการใหม่</b> › ไอคอนฟันเฟือง เลือก <b>เว็บแอป</b> › ดำเนินการเป็น: <b>ฉัน</b> › ผู้ที่มีสิทธิ์เข้าถึง: <b>ทุกคน</b> › <b>ทำให้ใช้งานได้</b></li>
+        <li>คัดลอก <b>URL ของเว็บแอป</b> (ลงท้ายด้วย <code>/exec</code>) แล้วกลับมาวางในช่องของตัวช่วย กด <b>เชื่อมต่อ</b> เมื่อขึ้น “✓ เชื่อมต่อทะเบียนแล้ว” ถือว่าเสร็จ
+          <button type="button" class="btn gdo" data-do="wiz">เปิดตัวช่วยเพื่อวางลิงก์</button></li>
+      </ol>
+      <p><b>ถ้าแก้โค้ดภายหลัง</b> ต้อง Deploy เป็น “เวอร์ชันใหม่” ทุกครั้ง ดูหัวข้อ “อัปเดตโค้ดทะเบียน”</p>
+    </details>
+    <details><summary>12. ต่อแอปเข้ากับทะเบียนในเครื่องอื่น (มือถือ / คอมเครื่องอื่น)</summary>
+      <ol>
+        <li>เครื่องที่ตั้งทะเบียนไว้แล้ว: ไปที่ <b>ตั้งค่า → ทะเบียนคำสั่ง (Google Sheets)</b> กด <b>คัดลอกลิงก์ชวนเพื่อนครู</b> (หรือ <b>คัดลอกรหัส</b> ถ้าต้องการเฉพาะรหัส)</li>
+        <li>ส่งลิงก์ให้เครื่องใหม่ เช่น ทาง LINE ตัวเองหรือกลุ่มครู แล้ว<b>เปิดลิงก์</b> ในเครื่องนั้น ระบบจะเชื่อมต่อให้เองทันที</li>
+        <li>ถ้าเปิดลิงก์ไม่ได้ ให้ไปที่ ตั้งค่า → ทะเบียนคำสั่ง ช่อง “ฉันได้รับลิงก์หรือรหัสจากเพื่อนครู” วางลิงก์หรือรหัส (ขึ้นต้น <b>LTR2.</b>) แล้วกด <b>เชื่อมต่อ</b></li>
+        <li>เปิดมาแล้วขึ้น “✓ เชื่อมต่อทะเบียนแล้ว” แสดงว่าสำเร็จ จากนั้นเลขที่และรายการคำสั่งจะตรงกันทุกเครื่อง</li>
+      </ol>
+    </details>
+    <details><summary>13. ชวนเพื่อนครู / ข้อควรระวังเรื่องรหัสลับ</summary>
+      <ul>
+        <li>ลิงก์ชวนมี<b>รหัสลับรวมอยู่</b> ใครมีลิงก์ก็เพิ่ม/ลบคำสั่งในทะเบียนได้ ส่งเฉพาะครูในโรงเรียน ห้ามโพสต์ในที่สาธารณะหรือกลุ่มที่มีคนนอก</li>
+        <li>ถ้าลิงก์หลุด ให้เปลี่ยนรหัสลับ: แก้บรรทัด <b>TOKEN</b> ในโค้ด Apps Script (หรือสร้างตัวช่วยใหม่) แล้วทำเวอร์ชันใหม่ตามหัวข้ออัปเดตโค้ด จากนั้นชวนใหม่ด้วยลิงก์ใหม่ เครื่องที่ใช้รหัสเก่าจะเชื่อมต่อไม่ได้</li>
+      </ul>
+    </details>
+    <details><summary>14. ทดสอบ ตั้งค่าขั้นสูง และตัดการเชื่อมต่อ</summary>
+      <ul>
+        <li><b>ทดสอบเชื่อมต่อ</b> ตรวจว่าแอปคุยกับทะเบียนได้ ผลขึ้นที่บรรทัดใต้ปุ่ม</li>
+        <li><b>ตั้งค่าขั้นสูง / เปลี่ยนทะเบียน</b> ใส่ลิงก์เว็บแอป (/exec) และรหัสลับด้วยตัวเอง แล้วกด <b>บันทึกและทดสอบ</b> ใช้เมื่อย้ายไปทะเบียนไฟล์ใหม่</li>
+        <li><b>ตัดการเชื่อมต่อ</b> เครื่องนี้จะกลับไปใช้ทะเบียนในเครื่อง ข้อมูลใน Google Sheets ไม่ถูกลบ</li>
+      </ul>
+    </details>
+    <details><summary>15. อัปเดตโค้ดทะเบียน เมื่อได้โค้ดรุ่นใหม่</summary>
+      <ol>
+        <li>เปิด Apps Script ของไฟล์ทะเบียน (Google Sheets → ส่วนขยาย › Apps Script)</li>
+        <li>เปิดตัวช่วยสร้างทะเบียนในแอป กด <b>คัดลอกโค้ด</b> ไปวางทับโค้ดเดิม (Ctrl+A, Ctrl+V, Ctrl+S) <b>ต้องใช้โค้ดจากปุ่มคัดลอกในแอปเท่านั้น</b> เพื่อให้รหัสลับตรงกัน</li>
+        <li>กด <b>การทำให้ใช้งานได้ › จัดการการทำให้ใช้งานได้</b> › ไอคอนดินสอ › เวอร์ชัน เลือก <b>เวอร์ชันใหม่</b> › <b>ทำให้ใช้งานได้</b> (ลิงก์ /exec เดิมใช้ต่อได้ ไม่ต้องเชื่อมใหม่)</li>
+        <li>ถ้าไม่ทำเวอร์ชันใหม่ ระบบจะยังใช้โค้ดเก่าอยู่ แม้จะวางโค้ดใหม่แล้ว</li>
+      </ol>
+    </details>
+    <details><summary>16. ตั้งค่า</summary>
       <ul>
         <li><b>หน่วยงาน</b> ชื่อโรงเรียน ตราครุฑ และข้อความที่ใช้หัวคำสั่ง</li>
         <li><b>ผู้ลงนาม</b> ชื่อ-ตำแหน่ง และส่วนลงชื่อท้ายคำสั่ง 4 แบบ: ใช้ลายเซ็นประจำ (ตั้ง/เปลี่ยนลายเซ็นได้ในหัวข้อย่อยที่อยู่ถัดลงมา) / ใช้รูปลายเซ็นอื่น / เว้นว่างไว้เซ็นด้วยปากกา / ไม่แสดงส่วนลงชื่อ</li>
@@ -1164,17 +1217,19 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         <li><b>สำรองข้อมูลเป็นไฟล์</b> ควรทำเป็นระยะ ใช้ย้ายเครื่องหรือกู้ข้อมูล และ <b>นำเข้าข้อมูลจากไฟล์</b> เพื่อกลับคืน</li>
       </ul>
     </details>
-    <details><summary>12. ติดตั้งเป็นไอคอนบนหน้าจอ</summary>
+    <details><summary>17. ติดตั้งเป็นไอคอนบนหน้าจอ</summary>
       <ul>
         <li><b>iPhone/iPad (Safari):</b> กดปุ่มแชร์ → “เพิ่มไปยังหน้าจอโฮม” · <b>Android (Chrome):</b> เมนู ⋮ → “ติดตั้งแอป” หรือ “เพิ่มลงในหน้าจอหลัก” · <b>คอมพิวเตอร์ (Chrome/Edge):</b> ไอคอนติดตั้งที่ช่องที่อยู่เว็บ</li>
       </ul>
     </details>
-    <details><summary>13. แก้ปัญหาที่พบบ่อย</summary>
+    <details><summary>18. แก้ปัญหาที่พบบ่อย</summary>
       <ul>
         <li><b>ข้อมูลหาย</b> ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนั้น ถ้าล้างข้อมูลเว็บจะหาย ให้สำรองข้อมูลเป็นไฟล์ไว้เสมอ</li>
         <li><b>ตัวอักษรในตัวอย่างไม่เหมือน PDF</b> รอให้ฟอนต์โหลดครบ (ครั้งแรกใช้เวลาสักครู่) แล้วลองใหม่</li>
         <li><b>กล้องเปิดไม่ได้</b> ตรวจว่าอนุญาตให้ใช้กล้องแล้ว หรือกด “กล้องระบบ”</li>
         <li><b>ลงทะเบียนไม่ได้</b> ตรวจว่าลิงก์ลงท้าย /exec รหัสลับตรงกับใน Apps Script และสร้างเวอร์ชันใหม่แล้ว</li>
+        <li><b>ขึ้น “ไม่มีสิทธิ์”/ขอสิทธิ์ซ้ำ</b> เรียกฟังก์ชัน authorize ใหม่ และติ๊กสิทธิ์ ไดรฟ์ + ชีต ให้ครบ</li>
+        <li><b>เปิดลิงก์ชวนแล้วไม่เชื่อมต่อ</b> ตรวจว่าลิงก์ขึ้นต้นด้วย https และมี #join= ครบ (LINE บางครั้งตัดลิงก์ยาว) หรือใช้ “คัดลอกรหัส” แล้ววางในตั้งค่าแทน</li>
         <li><b>หน้าจอแสดงของเก่า</b> กด Ctrl+F5 (คอม) หรือปิดแล้วเปิดแอปใหม่ (มือถือ)</li>
       </ul>
     </details>
@@ -1482,10 +1537,10 @@ var TPL={
     people:function(){return commPeople()}
   },
   freefund:{
-    subject:function(y){return 'แต่งตั้งคณะกรรมการดำเนินงานเงินอุดหนุนเรียนฟรี 15 ปี ประจำปีการศึกษา '+y},
-    reason:'เพื่อให้การบริหารจัดการเงินอุดหนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี) ของโรงเรียนบ้านแก่งเจริญ เป็นไปอย่างถูกต้อง โปร่งใส และตรวจสอบได้',
-    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการดำเนินงานเงินอุดหนุนเรียนฟรี 15 ปี ประกอบด้วย',
-    duties:'ให้คณะกรรมการมีหน้าที่จัดทำแผนการใช้จ่ายเงิน ดำเนินการจัดหาหนังสือเรียน อุปกรณ์การเรียน เครื่องแบบนักเรียน และกิจกรรมพัฒนาคุณภาพผู้เรียนให้ถูกต้องตามระเบียบ ควบคุมการเบิกจ่าย จัดทำรายงานผล และเสนอต่อผู้อำนวยการโรงเรียน',
+    subject:function(y){return 'แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี) ประจำปีการศึกษา '+y},
+    reason:'เพื่อให้การดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี) ของโรงเรียนบ้านแก่งเจริญ เป็นไปอย่างถูกต้อง โปร่งใส และตรวจสอบได้',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน ประกอบด้วย',
+    duties:'ให้คณะกรรมการมีหน้าที่จัดทำแผนการใช้จ่ายเงินอุดหนุน ดำเนินการเกี่ยวกับค่าจัดการเรียนการสอน ค่าหนังสือเรียน ค่าอุปกรณ์การเรียน ค่าเครื่องแบบนักเรียน และค่ากิจกรรมพัฒนาคุณภาพผู้เรียนให้ถูกต้องตามระเบียบ ควบคุมการเบิกจ่าย จัดทำรายงานผล และเสนอต่อผู้อำนวยการโรงเรียน',
     people:function(){return commPeople()}
   },
   other:{
@@ -1498,7 +1553,7 @@ var TPL={
 function applyTpl(s,id){
   var t=TPL[id];s.tpl=id;
   s.subject=sub(t.subject(s.year));s.reason=sub(t.reason);s.lead=sub(t.lead);s.duties=sub(t.duties);
-  s.people=t.people();
+  s.people=[];
   s.authority=authFor(id);s.useAuth=true;
   s.groups=[];
   s.effTo='';
@@ -3395,6 +3450,16 @@ showLastBk();
 $('setBtn').addEventListener('click',function(){showLastBk();$('schoolName').value=school.name;showMod('setMod',true)});
 $('setDone').addEventListener('click',function(){showMod('setMod',false)});
 $('helpBtn').addEventListener('click',function(){showMod('helpMod',true)});
+$('helpMod').addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.gdo');if(!b)return;var d=b.dataset.do;
+  if(d==='wiz'){showMod('helpMod',false);showMod('gwMod',true)}
+  else if(d==='code')$('gwCopy').click();
+  else if(d==='mf')$('gwCopyMf').click()});
+$('hlpQ').addEventListener('input',function(){
+  var q=this.value.trim().toLowerCase(),ds=$('helpMod').querySelectorAll('details'),n=0;
+  ds.forEach(function(d){var m=!q||d.textContent.toLowerCase().indexOf(q)>-1;d.hidden=!m;if(m)n++;d.open=!!q&&m});
+  $('hlpCnt').textContent=q?(n+' จาก '+ds.length+' หัวข้อ ตรงกับคำค้น'):(ds.length+' หัวข้อ — พิมพ์คำค้นเพื่อกรอง · คู่มือนี้มีที่เดียว เปิดจากปุ่ม “คู่มือ” หน้าจอหลัก');
+  $('hlpNone').hidden=n>0});
 $('helpDone').addEventListener('click',function(){showMod('helpMod',false)});
 ['setMod','helpMod','gwMod'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target===this)showMod(id,false)})});
 $('colBtn').addEventListener('click',function(){menu3(false);renderSaved();showMod('colMod',true)});
@@ -3589,9 +3654,9 @@ function buildDocx(){
   return Promise.all(jobs).then(function(info){
     var ci=info[0],si=info[1];
     if(ci){var ch=91,cw=Math.round(ch*ci.w/ci.h);
-      kids.push(new D.Paragraph({alignment:C,spacing:{after:0},children:[new D.ImageRun({type:imgType(crest),data:urlBytes(crest),transformation:{width:cw,height:ch}})]}));
+      kids.push(new D.Paragraph({alignment:C,spacing:{after:100},children:[new D.ImageRun({type:imgType(crest),data:urlBytes(crest),transformation:{width:cw,height:ch}})]}));
     }else kids.push(Pg('',{p:{spacing:{after:1500}}}));
-    kids.push(Pg(d.head,{run:{size:40,bold:true},p:{alignment:C}}));
+    kids.push(Pg(d.head,{run:{size:32,bold:true},p:{alignment:C}}));
     kids.push(Pg(d.no,{p:{alignment:C}}));
     kids.push(Pg('เรื่อง  '+d.subject,{p:{alignment:C}}));
     kids.push(new D.Paragraph({children:[],indent:{left:2800,right:2800},spacing:{after:200},
