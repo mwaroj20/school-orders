@@ -141,8 +141,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .tgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media (min-width:560px){.tgl{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}}
 .tchip{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:46px;padding:4px 8px!important;font-size:13.5px;border-radius:12px!important;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;line-height:1.25;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px}
-.tchip:hover{background:var(--soft)}
-.tchip[aria-pressed="true"]{border-color:#243f95;background:#243f95;color:#fff;font-weight:600}
+.tchip{background:#e8f2fc;border-color:#bfd6ee}
+.tchip:hover{background:#d7e8f8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tchip{background:#1f3350;border-color:#33507a}:root:not([data-theme="light"]) .tchip:hover{background:#27415f}}
+:root[data-theme="dark"] .tchip{background:#1f3350;border-color:#33507a}:root[data-theme="dark"] .tchip:hover{background:#27415f}
+.tchip[aria-pressed="true"],:root[data-theme] .tchip[aria-pressed="true"],:root:not([data-theme="light"]) .tchip[aria-pressed="true"]{border-color:#b85208;background:#cf5f0b;color:#fff;font-weight:600}
 .nstep{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .nstep button{flex:none;width:56px;height:52px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:24px;cursor:pointer}
 .nstep input#no{width:110px;min-width:0;flex:0 0 110px;text-align:center;font-size:18px}
@@ -467,15 +470,14 @@ body{padding-bottom:70px}
 .mpanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}
 .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mgrid .f{margin:0}.mgrid label{font-size:13px;white-space:nowrap}
 .mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.mrow .hint{margin:0}.mrow .btn{flex:none}
-.flbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:150;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 20px);background:var(--surface);border:2px solid #3558d6;border-radius:16px;padding:8px 10px;margin:0;font-size:14px;box-shadow:0 10px 30px rgba(16,24,40,.32)}
+.flbar{position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:260;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--surface);border:2px solid #3558d6;border-radius:20px;padding:8px 10px;margin:0;font-size:15px;box-shadow:0 10px 30px rgba(16,24,40,.32)}
+.flbar::-webkit-scrollbar{display:none}
 .flbar[hidden]{display:none}
-.flbar .btn,.flbar select{min-height:42px;font-size:14px}
-.flbar select{width:auto;min-width:0;flex:1 1 112px}
-@media(max-width:600px){.flbar .flt{display:none}.flbar .flz{flex:0 0 auto}}
-.flbar .btn.small{padding:6px 12px}
+.flbar>*{flex:none}
 .flbar .flt{font-weight:600;white-space:nowrap}
-.flbar .flz{display:inline-flex;gap:4px}
-.flbar .flz .btn{min-width:40px;padding:6px 0;font-size:20px;line-height:1}
+.flbar select{width:auto;min-width:92px;min-height:46px;font-size:16px;border-radius:999px;padding:6px 12px}
+.flbar .btn{min-height:46px;border-radius:999px;padding:6px 18px;font-size:15px;white-space:nowrap}
+@media(min-width:820px){.flbar{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px)}}
 .fl{position:absolute;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;line-height:0}
 .fl img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 .fl.sel{outline:calc(2px*var(--inv,1)) solid #3558d6;outline-offset:0}
@@ -746,7 +748,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 #imgMod .setbody{padding-top:12px}
 #imgMod .dlg-act{margin-top:12px;justify-content:flex-start}
 #imgMod .dlg{max-height:100%}
-#imgMod #qrGo{width:100%;margin:2px 0 10px;min-height:46px}
+#imgMod #qrGo{flex:1 1 auto;min-height:48px}#imgMod #imClose{min-height:48px;padding:0 22px}
 .tb:disabled{opacity:.32;cursor:default;pointer-events:none}
 
 /* v103 uniform buttons */
@@ -917,7 +919,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <div class="mgrid"><div class="f"><label for="mgT">บน (มม.)</label><input type="number" id="mgT" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgR">ขวา (มม.)</label><input type="number" id="mgR" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgB">ล่าง (มม.)</label><input type="number" id="mgB" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgL">ซ้าย (มม.)</label><input type="number" id="mgL" step="0.1" min="0" max="80" inputmode="decimal"></div></div>
       <div class="mrow"><p class="hint">ใช้กับตัวอย่าง PDF การพิมพ์ และ Word ค่ามาตรฐานราชการ: บน 25 ขวา 20 ล่าง 20 ซ้าย 30</p><button type="button" class="btn" id="mgReset">ค่าเริ่มต้น</button></div>
     </div>
-    <div class="flbar" id="flBar" hidden role="toolbar" aria-label="จัดการรูปที่เลือก"><span class="flt">รูปที่เลือก</span><span class="flz"><button type="button" class="btn small" id="flMinus" aria-label="ย่อรูป" title="ย่อรูป">−</button><button type="button" class="btn small" id="flPlus" aria-label="ขยายรูป" title="ขยายรูป">+</button></span><select id="flPos" aria-label="จัดตำแหน่งรูป"><option value="">ตำแหน่ง…</option><option value="tl">มุมซ้ายบน</option><option value="tr">มุมขวาบน</option><option value="c">กลางหน้า</option><option value="bl">มุมซ้ายล่าง</option><option value="br">มุมขวาล่าง</option></select><select id="flSize" aria-label="ขนาดรูป"><option value="">ขนาด…</option><option value="0.15">15%</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select><button type="button" class="btn small danger" id="flDel">ลบรูป</button><button type="button" class="btn small primary" id="flDone">เสร็จ</button></div>
+    <div class="flbar" id="flBar" hidden role="toolbar" aria-label="จัดการรูปที่เลือก"><span class="flt">ขนาด</span><select id="flSize" aria-label="ขนาดรูป"></select><button type="button" class="btn" id="flL">ชิดซ้าย</button><button type="button" class="btn" id="flC">กลาง</button><button type="button" class="btn" id="flR">ชิดขวา</button><button type="button" class="btn danger" id="flDel">ลบรูป</button><button type="button" class="btn primary" id="flDone">เสร็จ</button></div>
     <p class="hint pvnote" id="pvNote" hidden>แก้ในตัวอย่างแล้ว: ถ้าแก้ในฟอร์มอีก ส่วนที่แก้ในตัวอย่างจะถูกล้าง และไฟล์ Word ใช้ข้อมูลจากฟอร์ม</p>
     <div class="pvwrap" id="pvwrap">
       <div class="hr" id="hr"><div class="rin" id="hrin"></div></div>
@@ -972,16 +974,15 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 <div class="tblbar" id="tblBar" hidden role="toolbar" aria-label="จัดการตาราง"><span class="seg2" title="ความสูงแถว"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 18h16"/><path d="M12 9v6M9.5 11.5L12 9l2.5 2.5M9.5 12.5L12 15l2.5-2.5"/></svg><button type="button" class="btn small ib" id="tbRhM" aria-label="ลดความสูงแถว" title="ลดความสูงแถว">−</button><button type="button" class="btn small ib" id="tbRhP" aria-label="เพิ่มความสูงแถว" title="เพิ่มความสูงแถว">+</button></span><span class="seg2" title="เลื่อนตารางขึ้น/ลง (กดค้างเพื่อเลื่อนต่อเนื่อง)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><button type="button" class="btn small ib" id="tbUp" aria-label="เลื่อนตารางขึ้น" title="เลื่อนตารางขึ้น"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="btn small ib" id="tbDn" aria-label="เลื่อนตารางลง" title="เลื่อนตารางลง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="btn small ib" id="tbHome" hidden aria-label="กลับตำแหน่งเดิม" title="กลับตำแหน่งเดิม"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span><span class="seg2" title="โหมดลากปรับความกว้างช่อง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span class="seg" id="tbMode"><button type="button" class="on" data-m="all" title="ลากแล้วขยับทุกแถว">ทุกแถว</button><button type="button" data-m="row" title="ลากแล้วขยับเฉพาะแถวนั้น">เฉพาะแถว</button></span></span><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbAlignLn" aria-label="จัดเส้นให้ตรงกัน" title="จัดเส้นให้ตรงกัน"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></svg></button><button type="button" class="btn primary" id="tbSize">↔ ปรับขนาด / ปิดแป้นพิมพ์</button><button type="button" class="btn ib" id="tbEdit" aria-label="แก้ข้อมูลตาราง" title="แก้ข้อมูลตาราง (เพิ่ม/ลดแถว คอลัมน์ แก้ข้อความ)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="btn ib danger" id="tbRemove" aria-label="ลบตาราง" title="ลบตาราง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button><span class="vsep" aria-hidden="true"></span><button type="button" class="btn ib" id="tbFlip" aria-label="ย้ายแถบไปบน/ล่าง" title="ย้ายแถบไปบน/ล่าง"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button><button type="button" class="btn primary" id="tbOk" title="เสร็จ ปิดแถบนี้"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>เสร็จ</span></button></div>
 <div class="dlgmod" id="imgMod" hidden role="dialog" aria-modal="true" aria-label="แทรกรูปภาพหรือ QR Code">
   <div class="dlg setdlg">
-    <div class="sethead"><h3>แทรกรูปภาพหรือ QR Code</h3><button type="button" class="btn" id="imClose">ปิด</button></div>
-    <div class="setbody">
-    <p class="hint">แทรกแล้วรูปจะอยู่กลางจอ ลากย้ายได้ทันที บีบสองนิ้วหรือลากจุดน้ำเงินมุมล่างขวาเพื่อย่อขยาย กดปุ่มกากบาทแดงมุมบนซ้ายหรือปุ่ม "ลบรูป" ที่แถบด้านล่างเพื่อลบ</p>
+    <div class="setbody" style="padding-top:18px">
+    <h3 style="margin:0 0 6px;font-size:19px">แทรกรูปภาพหรือ QR Code</h3>
+    <p class="hint">แทรกแล้วรูปจะอยู่กลางจอ ลากย้ายได้ ย่อขยายด้วยจุดน้ำเงินมุมรูป หรือเลือก % ที่แถบด้านล่าง</p>
     <button type="button" class="btn primary" id="imPick">เลือกรูปภาพ / ถ่ายภาพ</button>
     <input type="file" id="imFile" class="vh" accept="image/*">
     <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 12px">
     <div class="f"><label for="qrText">สร้าง QR Code จากลิงก์หรือข้อความ</label><input type="text" id="qrText" placeholder="https://… หรือข้อความ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url" enterkeyhint="go"></div>
-    <button type="button" class="btn primary" id="qrGo" disabled>แทรก QR Code</button>
+    <div class="dlg-act" style="margin:0 0 10px;display:flex;gap:10px"><button type="button" class="btn primary" id="qrGo" disabled>แทรก QR Code</button><button type="button" class="btn" id="imClose">ปิด</button></div>
     <div class="qrprev" id="qrPrev" aria-live="polite"><span>ตัวอย่าง QR Code จะแสดงที่นี่ทันทีที่พิมพ์</span></div>
-    </div>
     </div>
   </div>
 </div>
@@ -2139,7 +2140,10 @@ function selectFloat(id){
   selFl=id;if(id){try{var ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur()}catch(e){}}
   document.querySelectorAll('#sheet .fl').forEach(function(d){d.classList.toggle('sel',d.dataset.id===id)});
   $('flBar').hidden=!id;
+  if(id){flPlace();if(window.__flSync)window.__flSync()}
 }
+function flPlace(){var b=$('expBanner'),h=0;try{if(b&&getComputedStyle(b).display!=='none')h=b.offsetHeight}catch(e){}$('flBar').style.bottom='calc('+(h+12)+'px + env(safe-area-inset-bottom,0px))'}
+window.addEventListener('resize',function(){if(selFl)flPlace()});
 function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
 (function(){
   var sh=$('sheet'),drag=null,ptrs={};
@@ -2175,22 +2179,16 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   });
   function end(e){
     if(e&&e.pointerId!=null)delete ptrs[e.pointerId];
-    if(drag&&Object.keys(ptrs).length<(drag.mode==='pinch'?2:1)){drag=null;ptrs={};persist();updateStatus()}
+    if(drag&&Object.keys(ptrs).length<(drag.mode==='pinch'?2:1)){drag=null;ptrs={};persist();updateStatus();syncSize()}
   }
   sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
-  $('flSize').addEventListener('change',function(){
-    var f=floatOf(selFl),v=parseFloat(this.value);this.value='';if(!f||!v)return;
-    var cw=794-(S.margins.l+S.margins.r)*MM;resizeC(f,cw*v);persist();
-  });
-  $('flMinus').addEventListener('click',function(){var f=floatOf(selFl);if(f){resizeC(f,f.w*0.9);persist()}});
-  $('flPlus').addEventListener('click',function(){var f=floatOf(selFl);if(f){resizeC(f,f.w*1.1);persist()}});
-  $('flPos').addEventListener('change',function(){
-    var f=floatOf(selFl),v=this.value;this.value='';if(!f||!v)return;
-    var d=elOf(f.id),h=d?d.offsetHeight:f.w,p=Math.max(0,Math.floor((f.y+h/2)/PGH)),m=S.margins,
-        L=m.l*MM,R=794-m.r*MM-f.w,T=p*PGH+m.t*MM,B=p*PGH+PGH-m.b*MM-h;
-    if(v==='tl'){f.x=L;f.y=T}else if(v==='tr'){f.x=R;f.y=T}else if(v==='bl'){f.x=L;f.y=B}else if(v==='br'){f.x=R;f.y=B}else{f.x=(794-f.w)/2;f.y=p*PGH+(PGH-h)/2}
-    f.x=Math.round(f.x);f.y=Math.round(f.y);clamp(f);put(f,d);persist();
-  });
+  var SZ=[10,15,20,25,30,40,50,75,100];
+  function cw(){return 794-(S.margins.l+S.margins.r)*MM}
+  function syncSize(){var f=floatOf(selFl),sel=$('flSize');if(!f)return;var c=Math.max(1,Math.round(f.w/cw()*100)),h='<option value="cur">'+c+'%</option>';SZ.forEach(function(v){if(v!==c)h+='<option value="'+v+'">'+v+'%</option>'});sel.innerHTML=h;sel.value='cur'}
+  window.__flSync=syncSize;
+  $('flSize').addEventListener('change',function(){var f=floatOf(selFl),v=parseFloat(this.value);if(!f||!v)return;resizeC(f,cw()*v/100);persist();syncSize()});
+  function hAlign(k){var f=floatOf(selFl);if(!f)return;var m=S.margins,L=m.l*MM,R=794-m.r*MM-f.w;f.x=Math.round(k==='l'?L:k==='r'?R:(794-f.w)/2);clamp(f);put(f);persist()}
+  $('flL').addEventListener('click',function(){hAlign('l')});$('flC').addEventListener('click',function(){hAlign('c')});$('flR').addEventListener('click',function(){hAlign('r')});
   $('flDel').addEventListener('click',function(){if(selFl)removeFloat(selFl)});
   $('flDone').addEventListener('click',function(){selectFloat(null)});
   document.addEventListener('keydown',function(e){
@@ -2209,7 +2207,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
     var id='f'+Date.now(),h=w*(ratio||1),s=sc(),r=sh.getBoundingClientRect(),vy=window.innerHeight*0.42,pp=Math.ceil(20/Math.min(1,s));
     var y=Math.round((vy-r.top)/s-h/2),maxY=Math.max(pp,sh.offsetHeight-h-pp);y=Math.max(pp,Math.min(maxY,y));
     var nf={id:id,src:src,x:Math.round((794-w)/2),y:y,w:w};clamp(nf);S.floats.push(nf);
-    selFl=id;renderSheet();persist();$('flBar').hidden=false;showMod('imgMod',false);
+    selFl=id;renderSheet();persist();showMod('imgMod',false);selectFloat(id);
     toast('ลากรูปเพื่อย้าย • บีบสองนิ้วหรือลากจุดมุมเพื่อย่อขยาย');
   }
   function fileToDataUrl(f,max){
