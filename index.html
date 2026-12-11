@@ -10,11 +10,20 @@
 <meta property="og:site_name" content="ระบบคำสั่งโรงเรียน">
 <meta property="og:title" content="ระบบคำสั่งโรงเรียน">
 <meta property="og:description" content="จัดทำคำสั่งโรงเรียน ลงทะเบียนเลขที่ พิมพ์ PDF แชร์ผ่าน LINE ได้ในที่เดียว">
-<meta property="og:image" content="https://mwaroj20.github.io/school-orders/og-image.png">
+<meta property="og:image" content="https://mwaroj20.github.io/school-orders/og-image.png?v=3">
+<meta property="og:image:secure_url" content="https://mwaroj20.github.io/school-orders/og-image.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ไอคอนระบบคำสั่งโรงเรียน รูปกระดาษคำสั่งมีตราครุฑ">
 <meta property="og:url" content="https://mwaroj20.github.io/school-orders/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ระบบคำสั่งโรงเรียน">
+<meta name="twitter:image" content="https://mwaroj20.github.io/school-orders/og-image.png?v=3">
+<meta itemprop="image" content="https://mwaroj20.github.io/school-orders/og-image.png?v=3">
+<link rel="image_src" href="https://mwaroj20.github.io/school-orders/og-image.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="คำสั่งโรงเรียน">
@@ -473,6 +482,7 @@ body{padding-bottom:70px}
 .flbar{position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:260;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--surface);border:2px solid #3558d6;border-radius:20px;padding:8px 10px;margin:0;font-size:15px;box-shadow:0 10px 30px rgba(16,24,40,.32)}
 .flbar::-webkit-scrollbar{display:none}
 .flbar[hidden]{display:none}
+body.flon{padding-bottom:230px}
 .flbar>*{flex:none}
 .flbar .flt{font-weight:600;white-space:nowrap}
 .flbar select{width:auto;min-width:92px;min-height:46px;font-size:16px;border-radius:999px;padding:6px 12px}
@@ -481,12 +491,12 @@ body{padding-bottom:70px}
 .fl{position:absolute;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;line-height:0}
 .fl img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 .fl.sel{outline:calc(2px*var(--inv,1)) solid #3558d6;outline-offset:0}
-.fl .flh,.fl .fld{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #fff;display:none;touch-action:none;box-shadow:0 1px 5px rgba(0,0,0,.35);transform:scale(var(--inv,1))}
+.fl .flh,.fl .fld{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:none;touch-action:none;box-shadow:0 1px 5px rgba(0,0,0,.35);transform:scale(var(--inv,1))}
 .fl .flh::after,.fl .fld::after{content:"";position:absolute;inset:-10px}
-.fl .flh{right:-17px;bottom:-17px;background:#3558d6;cursor:nwse-resize}
-.fl .flh::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:translate(-65%,-65%)}
-.fl .fld{left:-17px;top:-17px;background:#d13a2f;cursor:pointer}
-.fl .fld::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);background:linear-gradient(45deg,transparent 43%,#fff 43%,#fff 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#fff 43%,#fff 57%,transparent 57%)}
+.fl .flh{right:-12px;bottom:-12px;background:#3558d6;cursor:nwse-resize}
+.fl .flh::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translate(-65%,-65%)}
+.fl .fld{left:-12px;top:-12px;background:#d13a2f;cursor:pointer}
+.fl .fld::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);background:linear-gradient(45deg,transparent 43%,#fff 43%,#fff 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#fff 43%,#fff 57%,transparent 57%)}
 .fl.sel .flh,.fl.sel .fld{display:block}
 .sheet.exporting .fl{outline:none}.sheet.exporting .flh,.sheet.exporting .fld{display:none!important}
 .tbldlg{width:min(560px,100%);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto}
@@ -925,7 +935,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <div class="hr" id="hr"><div class="rin" id="hrin"></div></div>
       <div class="vr" id="vr"><div class="rin" id="vrin"></div></div>
       <div class="hold" id="hold">
-        <div class="scaler" id="scaler"><div class="sheet" id="sheet" contenteditable="true" spellcheck="false"></div><div class="tblov" id="tblOv"></div><div class="pgov" id="pgOv"></div></div>
+        <div class="scaler" id="scaler"><div class="sheet" id="sheet" contenteditable="false" spellcheck="false"></div><div class="tblov" id="tblOv"></div><div class="pgov" id="pgOv"></div></div>
       </div>
     </div>
       <div class="pvatts" id="pvAtts" hidden aria-label="เอกสารแนบต่อท้ายคำสั่ง"></div>
@@ -1710,7 +1720,7 @@ function renderSheet(){
   else sh.append(el('div','crest-ph'));
   sh.append(el('div','s-head',d.head));
   sh.append(el('div','s-no',d.no));
-  sh.append(el('div','s-sub','เรื่อง  '+d.subject));
+  var sub=el('div','s-sub'),pre=el('span',null,'เรื่อง  '),sv=el('span','s-subv',d.subject);pre.setAttribute('contenteditable','false');sub.append(pre,sv);sh.append(sub);
   sh.append(el('div','s-rule'));
   if(d.body)sh.append(el('p','s-par',d.body));
   var addPeople=function(list){
@@ -1730,7 +1740,7 @@ function renderSheet(){
     addPeople(g.people);addDuties(g.duties);
   });
   addDuties(d.duties);
-  if(d.eff)sh.append(el('p','s-par',d.eff));
+  if(d.eff)sh.append(el('p','s-par s-eff',d.eff));
   if(!d.hideSig){
     var sig=el('div','s-sig');
     if(d.date)sig.append(el('div',null,d.date));
@@ -1741,7 +1751,7 @@ function renderSheet(){
     if(d.pos)sig.append(el('div',null,d.pos));
     sh.append(sig);
   }
-  applyMargins();renderFloats(sh);hlSheet(sh);manualDirty=false;$('pvNote').hidden=true;if(window.__redrawOv)window.__redrawOv();fit();updateStatus();
+  applyMargins();renderFloats(sh);hlSheet(sh);sh.querySelectorAll('.s-subv,.s-par:not(.s-eff),.s-item,.s-grp').forEach(function(e){e.setAttribute('contenteditable','true')});manualDirty=false;$('pvNote').hidden=true;if(window.__redrawOv)window.__redrawOv();fit();updateStatus();
 }
 function hlSheet(sh){
   var w=document.createTreeWalker(sh,NodeFilter.SHOW_TEXT),nodes=[],n;
@@ -2140,8 +2150,10 @@ function selectFloat(id){
   selFl=id;if(id){try{var ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur()}catch(e){}}
   document.querySelectorAll('#sheet .fl').forEach(function(d){d.classList.toggle('sel',d.dataset.id===id)});
   $('flBar').hidden=!id;
+  document.body.classList.toggle('flon',!!id);
   if(id){flPlace();if(window.__flSync)window.__flSync()}
 }
+function flReveal(){var d=document.querySelector('#sheet .fl.sel'),b=$('flBar');if(!d||b.hidden)return;var r=d.getBoundingClientRect(),t=b.getBoundingClientRect().top,dy=r.bottom-(t-16);if(dy>0){window.scrollBy(0,dy);if(document.scrollingElement)document.scrollingElement.scrollTop+=0}else{var top=r.top-170;if(top<0)window.scrollBy(0,top)}}
 function flPlace(){var b=$('expBanner'),h=0;try{if(b&&getComputedStyle(b).display!=='none')h=b.offsetHeight}catch(e){}$('flBar').style.bottom='calc('+(h+12)+'px + env(safe-area-inset-bottom,0px))'}
 window.addEventListener('resize',function(){if(selFl)flPlace()});
 function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
@@ -2151,7 +2163,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   function pd(){var k=Object.keys(ptrs);if(k.length<2)return 0;var a=ptrs[k[0]],b=ptrs[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
   function elOf(id){return sh.querySelector('.fl[data-id="'+id+'"]')}
   function put(f,d){d=d||elOf(f.id);if(!d)return;d.style.left=f.x+'px';d.style.top=f.y+'px';d.style.width=f.w+'px'}
-  function clamp(f){var p=Math.ceil(20/Math.min(1,sc()));f.w=Math.max(30,Math.min(794-2*p,f.w));f.x=Math.max(p,Math.min(794-f.w-p,f.x));f.y=Math.max(p,f.y)}
+  function clamp(f){var p=Math.ceil(14/Math.min(1,sc()));f.w=Math.max(30,Math.min(794-2*p,f.w));f.x=Math.max(p,Math.min(794-f.w-p,f.x));f.y=Math.max(p,f.y)}
   function removeFloat(id){S.floats=S.floats.filter(function(f){return f.id!==id});selFl=null;drag=null;ptrs={};$('flBar').hidden=true;renderSheet();persist();toast('ลบรูปแล้ว')}
   function resizeC(f,w){var d=elOf(f.id),h=d?d.offsetHeight:f.w,ow=f.w;w=Math.max(30,Math.min(794,Math.round(w)));var nh=h*w/ow;f.x=Math.round(f.x+(ow-w)/2);f.y=Math.round(f.y+(h-nh)/2);f.w=w;clamp(f);put(f,d)}
   sh.addEventListener('pointerdown',function(e){
@@ -2179,7 +2191,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   });
   function end(e){
     if(e&&e.pointerId!=null)delete ptrs[e.pointerId];
-    if(drag&&Object.keys(ptrs).length<(drag.mode==='pinch'?2:1)){drag=null;ptrs={};persist();updateStatus();syncSize()}
+    if(drag&&Object.keys(ptrs).length<(drag.mode==='pinch'?2:1)){drag=null;ptrs={};persist();updateStatus();syncSize();setTimeout(flReveal,40);setTimeout(flReveal,300)}
   }
   sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
   var SZ=[10,15,20,25,30,40,50,75,100];
@@ -2204,10 +2216,11 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
     }
   });
   function addFloat(src,w,ratio){
-    var id='f'+Date.now(),h=w*(ratio||1),s=sc(),r=sh.getBoundingClientRect(),vy=window.innerHeight*0.42,pp=Math.ceil(20/Math.min(1,s));
+    try{var ae=document.activeElement;if(ae&&ae.blur)ae.blur();$('qrText').blur()}catch(e){}
+    var id='f'+Date.now(),h=w*(ratio||1),s=sc(),r=sh.getBoundingClientRect(),vy=Math.min(window.innerHeight,(window.visualViewport?visualViewport.height:window.innerHeight))*0.3,pp=Math.ceil(14/Math.min(1,s));
     var y=Math.round((vy-r.top)/s-h/2),maxY=Math.max(pp,sh.offsetHeight-h-pp);y=Math.max(pp,Math.min(maxY,y));
     var nf={id:id,src:src,x:Math.round((794-w)/2),y:y,w:w};clamp(nf);S.floats.push(nf);
-    selFl=id;renderSheet();persist();showMod('imgMod',false);selectFloat(id);
+    selFl=id;renderSheet();persist();showMod('imgMod',false);selectFloat(id);setTimeout(flReveal,60);setTimeout(flReveal,350);
     toast('ลากรูปเพื่อย้าย • บีบสองนิ้วหรือลากจุดมุมเพื่อย่อขยาย');
   }
   function fileToDataUrl(f,max){
@@ -2367,7 +2380,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
     if(on)placeBar();
   }
   function lockT(t){t.setAttribute('contenteditable','false')}
-  function unlockT(t){t.removeAttribute('contenteditable')}
+  function unlockT(t){t.setAttribute('contenteditable','true')}
   function isLocked(t){return t.getAttribute('contenteditable')==='false'}
   function deselect(){if(selT){selT.classList.remove('tsel');unlockT(selT)}selT=null;sizeMode=false;updateUi();$('tblOv').replaceChildren()}
   sh.addEventListener('focusin',function(){if(selT&&isLocked(selT)){sizeMode=true;setTimeout(function(){if(selT&&isLocked(selT)&&document.activeElement===sh)try{sh.blur()}catch(e){}updateUi()},0)}else sizeMode=false;updateUi()});
@@ -3010,7 +3023,7 @@ function sheetCanvas(){
   if(!window.html2canvas)throw new Error('nolib');
   var host=document.createElement('div');
   host.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff';
-  var cl=$('sheet').cloneNode(true);cl.removeAttribute('id');cl.removeAttribute('contenteditable');cl.style.boxShadow='none';cl.classList.remove('guide');cl.querySelectorAll('table.tsel').forEach(function(t){t.classList.remove('tsel')});cl.querySelectorAll('table[contenteditable]').forEach(function(t){t.removeAttribute('contenteditable')});cl.classList.add('exporting');
+  var cl=$('sheet').cloneNode(true);cl.removeAttribute('id');cl.removeAttribute('contenteditable');cl.querySelectorAll('[contenteditable]').forEach(function(t){t.removeAttribute('contenteditable')});cl.style.boxShadow='none';cl.classList.remove('guide');cl.querySelectorAll('table.tsel').forEach(function(t){t.classList.remove('tsel')});cl.querySelectorAll('table[contenteditable]').forEach(function(t){t.removeAttribute('contenteditable')});cl.classList.add('exporting');
   host.append(cl);document.body.append(host);
   var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
   return ready.then(function(){
