@@ -479,15 +479,18 @@ body{padding-bottom:70px}
 .mpanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}
 .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mgrid .f{margin:0}.mgrid label{font-size:13px;white-space:nowrap}
 .mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.mrow .hint{margin:0}.mrow .btn{flex:none}
-.flbar{position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:260;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--surface);border:2px solid #3558d6;border-radius:20px;padding:8px 10px;margin:0;font-size:15px;box-shadow:0 10px 30px rgba(16,24,40,.32)}
-.flbar::-webkit-scrollbar{display:none}
+.flbar{position:fixed;left:8px;top:80px;z-index:260;display:flex;flex-wrap:nowrap;gap:0;align-items:center;background:var(--surface);border:2px solid #3558d6;border-radius:16px;padding:4px;margin:0;font-size:15px;box-shadow:0 8px 26px rgba(16,24,40,.35);max-width:calc(100vw - 16px)}
 .flbar[hidden]{display:none}
-body.flon{padding-bottom:230px}
-.flbar>*{flex:none}
-.flbar .flt{font-weight:600;white-space:nowrap}
-.flbar select{width:auto;min-width:92px;min-height:46px;font-size:16px;border-radius:999px;padding:6px 12px}
-.flbar .btn{min-height:46px;border-radius:999px;padding:6px 18px;font-size:15px;white-space:nowrap}
-@media(min-width:820px){.flbar{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px)}}
+.flbar.mv{visibility:hidden}
+.flbar .fb{flex:none;width:40px;height:42px;border:0;border-radius:12px;background:transparent;color:var(--text,#1c2430);display:grid;place-items:center;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flbar .fb:active{background:rgba(53,88,214,.18)}
+.flbar .fb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flbar .fb.pm{font-size:26px;font-weight:700;line-height:1}
+.flbar .fpc{flex:none;min-width:42px;text-align:center;font-weight:700;font-size:15px}
+.flbar .fsep{flex:none;width:1px;height:26px;background:var(--border,#cfd6e2);margin:0 3px}
+.flbar .fb.fdel{color:#d13a2f}
+.flbar .fb.fok{background:#3558d6;color:#fff}
+.flbar .fb.fok:active{background:#2a46ad}
 .fl{position:absolute;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;line-height:0}
 .fl img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 .fl.sel{outline:calc(2px*var(--inv,1)) solid #3558d6;outline-offset:0}
@@ -929,7 +932,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       <div class="mgrid"><div class="f"><label for="mgT">บน (มม.)</label><input type="number" id="mgT" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgR">ขวา (มม.)</label><input type="number" id="mgR" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgB">ล่าง (มม.)</label><input type="number" id="mgB" step="0.1" min="0" max="80" inputmode="decimal"></div><div class="f"><label for="mgL">ซ้าย (มม.)</label><input type="number" id="mgL" step="0.1" min="0" max="80" inputmode="decimal"></div></div>
       <div class="mrow"><p class="hint">ใช้กับตัวอย่าง PDF การพิมพ์ และ Word ค่ามาตรฐานราชการ: บน 25 ขวา 20 ล่าง 20 ซ้าย 30</p><button type="button" class="btn" id="mgReset">ค่าเริ่มต้น</button></div>
     </div>
-    <div class="flbar" id="flBar" hidden role="toolbar" aria-label="จัดการรูปที่เลือก"><span class="flt">ขนาด</span><select id="flSize" aria-label="ขนาดรูป"></select><button type="button" class="btn" id="flL">ชิดซ้าย</button><button type="button" class="btn" id="flC">กลาง</button><button type="button" class="btn" id="flR">ชิดขวา</button><button type="button" class="btn danger" id="flDel">ลบรูป</button><button type="button" class="btn primary" id="flDone">เสร็จ</button></div>
+    <div class="flbar" id="flBar" hidden role="toolbar" aria-label="จัดการรูปที่เลือก"><button type="button" class="fb pm" id="flMinus" aria-label="ย่อรูป">−</button><span class="fpc" id="flPc" aria-live="polite">20%</span><button type="button" class="fb pm" id="flPlus" aria-label="ขยายรูป">+</button><span class="fsep"></span><button type="button" class="fb" id="flL" aria-label="ชิดซ้าย"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button><button type="button" class="fb" id="flC" aria-label="กึ่งกลาง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button><button type="button" class="fb" id="flR" aria-label="ชิดขวา"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button><span class="fsep"></span><button type="button" class="fb fdel" id="flDel" aria-label="ลบรูป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"/></svg></button><button type="button" class="fb fok" id="flDone" aria-label="เสร็จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
     <p class="hint pvnote" id="pvNote" hidden>แก้ในตัวอย่างแล้ว: ถ้าแก้ในฟอร์มอีก ส่วนที่แก้ในตัวอย่างจะถูกล้าง และไฟล์ Word ใช้ข้อมูลจากฟอร์ม</p>
     <div class="pvwrap" id="pvwrap">
       <div class="hr" id="hr"><div class="rin" id="hrin"></div></div>
@@ -2141,7 +2144,6 @@ function renderFloats(sh){
     if(selFl===f.id)d.classList.add('sel');
     var im=el('img');im.src=f.src;im.alt='';d.append(im);
     var h=el('span','flh');d.append(h);
-    var x=el('span','fld');x.setAttribute('aria-label','ลบรูป');d.append(x);
     sh.append(d);
   });
 }
@@ -2150,12 +2152,21 @@ function selectFloat(id){
   selFl=id;if(id){try{var ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur()}catch(e){}}
   document.querySelectorAll('#sheet .fl').forEach(function(d){d.classList.toggle('sel',d.dataset.id===id)});
   $('flBar').hidden=!id;
-  document.body.classList.toggle('flon',!!id);
-  if(id){flPlace();if(window.__flSync)window.__flSync()}
+  if(id){if(window.__flSync)window.__flSync();flPos();setTimeout(flPos,60)}
 }
-function flReveal(){var d=document.querySelector('#sheet .fl.sel'),b=$('flBar');if(!d||b.hidden)return;var r=d.getBoundingClientRect(),t=b.getBoundingClientRect().top,dy=r.bottom-(t-16);if(dy>0){window.scrollBy(0,dy);if(document.scrollingElement)document.scrollingElement.scrollTop+=0}else{var top=r.top-170;if(top<0)window.scrollBy(0,top)}}
-function flPlace(){var b=$('expBanner'),h=0;try{if(b&&getComputedStyle(b).display!=='none')h=b.offsetHeight}catch(e){}$('flBar').style.bottom='calc('+(h+12)+'px + env(safe-area-inset-bottom,0px))'}
-window.addEventListener('resize',function(){if(selFl)flPlace()});
+function flReveal(){var d=document.querySelector('#sheet .fl.sel');if(!d||$('flBar').hidden)return;var r=d.getBoundingClientRect(),H=window.innerHeight,T=120,B=H-90;
+  if(r.top<T||r.bottom>B){var dy=(r.height>B-T)?r.top-T:(r.top+r.bottom)/2-H*0.45;window.scrollBy(0,dy)}flPos()}
+function flPos(){var d=document.querySelector('#sheet .fl.sel'),b=$('flBar');if(!d||b.hidden)return;
+  var r=d.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight,bw=b.offsetWidth,bh=b.offsetHeight,g=10,TOP=64,bn=$('expBanner'),bb=8;
+  try{if(bn&&getComputedStyle(bn).display!=='none')bb+=bn.offsetHeight}catch(e){}
+  var x=Math.round(r.left+r.width/2-bw/2);x=Math.max(8,Math.min(W-bw-8,x));
+  var y=r.top-bh-g-14;
+  if(y<TOP){y=r.bottom+g+14;if(y+bh>H-bb){y=Math.max(TOP,Math.min(r.top+8,H-bb-bh));if(y<TOP)y=TOP}}
+  b.style.left=x+'px';b.style.top=Math.round(y)+'px';b.classList.remove('mv')}
+function flPlace(){flPos()}
+window.addEventListener('resize',function(){if(selFl)flPos()});
+window.addEventListener('scroll',function(){if(selFl)flPos()},{passive:true});
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(selFl)flPos()});
 function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
 (function(){
   var sh=$('sheet'),drag=null,ptrs={};
@@ -2175,7 +2186,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
     ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
     try{d.setPointerCapture(e.pointerId)}catch(x){}
     if(drag&&drag.id===f.id&&Object.keys(ptrs).length>=2){drag.mode='pinch';drag.d0=pd()||1;drag.w=f.w;drag.x=f.x;drag.y=f.y;drag.h=d.offsetHeight||f.w;return}
-    selectFloat(f.id);
+    selectFloat(f.id);$('flBar').classList.add('mv');
     drag={id:f.id,mode:e.target.classList.contains('flh')?'size':'move',sx:e.clientX,sy:e.clientY,x:f.x,y:f.y,w:f.w,el:d,s:sc()};
   });
   sh.addEventListener('pointermove',function(e){
@@ -2191,15 +2202,17 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   });
   function end(e){
     if(e&&e.pointerId!=null)delete ptrs[e.pointerId];
-    if(drag&&Object.keys(ptrs).length<(drag.mode==='pinch'?2:1)){drag=null;ptrs={};persist();updateStatus();syncSize();setTimeout(flReveal,40);setTimeout(flReveal,300)}
+    if(drag&&Object.keys(ptrs).length<(drag.mode==='pinch'?2:1)){drag=null;ptrs={};persist();updateStatus();syncSize();flPos();setTimeout(flReveal,40);setTimeout(flReveal,300)}
   }
   sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
   var SZ=[10,15,20,25,30,40,50,75,100];
   function cw(){return 794-(S.margins.l+S.margins.r)*MM}
-  function syncSize(){var f=floatOf(selFl),sel=$('flSize');if(!f)return;var c=Math.max(1,Math.round(f.w/cw()*100)),h='<option value="cur">'+c+'%</option>';SZ.forEach(function(v){if(v!==c)h+='<option value="'+v+'">'+v+'%</option>'});sel.innerHTML=h;sel.value='cur'}
+  function pct(f){return Math.max(1,Math.round(f.w/cw()*100))}
+  function syncSize(){var f=floatOf(selFl);if(!f)return;$('flPc').textContent=pct(f)+'%';flPos()}
   window.__flSync=syncSize;
-  $('flSize').addEventListener('change',function(){var f=floatOf(selFl),v=parseFloat(this.value);if(!f||!v)return;resizeC(f,cw()*v/100);persist();syncSize()});
-  function hAlign(k){var f=floatOf(selFl);if(!f)return;var m=S.margins,L=m.l*MM,R=794-m.r*MM-f.w;f.x=Math.round(k==='l'?L:k==='r'?R:(794-f.w)/2);clamp(f);put(f);persist()}
+  function step(k){var f=floatOf(selFl);if(!f)return;var c=pct(f),n=k>0?Math.min(100,Math.floor(c/5)*5+5):Math.max(5,Math.ceil(c/5)*5-5);resizeC(f,cw()*n/100);persist();syncSize();setTimeout(flReveal,30)}
+  $('flPlus').addEventListener('click',function(){step(1)});$('flMinus').addEventListener('click',function(){step(-1)});
+  function hAlign(k){var f=floatOf(selFl);if(!f)return;var m=S.margins,L=m.l*MM,R=794-m.r*MM-f.w;f.x=Math.round(k==='l'?L:k==='r'?R:(794-f.w)/2);clamp(f);put(f);persist();flPos()}
   $('flL').addEventListener('click',function(){hAlign('l')});$('flC').addEventListener('click',function(){hAlign('c')});$('flR').addEventListener('click',function(){hAlign('r')});
   $('flDel').addEventListener('click',function(){if(selFl)removeFloat(selFl)});
   $('flDone').addEventListener('click',function(){selectFloat(null)});
@@ -2212,7 +2225,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
     else if(/^Arrow(Left|Right|Up|Down)$/.test(e.key)){
       e.preventDefault();var st=e.shiftKey?10:1;
       if(e.key==='ArrowLeft')f.x-=st;else if(e.key==='ArrowRight')f.x+=st;else if(e.key==='ArrowUp')f.y-=st;else f.y+=st;
-      clamp(f);put(f);persist();
+      clamp(f);put(f);persist();flPos();
     }
   });
   function addFloat(src,w,ratio){
