@@ -781,6 +781,14 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
  .top .mainnav .bgrp{margin-left:6px;padding-left:12px;border-left:1px solid var(--line)}
  .top .mainnav .menuwrap .btn{width:100%}
 }
+/* v130: form + preview centred on wide screens; preview toolbar on one centred row */
+@media (min-width:900px){
+  .app[data-z="fit"]{grid-template-columns:minmax(340px,460px) minmax(0,840px);justify-content:center}
+  .app[data-z="fit"] .pvwrap{max-width:calc(794px + var(--vw,0px));margin-left:auto;margin-right:auto}
+  .pvtools{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:flex-start;scrollbar-width:none}
+  .pvtools::-webkit-scrollbar{display:none}
+  .pvnote{max-width:840px;margin-left:auto;margin-right:auto}
+}
 </style>
 
 <div class="page" lang="th">
@@ -830,7 +838,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
     <button type="button" role="tab" id="tabView" aria-selected="false">ดูตัวอย่าง</button>
   </div>
 
-  <main class="app" id="app" data-view="form">
+  <main class="app" id="app" data-view="form" data-z="fit">
     <section class="formcol" aria-label="ฟอร์มกรอกคำสั่ง">
 
       <div class="card">
@@ -2056,6 +2064,7 @@ function placeMarks(){
 function toThaiMaybe(n){return String(n)}
 function fit(){
   var hold=$('hold'),sc=$('scaler');
+  var zz=zoomV==='fit'?'fit':'zoom';if($('app').dataset.z!==zz)$('app').dataset.z=zz;
   var w=hold.clientWidth;if(!w)return;
   var s=zoomV==='fit'?Math.min(1,w/794):parseFloat(zoomV);
   sc.style.transform='scale('+s+')';sc.style.setProperty('--inv',String(Math.min(4,Math.max(1,1/s)).toFixed(3)));
