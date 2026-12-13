@@ -224,6 +224,8 @@ summary{cursor:pointer;font-weight:500;font-size:14px}
 .prow{padding:5px 8px;gap:3px 8px}
 .prow .nm small{white-space:nowrap}
 #plist .nm small{display:block;margin-left:0}
+.prow select.role{flex:1 1 100%;margin-left:28px;width:auto;min-width:0;padding:2px 9px;font-size:15px;border-radius:8px;background:var(--surface);min-height:38px}
+.grp .prow select.role{background:var(--field)}
 .prow input.role{flex:1 1 100%;margin-left:28px;width:auto;min-width:0;padding:2px 9px;font-size:13px;border-radius:8px;background:var(--surface);min-height:30px;height:30px}
 .prow .mini{margin-left:auto}
 .prow .mini button{width:28px;height:28px;font-size:13px}
@@ -1447,7 +1449,7 @@ var byKind=function(k){return P.filter(function(p){return p.kind===k}).map(funct
 
 function commPeople(){var ids=byKind('dir').concat(byKind('teacher'));return ids.map(function(id,i){return {pid:id,role:i===0?'ประธานกรรมการ':(i===ids.length-1?'กรรมการและเลขานุการ':'กรรมการ')}})}
 var TPL={
-  committee:{
+  committee:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการดำเนินงานโรงเรียน ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การดำเนินงานของโรงเรียนบ้านแก่งเจริญ เป็นไปด้วยความเรียบร้อย บรรลุวัตถุประสงค์ และเกิดประสิทธิภาพสูงสุด',
     lead:'จึงแต่งตั้งให้บุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการดำเนินงาน ประกอบด้วย',
@@ -1481,7 +1483,7 @@ var TPL={
     duties:'1. ดูแลความสะอาดและความเรียบร้อยของอาคารเรียน ห้องเรียน ห้องน้ำ และบริเวณโรงเรียน\n2. เปิด-ปิดอาคารเรียนและดูแลทรัพย์สินของทางราชการ\n3. ปฏิบัติหน้าที่อื่นตามที่ผู้อำนวยการโรงเรียนมอบหมาย',
     people:function(){return byKind('janitor').map(function(id){return {pid:id,role:''}})}
   },
-  inspect:{
+  inspect:{roleAuto:true,
     subject:function(){return 'แต่งตั้งคณะกรรมการตรวจรับพัสดุ'},
     reason:'เพื่อให้การตรวจรับพัสดุของโรงเรียนบ้านแก่งเจริญ ตาม…… เลขที่ …… ลงวันที่ …… เป็นไปด้วยความถูกต้อง เรียบร้อย และเป็นไปตามกฎหมายและระเบียบที่เกี่ยวข้อง',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการตรวจรับพัสดุ ประกอบด้วย',
@@ -1495,7 +1497,7 @@ var TPL={
     duties:'ให้เจ้าหน้าที่พัสดุปฏิบัติหน้าที่ตามที่กำหนดไว้ในกฎหมายและระเบียบว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ ด้วยความรับผิดชอบ ซื่อสัตย์สุจริต',
     people:function(){return byKind('teacher').slice(0,1).map(function(id){return {pid:id,role:'เจ้าหน้าที่พัสดุ'}})}
   },
-  spec:{
+  spec:{roleAuto:true,
     subject:function(){return 'แต่งตั้งคณะกรรมการกำหนดรายละเอียดคุณลักษณะเฉพาะและราคากลาง'},
     reason:'เพื่อให้การจัดซื้อจัดจ้าง…… ของโรงเรียนบ้านแก่งเจริญ มีรายละเอียดคุณลักษณะเฉพาะและราคากลางที่ถูกต้อง เหมาะสม และเป็นไปตามกฎหมายและระเบียบที่เกี่ยวข้อง',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการกำหนดรายละเอียดคุณลักษณะเฉพาะและราคากลาง ประกอบด้วย',
@@ -1509,7 +1511,7 @@ var TPL={
     duties:'ให้ผู้ได้รับแต่งตั้งปฏิบัติหน้าที่ด้วยความรับผิดชอบ ซื่อสัตย์สุจริต และถูกต้องตามระเบียบของทางราชการ',
     people:function(){return byKind('teacher').slice(0,2).map(function(id,i){return {pid:id,role:i===0?'เจ้าหน้าที่การเงิน':'เจ้าหน้าที่บัญชี'}})}
   },
-  lunch:{
+  lunch:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการดำเนินงานโครงการอาหารกลางวัน ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การดำเนินงานโครงการอาหารกลางวันของโรงเรียนบ้านแก่งเจริญ เป็นไปด้วยความเรียบร้อย เด็กนักเรียนได้รับอาหารที่ถูกหลักโภชนาการและถูกสุขลักษณะ',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการดำเนินงานโครงการอาหารกลางวัน ประกอบด้วย',
@@ -1530,49 +1532,49 @@ var TPL={
     duties:'ให้ครูประจำชั้นดูแลนักเรียนในความรับผิดชอบ ติดตามการมาเรียน ส่งเสริมวินัยและคุณธรรม และประสานงานกับผู้ปกครองอย่างใกล้ชิด',
     people:function(){return byKind('teacher').map(function(id){return {pid:id,role:'ครูประจำชั้น ……'}})}
   },
-  project:{
+  project:{roleAuto:true,
     subject:function(){return 'แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม ……'},
     reason:'เพื่อให้การดำเนินงานโครงการ/กิจกรรม …… ของโรงเรียนบ้านแก่งเจริญ เป็นไปด้วยความเรียบร้อย บรรลุวัตถุประสงค์ที่กำหนด',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการดำเนินงาน ประกอบด้วย',
     duties:DUTY_CLOSE,
     people:function(){var ids=byKind('dir').concat(byKind('teacher'));return ids.map(function(id,i){return {pid:id,role:i===0?'ประธานกรรมการ':(i===ids.length-1?'กรรมการและเลขานุการ':'กรรมการ')}})}
   },
-  sdc:{
+  sdc:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การดำเนินงานระบบดูแลช่วยเหลือนักเรียนของโรงเรียนบ้านแก่งเจริญ เป็นไปอย่างมีประสิทธิภาพ ครอบคลุมการคัดกรอง ส่งเสริม ป้องกัน และแก้ไขปัญหานักเรียน',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการระบบดูแลช่วยเหลือนักเรียน ประกอบด้วย',
     duties:'ให้คณะกรรมการมีหน้าที่รู้จักนักเรียนเป็นรายบุคคล คัดกรอง ส่งเสริมและพัฒนา ป้องกันและแก้ไขปัญหา ส่งต่อ และรายงานผลต่อผู้อำนวยการโรงเรียน',
     people:function(){return commPeople()}
   },
-  safety:{
+  safety:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การดูแลความปลอดภัยของนักเรียน ครู และบุคลากรของโรงเรียนบ้านแก่งเจริญ เป็นไปอย่างมีประสิทธิภาพ ทั้งด้านอุบัติเหตุ ภัยธรรมชาติ และภัยจากการใช้ความรุนแรง',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการสถานศึกษาปลอดภัย ประกอบด้วย',
     duties:'ให้คณะกรรมการมีหน้าที่วางแผนป้องกัน ตรวจสอบความปลอดภัยของอาคารสถานที่ ซักซ้อมแผนเผชิญเหตุ และรายงานผลต่อผู้อำนวยการโรงเรียน',
     people:function(){return commPeople()}
   },
-  sports:{
+  sports:{roleAuto:true,
     subject:function(){return 'แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬาภายในโรงเรียน ประจำปีการศึกษา ……'},
     reason:'เพื่อให้การจัดการแข่งขันกีฬาภายในโรงเรียนบ้านแก่งเจริญ เป็นไปด้วยความเรียบร้อย ส่งเสริมสุขภาพและความสามัคคีของนักเรียน',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการจัดการแข่งขันกีฬา ประกอบด้วย',
     duties:'ให้คณะกรรมการมีหน้าที่วางแผน จัดเตรียมสถานที่และอุปกรณ์ ดำเนินการแข่งขัน ตัดสิน และสรุปผลการแข่งขัน ให้เป็นไปด้วยความเรียบร้อย',
     people:function(){return commPeople()}
   },
-  qa:{
+  qa:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการประกันคุณภาพภายในสถานศึกษา ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การประกันคุณภาพภายในของโรงเรียนบ้านแก่งเจริญ เป็นไปตามมาตรฐานการศึกษาและมีการพัฒนาอย่างต่อเนื่อง',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการประกันคุณภาพภายในสถานศึกษา ประกอบด้วย',
     duties:'ให้คณะกรรมการมีหน้าที่ดำเนินงานประกันคุณภาพภายใน จัดทำรายงานผลการดำเนินงานของสถานศึกษา (SAR) และพัฒนาคุณภาพการศึกษาอย่างต่อเนื่อง',
     people:function(){return commPeople()}
   },
-  curric:{
+  curric:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา ประจำปีการศึกษา '+y},
     reason:'เพื่อให้หลักสูตรสถานศึกษาของโรงเรียนบ้านแก่งเจริญ สอดคล้องกับหลักสูตรแกนกลางการศึกษาขั้นพื้นฐานและบริบทของท้องถิ่น',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการพัฒนาหลักสูตรสถานศึกษา ประกอบด้วย',
     duties:'ให้คณะกรรมการมีหน้าที่พัฒนา ปรับปรุง ติดตามและประเมินผลการใช้หลักสูตรสถานศึกษา ให้เกิดประโยชน์สูงสุดแก่ผู้เรียน',
     people:function(){return commPeople()}
   },
-  audit:{
+  audit:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี ประจำปีงบประมาณ '+y},
     reason:'เพื่อให้การตรวจสอบพัสดุประจำปีของโรงเรียนบ้านแก่งเจริญ เป็นไปตามกฎหมายและระเบียบที่เกี่ยวข้อง',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการตรวจสอบพัสดุประจำปี ประกอบด้วย',
@@ -1593,28 +1595,28 @@ var TPL={
     duties:'ให้ครูที่ปรึกษาให้คำแนะนำ ส่งเสริมและสนับสนุนการดำเนินกิจกรรมของสภานักเรียนให้เป็นไปด้วยความเรียบร้อย',
     people:function(){return byKind('teacher').slice(0,2).map(function(id){return {pid:id,role:'ครูที่ปรึกษาสภานักเรียน'}})}
   },
-  actionplan:{
+  actionplan:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การจัดทำแผนปฏิบัติการประจำปีของโรงเรียนบ้านแก่งเจริญ สอดคล้องกับนโยบาย มาตรฐานการศึกษา และแผนพัฒนาการจัดการศึกษาของสถานศึกษา',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการจัดทำแผนปฏิบัติการประจำปี ประกอบด้วย',
     duties:'ให้คณะกรรมการมีหน้าที่ศึกษาวิเคราะห์ข้อมูลสภาพปัจจุบันและปัญหา จัดทำแผนปฏิบัติการประจำปี ประสานงานโครงการและกิจกรรมต่าง ๆ ติดตามประเมินผลการดำเนินงาน และรายงานผลต่อผู้อำนวยการโรงเรียน',
     people:function(){return commPeople()}
   },
-  party4:{
+  party4:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การจัดการศึกษาของโรงเรียนบ้านแก่งเจริญ เกิดความร่วมมือและการมีส่วนร่วมจากทุกภาคส่วน ทั้งผู้ปกครอง ครู ชุมชน และนักเรียน',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการภาคี 4 ฝ่าย ประกอบด้วย ผู้แทนผู้ปกครอง ผู้แทนครู ผู้แทนชุมชน และผู้แทนนักเรียน ดังนี้',
     duties:'ให้คณะกรรมการมีหน้าที่ให้คำปรึกษา ข้อเสนอแนะ ส่งเสริมและสนับสนุนการดำเนินงานของสถานศึกษา ประสานความร่วมมือระหว่างภาคีเครือข่าย และติดตามผลการดำเนินงานเพื่อพัฒนาคุณภาพการศึกษา',
     people:function(){return commPeople()}
   },
-  sar:{
+  sar:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR) ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR) ของโรงเรียนบ้านแก่งเจริญ เป็นไปตามระบบประกันคุณภาพการศึกษาภายในสถานศึกษา',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา ประกอบด้วย',
     duties:'ให้คณะกรรมการมีหน้าที่รวบรวมข้อมูลและหลักฐานตามมาตรฐานการศึกษา วิเคราะห์ผลการดำเนินงาน จัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR) และเสนอต่อผู้อำนวยการโรงเรียนเพื่อพิจารณาให้ความเห็นชอบ',
     people:function(){return commPeople()}
   },
-  freefund:{
+  freefund:{roleAuto:true,
     subject:function(y){return 'แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี) ประจำปีการศึกษา '+y},
     reason:'เพื่อให้การดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี) ของโรงเรียนบ้านแก่งเจริญ เป็นไปอย่างถูกต้อง โปร่งใส และตรวจสอบได้',
     lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน ประกอบด้วย',
@@ -1676,7 +1678,7 @@ var TPL={
 };
 
 function applyTpl(s,id){
-  var t=TPL[id];s.tpl=id;s.doc=t.doc||'order';
+  var t=TPL[id];s.tpl=id;s.doc=t.doc||'order';s.roleAuto=!!t.roleAuto;
   s.subject=sub(t.subject(s.year));s.reason=sub(t.reason);s.lead=sub(t.lead);s.duties=sub(t.duties);
   s.people=[];
   s.groups=[];
@@ -1716,6 +1718,7 @@ function sanitize(s){
   var base=defaults(s&&s.tpl&&TPL[s.tpl]?s.tpl:'committee');
   var out=Object.assign(base,s||{});
   if(!TPL[out.tpl])out.tpl='committee';
+  if(typeof out.roleAuto!=='boolean')out.roleAuto=!!TPL[out.tpl].roleAuto;
   var existing=!!(out.savedId||out.regId);
   if(typeof out.noAuto!=='boolean')out.noAuto=!existing;
   if(typeof out.yearAuto!=='boolean')out.yearAuto=!existing;
@@ -1751,8 +1754,18 @@ function toast(msg){
 function persist(){ls.set('bkc_draft',S)}
 
 /* ---------- document model ---------- */
+var ROLE_OPTS=['ประธานกรรมการ','รองประธานกรรมการ','กรรมการ','กรรมการและเลขานุการ','กรรมการและผู้ช่วยเลขานุการ','ที่ปรึกษา','ผู้รับผิดชอบ','ผู้ปฏิบัติหน้าที่'];
+function autoRoles(list){
+  if(!S.roleAuto||!list)return;
+  var n=list.length;
+  list.forEach(function(x,i){
+    if(x.ra===undefined&&!x.role)x.ra=true;
+    if(x.ra===true)x.role=n===1?'กรรมการ':(i===0?'ประธานกรรมการ':(i===n-1?'กรรมการและเลขานุการ':'กรรมการ'));
+  });
+}
 function pinfo(x){return x.ext?{name:x.name,pos:x.pos||''}:P.find(function(q){return q.id===x.pid})}
 function buildDoc(){
+  autoRoles(S.people);
   var c=function(s){return fm(String(s||'').replace(/\s+/g,' ').trim())};
   var ann=S.doc==='announce';
   var body=(ann?[c(S.reason),S.useAuth?c(S.authority):'']:[c(S.reason),S.useAuth?c(S.authority):'',c(S.lead)]).filter(Boolean).join(' ');
@@ -2927,6 +2940,7 @@ function extForm(list,idp,change){
 }
 function peopleEditor(list,idp,change){
   var root=el('div','ped');
+  if(list===S.people)autoRoles(list);
   if(!list.length){
     root.append(el('p','empty','ยังไม่ได้เลือกรายชื่อ เลือกจากช่อง "เพิ่มรายชื่อ" ด้านล่าง'));
   }else{
@@ -2945,16 +2959,31 @@ function peopleEditor(list,idp,change){
       nm.append(el('span','xbadge','ภายนอก'),en,ep);
     }else nm.append(document.createTextNode(p.name),el('small',null,p.pos));
     row.append(nm);
-    var role=el('input','role');role.type='text';role.id=idp+'r'+i;role.setAttribute('list','roles');
-    role.setAttribute('aria-label','บทบาทของ '+(p.name||'บุคคลภายนอก'));role.placeholder='บทบาท';role.value=x.role||'';
-    role.addEventListener('input',function(){x.role=role.value;renderSheet();persist()});
+    var role=el('select','role rolesel');role.id=idp+'r'+i;
+    role.setAttribute('aria-label','บทบาทของ '+(p.name||'บุคคลภายนอก'));
+    var cur=String(x.role||''),isCustom=!!x.custom||(cur&&ROLE_OPTS.indexOf(cur)<0);
+    var o0=el('option',null,'— ไม่ระบุบทบาท —');o0.value='';role.append(o0);
+    ROLE_OPTS.forEach(function(r){var o=el('option',null,r);o.value=r;role.append(o)});
+    var oc=el('option',null,'อื่น ๆ (พิมพ์เอง)…');oc.value='__other';role.append(oc);
+    role.value=isCustom?'__other':cur;
+    role.addEventListener('change',function(){
+      x.ra=false;
+      if(role.value==='__other'){x.custom=true;if(ROLE_OPTS.indexOf(String(x.role||''))>=0)x.role=''}
+      else{x.custom=false;x.role=role.value}
+      change();
+    });
+    var roleTx=null;
+    if(isCustom){
+      roleTx=el('input','role');roleTx.type='text';roleTx.placeholder='พิมพ์บทบาท เช่น ผู้ประสานงาน';roleTx.setAttribute('aria-label','บทบาท (พิมพ์เอง) ของ '+(p.name||'บุคคลภายนอก'));roleTx.value=cur;
+      roleTx.addEventListener('input',function(){x.role=roleTx.value;x.ra=false;renderSheet();persist()});
+    }
     var mini=el('div','mini');
     mini.append(
       miniBtn('↑','เลื่อนขึ้น',function(){var t=list[i];list[i]=list[i-1];list[i-1]=t;change()},i===0),
       miniBtn('↓','เลื่อนลง',function(){var t=list[i];list[i]=list[i+1];list[i+1]=t;change()},i===list.length-1),
       miniBtn('✕','เอาออก',function(){list.splice(i,1);change()})
     );
-    row.append(mini,role);root.append(row);
+    row.append(mini,role);if(roleTx)row.append(roleTx);root.append(row);
   });
   var rest=P.filter(function(p){return !list.some(function(x){return x.pid===p.id})});
   if(rest.length){
