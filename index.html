@@ -301,6 +301,8 @@ summary{cursor:pointer;font-weight:500;font-size:14px}
 .dlgmod[hidden]{display:none}
 .stchip{display:inline-block;margin-top:3px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;background:var(--soft);color:var(--ink);border:1px solid var(--line)}.stchip.c{background:#fde7e4;color:#a3281d;border-color:#f3b9b2}.stchip.a{background:#fff1d1;color:#8a5a00;border-color:#ecce82}tr.st-c td.sj{opacity:.62;text-decoration:line-through;text-decoration-color:rgba(160,40,30,.5)}tr.st-c td.sj .stchip{text-decoration:none}.stedit select,.stedit input{font-size:15px;min-height:38px;margin:2px 0;width:100%;max-width:260px}
 .chklist{margin:0 0 14px;padding-left:22px;display:grid;gap:6px;font-size:15px}.chklist li::marker{color:#d13a2f}
+.annonly{display:none}body.doc-ann .annonly{display:block}body.doc-ann .annhide{display:none!important}
+.regtabs{display:flex;gap:6px;margin:0 0 10px}.rtab{flex:1;min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.rtab.on{background:#1e4a8a;border-color:#1e4a8a;color:#fff}
 .bkrem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border:1px solid var(--accent);color:var(--ink);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:15px}.bkrem[hidden]{display:none}.bkrem span{flex:1 1 200px;font-weight:600}
 @media print{.bkrem{display:none!important}}
 .dlg{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(440px,100%);box-shadow:var(--shadow)}
@@ -851,7 +853,8 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
     <section class="formcol" aria-label="ฟอร์มกรอกคำสั่ง">
 
       <div class="card">
-        <div class="card-h"><span class="step">1</span><h2>เลขที่คำสั่ง</h2></div>
+        <div class="card-h"><span class="step">1</span><h2 id="hNo">เลขที่คำสั่ง</h2></div>
+        <p class="hint annonly">ลำดับนี้ใช้เรียงในทะเบียนประกาศเท่านั้น ไม่พิมพ์ในตัวเอกสาร (ประกาศไม่มีเลขที่ตามแบบงานสารบรรณ)</p>
         <div class="f"><label for="no">เลขที่คำสั่ง</label>
           <div class="nstep"><button type="button" id="noMinus" aria-label="ลดเลขที่">−</button><input type="text" id="no" inputmode="numeric" placeholder="เลขที่"><button type="button" id="noPlus" aria-label="เพิ่มเลขที่">+</button><button type="button" class="nauto" id="noAutoBtn" hidden>↻ รันอัตโนมัติ</button></div>
           <p class="hint" id="noHint"></p><div class="nwarn" id="noWarn" hidden></div></div>
@@ -859,12 +862,12 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
       </div>
 
       <div class="card">
-        <div class="card-h"><span class="step">2</span><h2>เนื้อหาคำสั่ง</h2></div>
+        <div class="card-h"><span class="step">2</span><h2 id="hBody">เนื้อหาคำสั่ง</h2></div>
         <p class="hint">ช่วง “……” ในข้อความตัวอย่างคือจุดที่ต้องเติมเอง จะไฮไลต์สีเหลืองในหน้าตัวอย่าง และไม่ติดไปในไฟล์ที่ส่งออก</p>
                 <div class="f">
           <label id="tplLb">แบบคำสั่ง <small class="muted">(กดเลือก)</small></label>
-          <div class="tchips" id="tchips" role="group" aria-labelledby="tplLb"><div class="tgrp"><div class="tgh">คณะกรรมการและโครงการ</div><div class="tgl"><button type="button" class="tchip" data-t="committee" aria-pressed="false" title="แต่งตั้งคณะกรรมการ">คณะกรรมการทั่วไป</button><button type="button" class="tchip" data-t="project" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม">โครงการ / กิจกรรม</button><button type="button" class="tchip" data-t="actionplan" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี">แผนปฏิบัติการ</button><button type="button" class="tchip" data-t="party4" aria-pressed="false" title="แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย">ภาคี 4 ฝ่าย</button><button type="button" class="tchip" data-t="curric" aria-pressed="false" title="แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา">พัฒนาหลักสูตร</button><button type="button" class="tchip" data-t="qa" aria-pressed="false" title="แต่งตั้งคณะกรรมการประกันคุณภาพภายใน">ประกันคุณภาพ</button><button type="button" class="tchip" data-t="sar" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)">ประเมินตนเอง (SAR)</button><button type="button" class="tchip" data-t="sdc" aria-pressed="false" title="แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน">ดูแลนักเรียน</button><button type="button" class="tchip" data-t="safety" aria-pressed="false" title="แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย">สถานศึกษาปลอดภัย</button><button type="button" class="tchip" data-t="sports" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา">แข่งขันกีฬา</button><button type="button" class="tchip" data-t="lunch" aria-pressed="false" title="แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน">อาหารกลางวัน</button><button type="button" class="tchip" data-t="freefund" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี)">เรียนฟรี 15 ปี</button></div></div><div class="tgrp"><div class="tgh">พัสดุและการเงิน</div><div class="tgl"><button type="button" class="tchip" data-t="spec" aria-pressed="false" title="แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง">ราคากลาง / TOR</button><button type="button" class="tchip" data-t="inspect" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจรับพัสดุ">ตรวจรับพัสดุ</button><button type="button" class="tchip" data-t="supply" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่พัสดุ">เจ้าหน้าที่พัสดุ</button><button type="button" class="tchip" data-t="audit" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี">ตรวจสอบพัสดุ</button><button type="button" class="tchip" data-t="finance" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่การเงินและบัญชี">การเงินและบัญชี</button></div></div><div class="tgrp"><div class="tgh">บุคลากรและงานประจำ</div><div class="tgl"><button type="button" class="tchip" data-t="duty" aria-pressed="false" title="มอบหมายหน้าที่ครูและบุคลากร">มอบหมายหน้าที่</button><button type="button" class="tchip" data-t="dayduty" aria-pressed="false" title="แต่งตั้งครูเวรประจำวัน">ครูเวรประจำวัน</button><button type="button" class="tchip" data-t="homeroom" aria-pressed="false" title="แต่งตั้งครูประจำชั้น">ครูประจำชั้น</button><button type="button" class="tchip" data-t="stucouncil" aria-pressed="false" title="แต่งตั้งครูที่ปรึกษาสภานักเรียน">สภานักเรียน</button><button type="button" class="tchip" data-t="janitor" aria-pressed="false" title="มอบหมายหน้าที่นักการภารโรง">นักการภารโรง</button><button type="button" class="tchip" data-t="acting" aria-pressed="false" title="มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ">แทน ผอ.</button><button type="button" class="tchip" data-t="travel" aria-pressed="false" title="ให้ไปราชการ">ให้ไปราชการ</button></div></div><div class="tgrp"><div class="tgh">อื่น ๆ</div><div class="tgl"><button type="button" class="tchip" data-t="other" aria-pressed="false" title="อื่น ๆ (เขียนเอง)">เขียนเอง</button></div></div></div>
-          <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="actionplan">แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี</option><option value="party4">แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย</option><option value="curric">แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา</option><option value="qa">แต่งตั้งคณะกรรมการประกันคุณภาพภายใน</option><option value="sar">แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)</option><option value="sdc">แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน</option><option value="safety">แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย</option><option value="sports">แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="freefund">แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี)</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="audit">แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="stucouncil">แต่งตั้งครูที่ปรึกษาสภานักเรียน</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="acting">มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ</option><option value="travel">ให้ไปราชการ</option><option value="other">อื่น ๆ (เขียนเอง)</option></select>
+          <div class="tchips" id="tchips" role="group" aria-labelledby="tplLb"><div class="tgrp"><div class="tgh">คณะกรรมการและโครงการ</div><div class="tgl"><button type="button" class="tchip" data-t="committee" aria-pressed="false" title="แต่งตั้งคณะกรรมการ">คณะกรรมการทั่วไป</button><button type="button" class="tchip" data-t="project" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม">โครงการ / กิจกรรม</button><button type="button" class="tchip" data-t="actionplan" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี">แผนปฏิบัติการ</button><button type="button" class="tchip" data-t="party4" aria-pressed="false" title="แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย">ภาคี 4 ฝ่าย</button><button type="button" class="tchip" data-t="curric" aria-pressed="false" title="แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา">พัฒนาหลักสูตร</button><button type="button" class="tchip" data-t="qa" aria-pressed="false" title="แต่งตั้งคณะกรรมการประกันคุณภาพภายใน">ประกันคุณภาพ</button><button type="button" class="tchip" data-t="sar" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)">ประเมินตนเอง (SAR)</button><button type="button" class="tchip" data-t="sdc" aria-pressed="false" title="แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน">ดูแลนักเรียน</button><button type="button" class="tchip" data-t="safety" aria-pressed="false" title="แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย">สถานศึกษาปลอดภัย</button><button type="button" class="tchip" data-t="sports" aria-pressed="false" title="แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา">แข่งขันกีฬา</button><button type="button" class="tchip" data-t="lunch" aria-pressed="false" title="แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน">อาหารกลางวัน</button><button type="button" class="tchip" data-t="freefund" aria-pressed="false" title="แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี)">เรียนฟรี 15 ปี</button></div></div><div class="tgrp"><div class="tgh">พัสดุและการเงิน</div><div class="tgl"><button type="button" class="tchip" data-t="spec" aria-pressed="false" title="แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง">ราคากลาง / TOR</button><button type="button" class="tchip" data-t="inspect" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจรับพัสดุ">ตรวจรับพัสดุ</button><button type="button" class="tchip" data-t="supply" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่พัสดุ">เจ้าหน้าที่พัสดุ</button><button type="button" class="tchip" data-t="audit" aria-pressed="false" title="แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี">ตรวจสอบพัสดุ</button><button type="button" class="tchip" data-t="finance" aria-pressed="false" title="แต่งตั้งเจ้าหน้าที่การเงินและบัญชี">การเงินและบัญชี</button></div></div><div class="tgrp"><div class="tgh">บุคลากรและงานประจำ</div><div class="tgl"><button type="button" class="tchip" data-t="duty" aria-pressed="false" title="มอบหมายหน้าที่ครูและบุคลากร">มอบหมายหน้าที่</button><button type="button" class="tchip" data-t="dayduty" aria-pressed="false" title="แต่งตั้งครูเวรประจำวัน">ครูเวรประจำวัน</button><button type="button" class="tchip" data-t="homeroom" aria-pressed="false" title="แต่งตั้งครูประจำชั้น">ครูประจำชั้น</button><button type="button" class="tchip" data-t="stucouncil" aria-pressed="false" title="แต่งตั้งครูที่ปรึกษาสภานักเรียน">สภานักเรียน</button><button type="button" class="tchip" data-t="janitor" aria-pressed="false" title="มอบหมายหน้าที่นักการภารโรง">นักการภารโรง</button><button type="button" class="tchip" data-t="acting" aria-pressed="false" title="มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ">แทน ผอ.</button><button type="button" class="tchip" data-t="travel" aria-pressed="false" title="ให้ไปราชการ">ให้ไปราชการ</button></div></div><div class="tgrp"><div class="tgh">ประกาศ</div><div class="tgl"><button type="button" class="tchip" data-t="ann_general" aria-pressed="false" title="ประกาศทั่วไป (เขียนเอง)">ประกาศทั่วไป</button><button type="button" class="tchip" data-t="ann_close" aria-pressed="false" title="หยุดทำการ/ปิดโรงเรียน">หยุดทำการ</button><button type="button" class="tchip" data-t="ann_enroll" aria-pressed="false" title="รับสมัครนักเรียน">รับสมัครนักเรียน</button><button type="button" class="tchip" data-t="ann_result" aria-pressed="false" title="ผลการคัดเลือก/รายชื่อ">ผลคัดเลือก/รายชื่อ</button><button type="button" class="tchip" data-t="ann_winner" aria-pressed="false" title="ผู้ชนะการเสนอราคา">ผู้ชนะเสนอราคา</button><button type="button" class="tchip" data-t="ann_rule" aria-pressed="false" title="ข้อปฏิบัติของโรงเรียน">ข้อปฏิบัติ</button><button type="button" class="tchip" data-t="ann_meet" aria-pressed="false" title="นัดประชุมผู้ปกครอง">นัดประชุมผู้ปกครอง</button></div></div><div class="tgrp"><div class="tgh">อื่น ๆ</div><div class="tgl"><button type="button" class="tchip" data-t="other" aria-pressed="false" title="อื่น ๆ (เขียนเอง)">เขียนเอง</button></div></div></div>
+          <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="actionplan">แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี</option><option value="party4">แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย</option><option value="curric">แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา</option><option value="qa">แต่งตั้งคณะกรรมการประกันคุณภาพภายใน</option><option value="sar">แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)</option><option value="sdc">แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน</option><option value="safety">แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย</option><option value="sports">แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="freefund">แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี)</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="audit">แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="stucouncil">แต่งตั้งครูที่ปรึกษาสภานักเรียน</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="acting">มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ</option><option value="travel">ให้ไปราชการ</option><option value="other">อื่น ๆ (เขียนเอง)</option><option value="ann_general">ประกาศทั่วไป (เขียนเอง)</option><option value="ann_close">หยุดทำการ/ปิดโรงเรียน</option><option value="ann_enroll">รับสมัครนักเรียน</option><option value="ann_result">ผลการคัดเลือก/รายชื่อ</option><option value="ann_winner">ผู้ชนะการเสนอราคา</option><option value="ann_rule">ข้อปฏิบัติของโรงเรียน</option><option value="ann_meet">นัดประชุมผู้ปกครอง</option></select>
         </div>
         <div class="f cols" id="colBox">
           <label>คอลเล็กชั่นของฉัน — ต้นแบบคำสั่งที่ใช้บ่อย <small class="muted" id="colHint"></small></label>
@@ -874,31 +877,31 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
         </div>
         <div class="f"><label for="subject">เรื่อง</label><input type="text" id="subject"></div>
         <div class="f"><label for="reason">เหตุผล / ความเป็นมา</label><textarea id="reason" rows="3"></textarea></div>
-        <div class="f">
+        <div class="f annhide">
           <label for="authority">อ้างอำนาจ กฎหมาย และระเบียบที่เกี่ยวข้อง</label>
           <textarea id="authority" rows="6"></textarea>
           <p class="hint" style="margin:6px 0 8px">ใส่ให้ทุกคำสั่งตามแบบที่เลือก ก่อนพิมพ์ให้ตรวจเลขมาตรากับฉบับล่าสุด และเพิ่มคำสั่งมอบอำนาจของ สพฐ. หรือเขตพื้นที่ที่โรงเรียนใช้อยู่</p>
           <button type="button" class="btn small" id="authReset">ใช้ข้อความมาตรฐานของแบบนี้</button>
         </div>
-        <div class="f"><label for="lead">ข้อความนำรายชื่อ</label><textarea id="lead" rows="2"></textarea></div>
+        <div class="f"><label for="lead" id="leadLb">ข้อความนำรายชื่อ</label><textarea id="lead" rows="2"></textarea></div>
       </div>
 
       <div class="card">
-        <div class="card-h"><span class="step">3</span><h2>รายชื่อและหน้าที่ในคำสั่ง</h2></div>
-<div id="mainEditor"></div>
+        <div class="card-h"><span class="step">3</span><h2 id="hList">รายชื่อและหน้าที่ในคำสั่ง</h2></div>
+<div id="mainEditor" class="annhide"></div>
         <datalist id="roles">
           <option value="ประธานกรรมการ"><option value="รองประธานกรรมการ"><option value="กรรมการ">
           <option value="กรรมการและเลขานุการ"><option value="กรรมการและผู้ช่วยเลขานุการ">
           <option value="ผู้รับผิดชอบ"><option value="ผู้ปฏิบัติหน้าที่">
         </datalist>
-        <div class="grpsec">
+        <div class="grpsec annhide">
           <h3>หัวข้องาน</h3>
           <p class="hint">เพิ่มหัวข้องาน เช่น งานวิชาการ งานบริหารทั่วไป แล้วเลือกรายชื่อและหน้าที่ลงในแต่ละหัวข้อได้ หัวข้อจะต่อจากรายชื่อด้านบนในคำสั่ง</p>
           <div id="groups"></div>
           <button type="button" class="btn" id="addGroup">+ เพิ่มหัวข้องาน</button>
         </div>
         <div class="f">
-          <label for="duties">หน้าที่ / รายละเอียดเพิ่มเติม</label>
+          <label for="duties" id="dutLb">หน้าที่ / รายละเอียดเพิ่มเติม</label>
           <textarea id="duties" rows="5"></textarea>
           <p class="hint" style="margin:6px 0 0">พิมพ์ทีละบรรทัด ขึ้นต้นด้วย 1. 2. เพื่อทำเป็นข้อ</p>
         </div>
@@ -989,15 +992,16 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 </div>
 <div class="dlgmod" id="regMod" hidden role="dialog" aria-modal="true" aria-label="ทะเบียนคำสั่ง">
   <div class="dlg setdlg regdlg" id="registry">
-    <div class="sethead"><h3>ทะเบียนคำสั่ง</h3><span class="hbtns"><button type="button" class="btn" id="regClose">ปิด</button></span></div>
+    <div class="sethead"><h3 id="regTitle">ทะเบียนคำสั่ง</h3><span class="hbtns"><button type="button" class="btn" id="regClose">ปิด</button></span></div>
     <div class="setbody">
+      <div class="regtabs" role="tablist"><button type="button" class="rtab on" id="regTabO" role="tab" aria-selected="true">ทะเบียนคำสั่ง</button><button type="button" class="rtab" id="regTabA" role="tab" aria-selected="false">ทะเบียนประกาศ</button></div>
       <div class="gstat" id="gStat"></div>
       <div class="f"><input type="text" id="regQ" placeholder="ค้นหา เลขที่ / เรื่อง / ผู้ลงนาม" aria-label="ค้นหา"></div>
       <div class="f2"><div class="f"><select id="regYear" aria-label="ปี พ.ศ."></select></div><div class="f"><select id="regSt" aria-label="สถานะ"><option value="">ทุกสถานะ</option><option value="u">ใช้อยู่</option><option value="c">ยกเลิกแล้ว</option><option value="a">ถูกแก้ไข</option></select></div></div>
       <div class="sigbtns"><button type="button" class="btn" id="regRefresh">รีเฟรช</button><button type="button" class="btn" id="regCsv">ส่งออก Excel (CSV)</button><button type="button" class="btn" id="regSync">นำเข้าทะเบียนเก่าในเครื่องนี้ไป Google Sheets</button></div>
       <p class="hint" id="regNote"></p>
       <p class="hint swipe" id="regSwipe">ปัดตารางไปทางขวาเพื่อดูข้อมูลที่เหลือ →</p>
-      <div class="tblwrap"><table class="regtbl"><thead><tr><th>เลขที่คำสั่ง</th><th>สั่ง ณ วันที่</th><th>เรื่อง</th><th>ผู้ลงนาม</th><th>ไฟล์ PDF</th><th></th></tr></thead><tbody id="regList"></tbody></table></div>
+      <div class="tblwrap"><table class="regtbl"><thead><tr><th id="thNo">เลขที่คำสั่ง</th><th id="thDate">สั่ง ณ วันที่</th><th>เรื่อง</th><th>ผู้ลงนาม</th><th>ไฟล์ PDF</th><th></th></tr></thead><tbody id="regList"></tbody></table></div>
     </div>
   </div>
 </div>
@@ -1598,8 +1602,8 @@ var TPL={
   },
   party4:{
     subject:function(y){return 'แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย ประจำปีการศึกษา '+y},
-    reason:'เพื่อให้การจัดการศึกษาของโรงเรียนบ้านแก่งเจริญ เกิดความร่วมมือและการมีส่วนร่วมจากทุกภาคส่วน ทั้งสถานศึกษา ผู้ปกครอง ชุมชน และหน่วยงานที่เกี่ยวข้อง',
-    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการภาคี 4 ฝ่าย ประกอบด้วยตัวแทนจากสถานศึกษา ผู้ปกครอง ชุมชน และหน่วยงานที่เกี่ยวข้อง ดังนี้',
+    reason:'เพื่อให้การจัดการศึกษาของโรงเรียนบ้านแก่งเจริญ เกิดความร่วมมือและการมีส่วนร่วมจากทุกภาคส่วน ทั้งผู้ปกครอง ครู ชุมชน และนักเรียน',
+    lead:'จึงแต่งตั้งบุคคลที่มีรายชื่อต่อไปนี้เป็นคณะกรรมการภาคี 4 ฝ่าย ประกอบด้วย ผู้แทนผู้ปกครอง ผู้แทนครู ผู้แทนชุมชน และผู้แทนนักเรียน ดังนี้',
     duties:'ให้คณะกรรมการมีหน้าที่ให้คำปรึกษา ข้อเสนอแนะ ส่งเสริมและสนับสนุนการดำเนินงานของสถานศึกษา ประสานความร่วมมือระหว่างภาคีเครือข่าย และติดตามผลการดำเนินงานเพื่อพัฒนาคุณภาพการศึกษา',
     people:function(){return commPeople()}
   },
@@ -1617,6 +1621,53 @@ var TPL={
     duties:'ให้คณะกรรมการมีหน้าที่จัดทำแผนการใช้จ่ายเงินอุดหนุน ดำเนินการเกี่ยวกับค่าจัดการเรียนการสอน ค่าหนังสือเรียน ค่าอุปกรณ์การเรียน ค่าเครื่องแบบนักเรียน และค่ากิจกรรมพัฒนาคุณภาพผู้เรียนให้ถูกต้องตามระเบียบ ควบคุมการเบิกจ่าย จัดทำรายงานผล และเสนอต่อผู้อำนวยการโรงเรียน',
     people:function(){return commPeople()}
   },
+  ann_general:{doc:'announce',
+    subject:function(){return '……'},
+    reason:'ด้วย……',lead:'จึงประกาศให้ทราบโดยทั่วกัน',duties:'',
+    people:function(){return []}
+  },
+  ann_close:{doc:'announce',
+    subject:function(){return 'หยุดทำการเรียนการสอน ในวันที่ …… เนื่องจาก……'},
+    reason:'ด้วยโรงเรียนบ้านแก่งเจริญ มีความจำเป็นต้องหยุดทำการเรียนการสอน ในวันที่ …… เนื่องจาก……',
+    lead:'จึงประกาศให้ผู้ปกครอง นักเรียน และผู้เกี่ยวข้องทราบโดยทั่วกัน',
+    duties:'ทั้งนี้ ให้เปิดทำการเรียนการสอนตามปกติ ในวันที่ ……',
+    people:function(){return []}
+  },
+  ann_enroll:{doc:'announce',
+    subject:function(y){return 'รับสมัครนักเรียนเข้าเรียน ชั้น …… ปีการศึกษา '+y},
+    reason:'ด้วยโรงเรียนบ้านแก่งเจริญ จะรับสมัครนักเรียนเข้าเรียน ชั้น …… ประจำปีการศึกษา ……',
+    lead:'จึงประกาศให้ทราบโดยทั่วกัน',
+    duties:'1. คุณสมบัติของผู้สมัคร ……\n2. ระยะเวลารับสมัคร ตั้งแต่วันที่ …… ถึงวันที่ …… ในวันและเวลาราชการ\n3. สถานที่รับสมัคร ……\n4. หลักฐานที่ใช้ในการสมัคร ……',
+    people:function(){return []}
+  },
+  ann_result:{doc:'announce',
+    subject:function(){return 'รายชื่อผู้ผ่านการคัดเลือก ……'},
+    reason:'ตามที่โรงเรียนบ้านแก่งเจริญ ได้ดำเนินการ …… เมื่อวันที่ …… นั้น',
+    lead:'จึงประกาศให้ทราบโดยทั่วกัน',
+    duties:'บัดนี้ การดำเนินการดังกล่าวเสร็จสิ้นแล้ว ผลปรากฏดังรายชื่อแนบท้ายประกาศนี้',
+    people:function(){return []}
+  },
+  ann_winner:{doc:'announce',
+    subject:function(){return 'ผู้ชนะการเสนอราคา …… โดยวิธีเฉพาะเจาะจง'},
+    reason:'ตามที่โรงเรียนบ้านแก่งเจริญ ได้ดำเนินการ …… โดยวิธีเฉพาะเจาะจง ตามพระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 นั้น',
+    lead:'จึงประกาศให้ทราบโดยทั่วกัน',
+    duties:'ผลปรากฏว่า ผู้ได้รับการคัดเลือก ได้แก่ …… ที่อยู่ …… เสนอราคาเป็นเงินทั้งสิ้น …… บาท (……) ซึ่งเป็นราคาที่รวมภาษีมูลค่าเพิ่มและค่าใช้จ่ายทั้งปวงแล้ว',
+    people:function(){return []}
+  },
+  ann_rule:{doc:'announce',
+    subject:function(){return 'ข้อปฏิบัติ …… ของโรงเรียน'},
+    reason:'เพื่อให้การดำเนินงาน …… ของโรงเรียนบ้านแก่งเจริญ เป็นไปด้วยความเรียบร้อย และเกิดประโยชน์สูงสุดแก่ผู้เรียน',
+    lead:'จึงประกาศให้ครู บุคลากร นักเรียน และผู้ปกครองทราบ และถือปฏิบัติโดยเคร่งครัด',
+    duties:'1. ……\n2. ……\n3. ……',
+    people:function(){return []}
+  },
+  ann_meet:{doc:'announce',
+    subject:function(y){return 'ประชุมผู้ปกครองนักเรียน ภาคเรียนที่ …… ปีการศึกษา '+y},
+    reason:'ด้วยโรงเรียนบ้านแก่งเจริญ กำหนดจัดประชุมผู้ปกครองนักเรียน เพื่อชี้แจงแนวทางการจัดการเรียนการสอน และสร้างความร่วมมือระหว่างโรงเรียนกับผู้ปกครอง',
+    lead:'จึงประกาศให้ผู้ปกครองนักเรียนทราบ และเข้าร่วมประชุมตามวัน เวลา และสถานที่ดังกล่าวโดยพร้อมเพรียงกัน',
+    duties:'1. วันและเวลา ……\n2. สถานที่ ……\n3. วาระการประชุม ……',
+    people:function(){return []}
+  },
   other:{
     subject:function(){return '……'},
     reason:'ด้วย……',lead:'จึงมีคำสั่งดังต่อไปนี้',duties:'',
@@ -1625,12 +1676,13 @@ var TPL={
 };
 
 function applyTpl(s,id){
-  var t=TPL[id];s.tpl=id;
+  var t=TPL[id];s.tpl=id;s.doc=t.doc||'order';
   s.subject=sub(t.subject(s.year));s.reason=sub(t.reason);s.lead=sub(t.lead);s.duties=sub(t.duties);
   s.people=[];
-  s.authority=authFor(id);s.useAuth=true;
   s.groups=[];
   s.effTo='';
+  if(s.doc==='announce'){s.authority='';s.useAuth=false;s.effFrom=''}
+  else{s.authority=authFor(id);s.useAuth=true;if(!s.effFrom)s.effFrom=s.orderDate||''}
 }
 function isRemote(){return !!gCfg()}
 function nextNo(year,skipId){
@@ -1639,7 +1691,7 @@ function nextNo(year,skipId){
     if(o.id!==skipId&&String(o.year)===String(year)&&o.noNum>m)m=o.noNum;
   });
   if(!isRemote())orders.forEach(function(o){
-    if(String(o.year)===String(year)){var n=parseInt(String(o.no).replace(/[^0-9]/g,''),10);if(n>m)m=n}
+    if(String(o.year)===String(year)&&(o.doc==='announce')===(S.doc==='announce')){var n=parseInt(String(o.no).replace(/[^0-9]/g,''),10);if(n>m)m=n}
   });
   return m+1;
 }
@@ -1667,8 +1719,8 @@ function sanitize(s){
   var existing=!!(out.savedId||out.regId);
   if(typeof out.noAuto!=='boolean')out.noAuto=!existing;
   if(typeof out.yearAuto!=='boolean')out.yearAuto=!existing;
-  if(!out.authority||out.authority===OLD_AUTH)out.authority=authFor(out.tpl);
-  out.useAuth=true;
+  if(out.doc==='announce'){out.useAuth=false}
+  else{if(!out.authority||out.authority===OLD_AUTH)out.authority=authFor(out.tpl);out.useAuth=true}
   var m=out.margins||{};out.margins={t:mmv(m.t,25),r:mmv(m.r,20),b:mmv(m.b,20),l:mmv(m.l,30)};
   out.floats=(Array.isArray(out.floats)?out.floats:[]).filter(function(f){return f&&typeof f.src==='string'&&f.src.indexOf('data:image/')===0}).map(function(f,i){return {id:f.id||('f'+Date.now()+i),src:f.src,x:+f.x||0,y:+f.y||0,w:Math.max(20,+f.w||150)}});
   var known=function(x){return x&&(x.ext?typeof x.name==='string'&&x.name.trim():P.some(function(p){return p.id===x.pid}))};
@@ -1702,7 +1754,8 @@ function persist(){ls.set('bkc_draft',S)}
 function pinfo(x){return x.ext?{name:x.name,pos:x.pos||''}:P.find(function(q){return q.id===x.pid})}
 function buildDoc(){
   var c=function(s){return fm(String(s||'').replace(/\s+/g,' ').trim())};
-  var body=[c(S.reason),S.useAuth?c(S.authority):'',c(S.lead)].filter(Boolean).join(' ');
+  var ann=S.doc==='announce';
+  var body=(ann?[c(S.reason),S.useAuth?c(S.authority):'']:[c(S.reason),S.useAuth?c(S.authority):'',c(S.lead)]).filter(Boolean).join(' ');
   var mkPeople=function(list){
     var out=[];
     (list||[]).forEach(function(x){
@@ -1727,10 +1780,11 @@ function buildDoc(){
   else if(a)eff='ทั้งนี้ ตั้งแต่วันที่ '+a+' เป็นต้นไป';
   var od=fmtD(S.orderDate);
   return {
-    head:'คำสั่ง'+school.name,
-    no:fm('ที่ '+(S.no||'')+'/'+(S.year||'')),
+    head:(ann?'ประกาศ':'คำสั่ง')+school.name,
+    no:ann?'':fm('ที่ '+(S.no||'')+'/'+(S.year||'')),
+    tail:ann?c(S.lead):'',
     subject:c(S.subject),body:body,people:people,groups:groups,duties:duties,eff:eff,
-    date:od?'สั่ง ณ วันที่ '+od:'',
+    date:od?(ann?'ประกาศ ณ วันที่ ':'สั่ง ณ วันที่ ')+od:'',
     signer:c(S.signerName),pos:c(S.signerPos),
     hideSig:!!S.signHide,
     sign:curSign()
@@ -1749,7 +1803,7 @@ function renderSheet(){
   if(crest){var im=el('img','crest');im.src=crest;im.alt='ตราครุฑ';sh.append(im)}
   else sh.append(el('div','crest-ph'));
   sh.append(el('div','s-head',d.head));
-  sh.append(el('div','s-no',d.no));
+  if(d.no)sh.append(el('div','s-no',d.no));
   var sub=el('div','s-sub'),pre=el('span',null,'เรื่อง  '),sv=el('span','s-subv',d.subject);pre.setAttribute('contenteditable','false');sub.append(pre,sv);sh.append(sub);
   sh.append(el('div','s-rule'));
   if(d.body)sh.append(el('p','s-par',d.body));
@@ -1770,6 +1824,7 @@ function renderSheet(){
     addPeople(g.people);addDuties(g.duties);
   });
   addDuties(d.duties);
+  if(d.tail)sh.append(el('p','s-par',d.tail));
   if(d.eff)sh.append(el('p','s-par s-eff',d.eff));
   if(!d.hideSig){
     var sig=el('div','s-sig');
@@ -1977,7 +2032,7 @@ function updateStatus(){
   else if(hasPSK===false)st.append(el('span',null,'เครื่องนี้โหลดฟอนต์ TH SarabunPSK ไม่ได้ ตัวอย่างจึงใช้ฟอนต์ใกล้เคียง'));
 }
 function plain(){
-  var d=buildDoc(),L=[d.head,d.no,'เรื่อง '+d.subject,''];
+  var d=buildDoc(),L=[d.head].concat(d.no?[d.no]:[],['เรื่อง '+d.subject,'']);
   if(d.body)L.push('        '+d.body,'');
   d.people.forEach(function(p){L.push('    '+p.n+' '+p.name+'  '+p.pos+(p.role?'  '+p.role:''))});
   if(d.people.length)L.push('');
@@ -1989,6 +2044,7 @@ function plain(){
   });
   d.duties.forEach(function(x){L.push('        '+x.t)});
   if(d.duties.length)L.push('');
+  if(d.tail)L.push('        '+d.tail,'');
   if(d.eff)L.push('        '+d.eff,'');
   if(!d.hideSig){
     if(d.date)L.push('                    '+d.date);
@@ -2768,7 +2824,15 @@ function noUi(){
   $('yrHint').textContent=S.yearAuto?'ตามปีปฏิทินของวันที่สั่ง (ขึ้นปีใหม่ เลขที่เริ่ม 1 ใหม่)':'ตั้งปีเอง';
 }
 function tplChips(){document.querySelectorAll('#tchips .tchip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===S.tpl))})}
+function docUi(){
+  var a=S.doc==='announce',T=function(id,x,y){var e=$(id);if(e)e.textContent=a?y:x};
+  document.body.classList.toggle('doc-ann',a);
+  T('hNo','เลขที่คำสั่ง','ลำดับในทะเบียนประกาศ');T('hBody','เนื้อหาคำสั่ง','เนื้อหาประกาศ');T('hList','รายชื่อและหน้าที่ในคำสั่ง','รายละเอียดของประกาศ');
+  T('orderDateLb','สั่ง ณ วันที่','ประกาศ ณ วันที่');T('leadLb','ข้อความนำรายชื่อ','ข้อความปิดท้าย (เช่น จึงประกาศให้ทราบโดยทั่วกัน)');T('dutLb','หน้าที่ / รายละเอียดเพิ่มเติม','รายละเอียดของประกาศ (พิมพ์ทีละบรรทัด)');
+  setKind(a?'ann':'order');
+}
 function syncForm(){
+  docUi();
   autoNo();
   FIELDS.forEach(function(k){$(k).value=S[k]||''});dpShow();noUi();
   $('thaiNum').checked=!!S.thaiNum;
@@ -2790,7 +2854,7 @@ $('noPlus').addEventListener('click',function(){stepNo(1)});
 $('noAutoBtn').addEventListener('click',function(){S.noAuto=true;S.yearAuto=true;autoNo();$('no').value=S.no;$('year').value=S.year;noUi();renderSheet();persist();toast('รันเลขอัตโนมัติ เลขที่ '+toThai(S.no)+'/'+toThai(S.year))});
 $('authReset').addEventListener('click',function(){S.authority=authFor(S.tpl);$('authority').value=S.authority;renderSheet();persist();toast('ใช้ข้อความมาตรฐานของแบบนี้แล้ว')});
 $('thaiNum').addEventListener('change',function(){S.thaiNum=$('thaiNum').checked;renderSheet();persist()});
-$('tpl').addEventListener('change',function(){applyTpl(S,$('tpl').value);autoNo();syncForm();persist()});
+$('tpl').addEventListener('change',function(){var d0=S.doc;applyTpl(S,$('tpl').value);if(S.doc!==d0){S.regId=null;S.savedId=null;S.noAuto=true;S.yearAuto=true}docUi();autoNo();syncForm();persist()});
 document.querySelectorAll('#tchips .tchip').forEach(function(b){b.addEventListener('click',function(){if(S.tpl===b.dataset.t)return;$('tpl').value=b.dataset.t;$('tpl').dispatchEvent(new Event('change'))})});
 
 /* ---------- people lists ---------- */
@@ -3117,7 +3181,7 @@ function renderSaved(){
 $('saveBtn').addEventListener('click',function(){
   menu3(false);
   var snap=clone(S);snap.savedId=null;
-  var rec={id:S.savedId||('o'+Date.now()),ts:Date.now(),no:S.no,year:S.year,subject:S.subject,state:snap};
+  var rec={id:S.savedId||('o'+Date.now()),ts:Date.now(),no:S.no,year:S.year,subject:S.subject,doc:S.doc==='announce'?'announce':'order',state:snap};
   var i=orders.findIndex(function(o){return o.id===rec.id});
   if(i>=0)orders[i]=rec;else orders.unshift(rec);
   S.savedId=rec.id;
@@ -3129,7 +3193,7 @@ function newOrder(){
   var mg=S.margins;S=sanitize(Object.assign(defaults(S.tpl),mg?{margins:mg}:{}));syncForm();persist();toast('เริ่มคำสั่งใหม่ เลขที่ '+toThai(S.no));if(isRemote())rList();
 }
 /* ---------- files: PDF and Word ---------- */
-function fileBase(){return ('คำสั่ง ที่ '+(S.no||'')+'-'+(S.year||'')).replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()}
+function fileBase(){return (S.doc==='announce'?('ประกาศ '+String(S.subject||'').replace(/……/g,'').trim().slice(0,40)+' ('+(S.no||'')+'-'+(S.year||'')+')'):('คำสั่ง ที่ '+(S.no||'')+'-'+(S.year||''))).replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()}
 var STANDALONE=!(window.claude&&window.claude.use);
 function saveFile(name,blob,okMsg){
   if(STANDALONE){
@@ -3522,7 +3586,7 @@ function scanPush(out,srcCanvas){
 /* ---------- settings / more / help ---------- */
 function showMod(id,on){$(id).hidden=!on;document.body.style.overflow=on?'hidden':'';if(id==='imgMod'&&window.__vvFix)window.__vvFix()}
 /* ---------- Google Sheets registry (simulation in artifact) ---------- */
-var GS_CODE="/* ทะเบียนคำสั่งโรงเรียน - Google Apps Script\n   วางในโปรเจกต์ Apps Script ที่ผูกกับ Google Sheets แล้ว Deploy เป็น Web app\n   (Execute as: Me / Who has access: Anyone)\n   แนะนำ: คัดลอกโค้ดจากปุ่ม \"คัดลอกโค้ด\" ในตัวช่วยของแอป เพราะแอปจะใส่รหัสลับให้ตรงกันโดยอัตโนมัติ */\nvar TOKEN = \"เปลี่ยนเป็นรหัสลับของคุณ\";\nvar SHEET = \"ทะเบียนคำสั่ง (ระบบ)\";\nvar STSHEET = \"ข้อมูลคำสั่ง\";\nvar COLSHEET = \"คอลเล็กชั่น\";\nvar FOLDER = \"ไฟล์คำสั่ง\";   // โฟลเดอร์เก็บ PDF (สร้างให้เองข้างไฟล์ชีตนี้)\nvar HEAD = [\"เลขที่\", \"ปี พ.ศ.\", \"เรื่อง\", \"ผู้ลงนาม\", \"สั่ง ณ วันที่\", \"มีผลตั้งแต่\", \"ถึงวันที่\", \"บันทึกเมื่อ\", \"รหัส\", \"ไฟล์ PDF\", \"เปิด PDF\"];\nvar CHUNK = 40000, MAXCH = 12;\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(SHEET);\n  if (!s) s = ss.insertSheet(SHEET);\n  if (s.getLastRow() === 0) {\n    s.appendRow(HEAD); s.setFrozenRows(1);\n    s.getRange(1, 1, 1, HEAD.length).setFontWeight(\"bold\").setBackground(\"#e3eaff\");\n    s.getRange(\"E:I\").setNumberFormat(\"@\"); s.setColumnWidth(3, 360); s.setColumnWidth(4, 200);\n  }\n  return s;\n}\nfunction stSh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(STSHEET);\n  if (!s) { s = ss.insertSheet(STSHEET); s.appendRow([\"รหัส\", \"ข้อมูล (JSON แบ่งเป็นช่วง)\"]); s.getRange(\"A:A\").setNumberFormat(\"@\"); }\n  return s;\n}\nfunction colSh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(COLSHEET);\n  if (!s) {\n    s = ss.insertSheet(COLSHEET); s.appendRow([\"รหัส\", \"ชื่อรายการ\", \"เวลาแก้ไข\", \"ข้อมูล (JSON)\"]);\n    s.setFrozenRows(1); s.getRange(\"A1:D1\").setFontWeight(\"bold\").setBackground(\"#e3eaff\");\n    s.getRange(\"A:A\").setNumberFormat(\"@\"); s.setColumnWidth(2, 260);\n  }\n  return s;\n}\nfunction link_(s, row, url) {\n  var c = s.getRange(row, 11);\n  if (url) c.setRichTextValue(SpreadsheetApp.newRichTextValue().setText(\"เปิด PDF\").setLinkUrl(String(url)).build());\n  else c.clearContent();\n}\nfunction folder_() {\n  var f = DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId()), ps = f.getParents();\n  var parent = ps.hasNext() ? ps.next() : DriveApp.getRootFolder();\n  var it = parent.getFoldersByName(FOLDER);\n  return it.hasNext() ? it.next() : parent.createFolder(FOLDER);\n}\nfunction safe_(t) { return String(t || \"\").replace(/[\\\\\\/:*?\"<>|\\r\\n\\t]+/g, \"-\").replace(/\\s+/g, \" \").trim().slice(0, 120) || \"คำสั่ง\"; }\nfunction savePdf_(b64, name) {\n  var blob = Utilities.newBlob(Utilities.base64Decode(b64), \"application/pdf\", name);\n  return folder_().createFile(blob).getUrl();\n}\nfunction trashFile_(url) {\n  try { var m = /\\/d\\/([^\\/]+)/.exec(String(url || \"\")); if (m) DriveApp.getFileById(m[1]).setTrashed(true); } catch (_) {}\n}\nfunction out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\nfunction rows_(s) {\n  var n = s.getLastRow() - 1; if (n < 1) return [];\n  return s.getRange(2, 1, n, 10).getValues().map(function (r, i) {\n    return { row: i + 2, no: Number(r[0]) || 0, year: Number(r[1]) || 0, subject: String(r[2]), signer: String(r[3]), orderDate: String(r[4]),\n      effFrom: String(r[5]), effTo: String(r[6]), at: String(r[7]), id: String(r[8]), file: String(r[9] || \"\") };\n  });\n}\nfunction strip_(r) { return { no: r.no, year: r.year, subject: r.subject, signer: r.signer, orderDate: r.orderDate, effFrom: r.effFrom, effTo: r.effTo, at: r.at, id: r.id, file: r.file || \"\" }; }\nfunction stFind_(s, id) {\n  var n = s.getLastRow() - 1; if (n < 1) return 0;\n  var v = s.getRange(2, 1, n, 1).getValues();\n  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === String(id)) return i + 2;\n  return 0;\n}\nfunction stSet_(id, json) {\n  var s = stSh_(), r = stFind_(s, id), parts = [], i;\n  for (i = 0; i < json.length && parts.length < MAXCH; i += CHUNK) parts.push(json.substr(i, CHUNK));\n  if (!r) r = s.getLastRow() + 1; else s.getRange(r, 1, 1, MAXCH + 1).clearContent();\n  s.getRange(r, 1, 1, parts.length + 1).setValues([[String(id)].concat(parts)]);\n}\nfunction stGet_(id) {\n  var s = stSh_(), r = stFind_(s, id); if (!r) return \"\";\n  return s.getRange(r, 2, 1, MAXCH).getValues()[0].join(\"\");\n}\nfunction stDel_(id) { var s = stSh_(), r = stFind_(s, id); if (r) s.deleteRow(r); }\nfunction colFind_(s, id) {\n  var n = s.getLastRow() - 1; if (n < 1) return 0;\n  var v = s.getRange(2, 1, n, 1).getValues();\n  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === String(id)) return i + 2;\n  return 0;\n}\nfunction colRows_() {\n  var s = colSh_(), n = s.getLastRow() - 1; if (n < 1) return [];\n  return s.getRange(2, 1, n, 4).getValues().map(function (r) {\n    var d = {}; try { d = JSON.parse(r[3] || \"{}\"); } catch (_) {}\n    return { id: String(r[0]), name: String(r[1]), t: Number(r[2]) || 0, d: d };\n  });\n}\nfunction maxNo_(all, yr, skipId) {\n  var m = 0; all.forEach(function (r) { if (r.year === yr && r.id !== skipId && r.no > m) m = r.no; }); return m;\n}\nfunction used_(all, yr, no, skipId) {\n  for (var i = 0; i < all.length; i++) if (all[i].year === yr && all[i].no === no && all[i].id !== skipId) return true;\n  return false;\n}\nfunction rowVals_(r) { return [r.no, r.year, r.subject, r.signer, r.orderDate, r.effFrom, r.effTo, r.at, r.id, r.file]; }\n\nfunction doGet() { return out_({ ok: true, msg: \"ทะเบียนคำสั่งพร้อมใช้งาน\" }); }\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  try {\n    var q = JSON.parse(e.postData.contents);\n    if (String(TOKEN).length < 8 || String(TOKEN).indexOf(\"เปลี่ยนเป็น\") === 0) return out_({ ok: false, err: \"ยังไม่ได้ตั้งรหัสลับใน Code.gs (บรรทัดที่ TOKEN)\" });\n    if (q.token !== TOKEN) { Utilities.sleep(1500); return out_({ ok: false, err: \"รหัสลับไม่ถูกต้อง\" }); }\n    lock.waitLock(20000);\n    var s = sh_(), all = rows_(s), i;\n    if (q.op === \"ping\") {\n      var dr = true, de = \"\";\n      try { folder_().getId(); } catch (err) { dr = false; de = String(err && err.message || err); }\n      return out_({ ok: true, count: all.length, ver: \"2026-12-07\", drive: dr, driveErr: de });\n    }\n    if (q.op === \"list\") return out_({ ok: true, rows: all.map(strip_) });\n    if (q.op === \"get\") return out_({ ok: true, st: stGet_(q.id) });\n    if (q.op === \"colList\") return out_({ ok: true, rows: colRows_() });\n    if (q.op === \"colSet\") {\n      var cr = q.rec || {}, cs = colSh_(), ci = colFind_(cs, cr.id), cv = [[String(cr.id), String(cr.name || \"\"), Number(cr.t) || 0, JSON.stringify(cr.d || {})]];\n      if (!cr.id) return out_({ ok: false, err: \"ไม่มีรหัสรายการ\" });\n      if (ci) cs.getRange(ci, 1, 1, 4).setValues(cv); else cs.getRange(cs.getLastRow() + 1, 1, 1, 4).setValues(cv);\n      return out_({ ok: true });\n    }\n    if (q.op === \"colDel\") { var cs2 = colSh_(), ci2 = colFind_(cs2, q.id); if (ci2) cs2.deleteRow(ci2); return out_({ ok: true }); }\n    if (q.op === \"add\") {\n      var d = q.rec || {}, yr = Number(d.year) || 0;\n      if (!d.id || !yr) return out_({ ok: false, err: \"ข้อมูลไม่ครบ\" });\n      for (i = 0; i < all.length; i++) if (all[i].id === d.id) return out_({ ok: true, rec: strip_(all[i]), again: true }); // ส่งซ้ำจากการลองใหม่\n      var want = Number(q.want) || 0, mx = maxNo_(all, yr, \"\"), no;\n      if (want) { if (used_(all, yr, want, \"\") || want > mx + 1) return out_({ ok: false, err: \"dup\", next: mx + 1 }); no = want; } else no = mx + 1;\n      var rec = { no: no, year: yr, subject: String(d.subject || \"\"), signer: String(d.signer || \"\"), orderDate: String(d.orderDate || \"\"),\n        effFrom: String(d.effFrom || \"\"), effTo: String(d.effTo || \"\"), at: Utilities.formatDate(new Date(), \"Asia/Bangkok\", \"yyyy-MM-dd HH:mm\"), id: String(d.id), file: \"\" };\n      if (q.pdf) { try { rec.file = savePdf_(q.pdf, safe_(no + \"-\" + yr + \" \" + rec.subject) + \".pdf\"); } catch (fe) { rec.fileErr = String(fe); } }\n      var rw = s.getLastRow() + 1;\n      s.getRange(rw, 1, 1, 10).setValues([rowVals_(rec)]);\n      if (rec.file) link_(s, rw, rec.file);\n      if (q.st) stSet_(rec.id, String(q.st));\n      return out_({ ok: true, rec: rec });\n    }\n    if (q.op === \"update\") {\n      var u = q.rec || {}, yu = Number(u.year) || 0;\n      for (i = 0; i < all.length; i++) if (all[i].id === u.id) {\n        var cur = all[i], wn = Number(q.want) || cur.no, ny = yu || cur.year;\n        if ((wn !== cur.no || ny !== cur.year) && (used_(all, ny, wn, cur.id) || wn > maxNo_(all, ny, cur.id) + 1)) return out_({ ok: false, err: \"dup\", next: maxNo_(all, ny, cur.id) + 1 });\n        cur.no = wn; cur.year = ny; cur.subject = String(u.subject || \"\"); cur.signer = String(u.signer || \"\"); cur.orderDate = String(u.orderDate || \"\");\n        cur.effFrom = String(u.effFrom || \"\"); cur.effTo = String(u.effTo || \"\");\n        cur.at = Utilities.formatDate(new Date(), \"Asia/Bangkok\", \"yyyy-MM-dd HH:mm\");\n        if (q.pdf) { try { var nu = savePdf_(q.pdf, safe_(cur.no + \"-\" + cur.year + \" \" + cur.subject) + \".pdf\"); if (cur.file) trashFile_(cur.file); cur.file = nu; } catch (fe2) { cur.fileErr = String(fe2); } }\n        s.getRange(cur.row, 1, 1, 10).setValues([rowVals_(cur)]);\n        link_(s, cur.row, cur.file);\n        if (q.st) stSet_(cur.id, String(q.st));\n        return out_({ ok: true, rec: strip_(cur), fileErr: cur.fileErr || \"\" });\n      }\n      return out_({ ok: false, err: \"nf\" });\n    }\n    if (q.op === \"delete\") {\n      for (i = 0; i < all.length; i++) if (all[i].id === q.id) { trashFile_(all[i].file); s.deleteRow(all[i].row); stDel_(q.id); return out_({ ok: true }); }\n      return out_({ ok: true, gone: true });\n    }\n    return out_({ ok: false, err: \"คำสั่งไม่ถูกต้อง\" });\n  } catch (err) {\n    return out_({ ok: false, err: String(err) });\n  } finally {\n    try { lock.releaseLock(); } catch (_) {}\n  }\n}\n\n/* รันครั้งเดียวเพื่อขอสิทธิ์ Drive และชีต */\nfunction authorize() {\n  SpreadsheetApp.getActiveSpreadsheet().getName();\n  folder_();\n  Logger.log(\"ให้สิทธิ์เรียบร้อย\");\n}\n";
+var GS_CODE="/* ทะเบียนคำสั่งโรงเรียน - Google Apps Script\n   วางในโปรเจกต์ Apps Script ที่ผูกกับ Google Sheets แล้ว Deploy เป็น Web app\n   (Execute as: Me / Who has access: Anyone)\n   แนะนำ: คัดลอกโค้ดจากปุ่ม \"คัดลอกโค้ด\" ในตัวช่วยของแอป เพราะแอปจะใส่รหัสลับให้ตรงกันโดยอัตโนมัติ */\nvar TOKEN = \"เปลี่ยนเป็นรหัสลับของคุณ\";\nvar SHEET = \"ทะเบียนคำสั่ง (ระบบ)\";\nvar SHEET_ANN = \"ทะเบียนประกาศ (ระบบ)\";\nvar STSHEET = \"ข้อมูลคำสั่ง\";\nvar COLSHEET = \"คอลเล็กชั่น\";\nvar FOLDER = \"ไฟล์คำสั่ง\";   // โฟลเดอร์เก็บ PDF (สร้างให้เองข้างไฟล์ชีตนี้)\nvar HEAD = [\"เลขที่\", \"ปี พ.ศ.\", \"เรื่อง\", \"ผู้ลงนาม\", \"สั่ง ณ วันที่\", \"มีผลตั้งแต่\", \"ถึงวันที่\", \"บันทึกเมื่อ\", \"รหัส\", \"ไฟล์ PDF\", \"เปิด PDF\"];\nvar CHUNK = 40000, MAXCH = 12;\n\nfunction sh_(ann) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(ann ? SHEET_ANN : SHEET);\n  if (!s) s = ss.insertSheet(ann ? SHEET_ANN : SHEET);\n  if (s.getLastRow() === 0) {\n    var hd = HEAD.slice();\n    if (ann) { hd[0] = \"ลำดับที่\"; hd[4] = \"ประกาศ ณ วันที่\"; }\n    s.appendRow(hd); s.setFrozenRows(1);\n    s.getRange(1, 1, 1, HEAD.length).setFontWeight(\"bold\").setBackground(\"#e3eaff\");\n    s.getRange(\"E:I\").setNumberFormat(\"@\"); s.setColumnWidth(3, 360); s.setColumnWidth(4, 200);\n  }\n  return s;\n}\nfunction stSh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(STSHEET);\n  if (!s) { s = ss.insertSheet(STSHEET); s.appendRow([\"รหัส\", \"ข้อมูล (JSON แบ่งเป็นช่วง)\"]); s.getRange(\"A:A\").setNumberFormat(\"@\"); }\n  return s;\n}\nfunction colSh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(COLSHEET);\n  if (!s) {\n    s = ss.insertSheet(COLSHEET); s.appendRow([\"รหัส\", \"ชื่อรายการ\", \"เวลาแก้ไข\", \"ข้อมูล (JSON)\"]);\n    s.setFrozenRows(1); s.getRange(\"A1:D1\").setFontWeight(\"bold\").setBackground(\"#e3eaff\");\n    s.getRange(\"A:A\").setNumberFormat(\"@\"); s.setColumnWidth(2, 260);\n  }\n  return s;\n}\nfunction link_(s, row, url) {\n  var c = s.getRange(row, 11);\n  if (url) c.setRichTextValue(SpreadsheetApp.newRichTextValue().setText(\"เปิด PDF\").setLinkUrl(String(url)).build());\n  else c.clearContent();\n}\nfunction folder_() {\n  var f = DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId()), ps = f.getParents();\n  var parent = ps.hasNext() ? ps.next() : DriveApp.getRootFolder();\n  var it = parent.getFoldersByName(FOLDER);\n  return it.hasNext() ? it.next() : parent.createFolder(FOLDER);\n}\nfunction safe_(t) { return String(t || \"\").replace(/[\\\\\\/:*?\"<>|\\r\\n\\t]+/g, \"-\").replace(/\\s+/g, \" \").trim().slice(0, 120) || \"คำสั่ง\"; }\nfunction savePdf_(b64, name) {\n  var blob = Utilities.newBlob(Utilities.base64Decode(b64), \"application/pdf\", name);\n  return folder_().createFile(blob).getUrl();\n}\nfunction trashFile_(url) {\n  try { var m = /\\/d\\/([^\\/]+)/.exec(String(url || \"\")); if (m) DriveApp.getFileById(m[1]).setTrashed(true); } catch (_) {}\n}\nfunction out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\nfunction rows_(s) {\n  var n = s.getLastRow() - 1; if (n < 1) return [];\n  return s.getRange(2, 1, n, 10).getValues().map(function (r, i) {\n    return { row: i + 2, no: Number(r[0]) || 0, year: Number(r[1]) || 0, subject: String(r[2]), signer: String(r[3]), orderDate: String(r[4]),\n      effFrom: String(r[5]), effTo: String(r[6]), at: String(r[7]), id: String(r[8]), file: String(r[9] || \"\") };\n  });\n}\nfunction strip_(r) { return { no: r.no, year: r.year, subject: r.subject, signer: r.signer, orderDate: r.orderDate, effFrom: r.effFrom, effTo: r.effTo, at: r.at, id: r.id, file: r.file || \"\" }; }\nfunction stFind_(s, id) {\n  var n = s.getLastRow() - 1; if (n < 1) return 0;\n  var v = s.getRange(2, 1, n, 1).getValues();\n  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === String(id)) return i + 2;\n  return 0;\n}\nfunction stSet_(id, json) {\n  var s = stSh_(), r = stFind_(s, id), parts = [], i;\n  for (i = 0; i < json.length && parts.length < MAXCH; i += CHUNK) parts.push(json.substr(i, CHUNK));\n  if (!r) r = s.getLastRow() + 1; else s.getRange(r, 1, 1, MAXCH + 1).clearContent();\n  s.getRange(r, 1, 1, parts.length + 1).setValues([[String(id)].concat(parts)]);\n}\nfunction stGet_(id) {\n  var s = stSh_(), r = stFind_(s, id); if (!r) return \"\";\n  return s.getRange(r, 2, 1, MAXCH).getValues()[0].join(\"\");\n}\nfunction stDel_(id) { var s = stSh_(), r = stFind_(s, id); if (r) s.deleteRow(r); }\nfunction colFind_(s, id) {\n  var n = s.getLastRow() - 1; if (n < 1) return 0;\n  var v = s.getRange(2, 1, n, 1).getValues();\n  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === String(id)) return i + 2;\n  return 0;\n}\nfunction colRows_() {\n  var s = colSh_(), n = s.getLastRow() - 1; if (n < 1) return [];\n  return s.getRange(2, 1, n, 4).getValues().map(function (r) {\n    var d = {}; try { d = JSON.parse(r[3] || \"{}\"); } catch (_) {}\n    return { id: String(r[0]), name: String(r[1]), t: Number(r[2]) || 0, d: d };\n  });\n}\nfunction maxNo_(all, yr, skipId) {\n  var m = 0; all.forEach(function (r) { if (r.year === yr && r.id !== skipId && r.no > m) m = r.no; }); return m;\n}\nfunction used_(all, yr, no, skipId) {\n  for (var i = 0; i < all.length; i++) if (all[i].year === yr && all[i].no === no && all[i].id !== skipId) return true;\n  return false;\n}\nfunction rowVals_(r) { return [r.no, r.year, r.subject, r.signer, r.orderDate, r.effFrom, r.effTo, r.at, r.id, r.file]; }\n\nfunction doGet() { return out_({ ok: true, msg: \"ทะเบียนคำสั่งพร้อมใช้งาน\" }); }\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  try {\n    var q = JSON.parse(e.postData.contents);\n    if (String(TOKEN).length < 8 || String(TOKEN).indexOf(\"เปลี่ยนเป็น\") === 0) return out_({ ok: false, err: \"ยังไม่ได้ตั้งรหัสลับใน Code.gs (บรรทัดที่ TOKEN)\" });\n    if (q.token !== TOKEN) { Utilities.sleep(1500); return out_({ ok: false, err: \"รหัสลับไม่ถูกต้อง\" }); }\n    lock.waitLock(20000);\n    var s = sh_(q.kind === \"ann\"), all = rows_(s), i;\n    if (q.op === \"ping\") {\n      var dr = true, de = \"\";\n      try { folder_().getId(); } catch (err) { dr = false; de = String(err && err.message || err); }\n      return out_({ ok: true, count: all.length, ver: \"2026-12-13\", ann: true, drive: dr, driveErr: de });\n    }\n    if (q.op === \"list\") return out_({ ok: true, rows: all.map(strip_) });\n    if (q.op === \"get\") return out_({ ok: true, st: stGet_(q.id) });\n    if (q.op === \"colList\") return out_({ ok: true, rows: colRows_() });\n    if (q.op === \"colSet\") {\n      var cr = q.rec || {}, cs = colSh_(), ci = colFind_(cs, cr.id), cv = [[String(cr.id), String(cr.name || \"\"), Number(cr.t) || 0, JSON.stringify(cr.d || {})]];\n      if (!cr.id) return out_({ ok: false, err: \"ไม่มีรหัสรายการ\" });\n      if (ci) cs.getRange(ci, 1, 1, 4).setValues(cv); else cs.getRange(cs.getLastRow() + 1, 1, 1, 4).setValues(cv);\n      return out_({ ok: true });\n    }\n    if (q.op === \"colDel\") { var cs2 = colSh_(), ci2 = colFind_(cs2, q.id); if (ci2) cs2.deleteRow(ci2); return out_({ ok: true }); }\n    if (q.op === \"add\") {\n      var d = q.rec || {}, yr = Number(d.year) || 0;\n      if (!d.id || !yr) return out_({ ok: false, err: \"ข้อมูลไม่ครบ\" });\n      for (i = 0; i < all.length; i++) if (all[i].id === d.id) return out_({ ok: true, rec: strip_(all[i]), again: true }); // ส่งซ้ำจากการลองใหม่\n      var want = Number(q.want) || 0, mx = maxNo_(all, yr, \"\"), no;\n      if (want) { if (used_(all, yr, want, \"\") || want > mx + 1) return out_({ ok: false, err: \"dup\", next: mx + 1 }); no = want; } else no = mx + 1;\n      var rec = { no: no, year: yr, subject: String(d.subject || \"\"), signer: String(d.signer || \"\"), orderDate: String(d.orderDate || \"\"),\n        effFrom: String(d.effFrom || \"\"), effTo: String(d.effTo || \"\"), at: Utilities.formatDate(new Date(), \"Asia/Bangkok\", \"yyyy-MM-dd HH:mm\"), id: String(d.id), file: \"\" };\n      if (q.pdf) { try { rec.file = savePdf_(q.pdf, safe_(no + \"-\" + yr + \" \" + rec.subject) + \".pdf\"); } catch (fe) { rec.fileErr = String(fe); } }\n      var rw = s.getLastRow() + 1;\n      s.getRange(rw, 1, 1, 10).setValues([rowVals_(rec)]);\n      if (rec.file) link_(s, rw, rec.file);\n      if (q.st) stSet_(rec.id, String(q.st));\n      return out_({ ok: true, rec: rec });\n    }\n    if (q.op === \"update\") {\n      var u = q.rec || {}, yu = Number(u.year) || 0;\n      for (i = 0; i < all.length; i++) if (all[i].id === u.id) {\n        var cur = all[i], wn = Number(q.want) || cur.no, ny = yu || cur.year;\n        if ((wn !== cur.no || ny !== cur.year) && (used_(all, ny, wn, cur.id) || wn > maxNo_(all, ny, cur.id) + 1)) return out_({ ok: false, err: \"dup\", next: maxNo_(all, ny, cur.id) + 1 });\n        cur.no = wn; cur.year = ny; cur.subject = String(u.subject || \"\"); cur.signer = String(u.signer || \"\"); cur.orderDate = String(u.orderDate || \"\");\n        cur.effFrom = String(u.effFrom || \"\"); cur.effTo = String(u.effTo || \"\");\n        cur.at = Utilities.formatDate(new Date(), \"Asia/Bangkok\", \"yyyy-MM-dd HH:mm\");\n        if (q.pdf) { try { var nu = savePdf_(q.pdf, safe_(cur.no + \"-\" + cur.year + \" \" + cur.subject) + \".pdf\"); if (cur.file) trashFile_(cur.file); cur.file = nu; } catch (fe2) { cur.fileErr = String(fe2); } }\n        s.getRange(cur.row, 1, 1, 10).setValues([rowVals_(cur)]);\n        link_(s, cur.row, cur.file);\n        if (q.st) stSet_(cur.id, String(q.st));\n        return out_({ ok: true, rec: strip_(cur), fileErr: cur.fileErr || \"\" });\n      }\n      return out_({ ok: false, err: \"nf\" });\n    }\n    if (q.op === \"delete\") {\n      for (i = 0; i < all.length; i++) if (all[i].id === q.id) { trashFile_(all[i].file); s.deleteRow(all[i].row); stDel_(q.id); return out_({ ok: true }); }\n      return out_({ ok: true, gone: true });\n    }\n    return out_({ ok: false, err: \"คำสั่งไม่ถูกต้อง\" });\n  } catch (err) {\n    return out_({ ok: false, err: String(err) });\n  } finally {\n    try { lock.releaseLock(); } catch (_) {}\n  }\n}\n\n/* รันครั้งเดียวเพื่อขอสิทธิ์ Drive และชีต */\nfunction authorize() {\n  SpreadsheetApp.getActiveSpreadsheet().getName();\n  folder_();\n  Logger.log(\"ให้สิทธิ์เรียบร้อย\");\n}\n";
 var GS_MANIFEST="{\n  \"timeZone\": \"Asia/Bangkok\",\n  \"exceptionLogging\": \"STACKDRIVER\",\n  \"runtimeVersion\": \"V8\",\n  \"oauthScopes\": [\n    \"https://www.googleapis.com/auth/spreadsheets\",\n    \"https://www.googleapis.com/auth/drive\"\n  ],\n  \"webapp\": {\n    \"executeAs\": \"USER_DEPLOYING\",\n    \"access\": \"ANYONE_ANONYMOUS\"\n  }\n}";
 var G_K='bkc_gsheet';
 var SIMCFG={u:'sim://local',t:'simulation',sim:true};
@@ -3554,7 +3618,7 @@ $('gConnect').addEventListener('click',function(){
   if(!u||!k||!/^https:\/\/script\.google\.com\//.test(u)){toast('รหัสไม่ถูกต้อง (ต้องขึ้นต้น LTR2.) ลองคัดลอกจากเพื่อนครูอีกครั้ง');return}
   ls.set(G_K,{u:u,t:k});$('gCode').value='';gRender();toast(STANDALONE?'เชื่อมต่อแล้ว กำลังโหลดทะเบียน...':'เชื่อมต่อแล้ว (โหมดจำลองในอาร์ติแฟกต์)');if(STANDALONE)setTimeout(function(){location.reload()},1200);
 });
-$('gDisc').addEventListener('click',function(){if(gCfg()&&gCfg().sim){ls.set('bkc_sim',null);regList=[];rList();toast('ล้างข้อมูลจำลองแล้ว');return}ls.set(G_K,null);ls.set('bkc_reg_cache',[]);gRender();toast('ยกเลิกการเชื่อมต่อแล้ว (ข้อมูลใน Google Sheets ยังอยู่)');if(STANDALONE)setTimeout(function(){location.reload()},1200)});
+$('gDisc').addEventListener('click',function(){if(gCfg()&&gCfg().sim){ls.set('bkc_sim',null);ls.set('bkc_sim_ann',null);regList=[];rList();toast('ล้างข้อมูลจำลองแล้ว');return}ls.set(G_K,null);ls.set('bkc_reg_cache',[]);gRender();toast('ยกเลิกการเชื่อมต่อแล้ว (ข้อมูลใน Google Sheets ยังอยู่)');if(STANDALONE)setTimeout(function(){location.reload()},1200)});
 $('gCopyCode').addEventListener('click',function(){var c=gCfg();if(c)gCopy(gCode(c.u,c.t),'คัดลอกรหัสเชื่อมต่อแล้ว ส่งให้เพื่อนครูได้เลย (อย่าโพสต์ในที่สาธารณะ)')});
 $('gCopyLink').addEventListener('click',function(){var c=gCfg();if(c)gCopy(gBase()+'#join='+gCode(c.u,c.t),'คัดลอกลิงก์ชวนเพื่อนครูแล้ว ส่งทางไลน์ให้ครูในโรงเรียนเท่านั้น')});
 $('gAdv').addEventListener('toggle',function(){this.dataset.touched='1'});
@@ -3593,12 +3657,13 @@ $('gwMake').addEventListener('click',function(){
 });
 var regRemoteMsg='';
 function simServer(q){
-  var D=ls.get('bkc_sim',null)||{rows:[],st:{},cols:[]};if(!D.rows)D={rows:[],st:{},cols:[]};
-  var save=function(){if(!ls.set('bkc_sim',D))throw new Error('พื้นที่เก็บข้อมูลจำลองเต็ม')};
+  var KK=(q.kind==='ann'&&String(q.op).indexOf('col')!==0)?'bkc_sim_ann':'bkc_sim';
+  var D=ls.get(KK,null)||{rows:[],st:{},cols:[]};if(!D.rows)D={rows:[],st:{},cols:[]};
+  var save=function(){if(!ls.set(KK,D))throw new Error('พื้นที่เก็บข้อมูลจำลองเต็ม')};
   var mx=function(y,sk){var m=0;D.rows.forEach(function(r){if(r.year==y&&r.id!==sk&&r.no>m)m=r.no});return m};
   var used=function(y,n,sk){return D.rows.some(function(r){return r.year==y&&r.no==n&&r.id!==sk})};
   var now=function(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
-  if(q.op==='ping')return {ok:true,count:D.rows.length,drive:true};
+  if(q.op==='ping')return {ok:true,count:D.rows.length,drive:true,ann:true};
   if(q.op==='list')return {ok:true,rows:D.rows};
   if(q.op==='get')return {ok:true,st:D.st[q.id]||''};
   if(q.op==='colList')return {ok:true,rows:D.cols};
@@ -3622,21 +3687,31 @@ function simServer(q){
   return {ok:false,err:'คำสั่งไม่ถูกต้อง'};
 }
 function rcall(op,body){
+  var c=gCfg();
+  if(c&&!c.sim&&regKind==='ann'&&op.indexOf('col')!==0&&op!=='ping'&&gVerOk!==true){
+    return rcall0('ping').then(function(j){if(!gVerOk)throw new Error('ต้องอัปเดตโค้ด Google Apps Script ก่อนใช้ทะเบียนประกาศ (ตั้งค่า → Google Sheets → วางโค้ดใหม่ แล้ว Deploy เวอร์ชันใหม่)');return rcall0(op,body)});
+  }
+  return rcall0(op,body);
+}
+function rcall0(op,body){
   var c=gCfg();if(!c)return Promise.reject(new Error('ยังไม่ได้เชื่อมต่อ'));
   if(c.sim)return new Promise(function(ok,no){setTimeout(function(){
-    try{var j=simServer(Object.assign({op:op},body||{}));
+    try{var j=simServer(Object.assign({op:op,kind:regKind},body||{}));
       if(!j.ok){var e=new Error(j.err||'ผิดพลาด');if(j.err==='dup'){e.dup=true;e.next=j.next}if(j.err==='nf')e.nf=true;no(e)}else ok(j)}
     catch(e){no(e)}},120)});
-  return fetch(c.u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:c.t,op:op},body||{}))})
+  return fetch(c.u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:c.t,op:op,kind:regKind},body||{}))})
     .then(function(r){return r.json()},function(){throw new Error('เชื่อมต่อ Google Sheets ไม่ได้ ตรวจอินเทอร์เน็ต')})
-    .then(function(j){if(!j||!j.ok){var e=new Error((j&&j.err)||'ผิดพลาด');if(j&&j.err==='dup'){e.dup=true;e.next=j.next}if(j&&j.err==='nf')e.nf=true;throw e}return j});
+    .then(function(j){if(!j||!j.ok){var e=new Error((j&&j.err)||'ผิดพลาด');if(j&&j.err==='dup'){e.dup=true;e.next=j.next}if(j&&j.err==='nf')e.nf=true;throw e}if(op==='ping')gVerOk=j.ann===true;return j});
 }
 function mapRow(r){return {id:r.id,no:String(r.no),noNum:r.no,year:String(r.year),subject:r.subject,signer:r.signer,orderDate:r.orderDate,effFrom:r.effFrom,effTo:r.effTo,createdAt:r.at,updatedAt:r.at,pdfUrl:r.file||''}}
 function rList(cb){
   if(!isRemote()){if(cb)cb();return}
+  var k0=regKind;
   rcall('list').then(function(j){
-    regList=j.rows.map(mapRow);regState='ok';regRemoteMsg='';ls.set('bkc_reg_cache',regList);
+    if(k0!==regKind)return;
+    regList=j.rows.map(mapRow);regState='ok';regRemoteMsg='';ls.set(rcKey(),regList);
   },function(e){
+    if(k0!==regKind)return;
     regRemoteMsg='⚠ '+e.message+(regList.length?' (แสดงข้อมูลที่เก็บไว้ล่าสุด)':'');regState=regList.length?'ok':'error';
   }).then(function(){
     $('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';
@@ -3676,7 +3751,7 @@ async function registerRemote(){
 }
 function migrateLocal(){
   if(!isRemote()){toast('ยังไม่ได้เชื่อมต่อ Google Sheets');return}
-  var loc=ls.get('bkc_reg_local',{})||{},ids=Object.keys(loc).filter(function(id){return !regList.some(function(o){return o.id===id})});
+  var loc=ls.get('bkc_reg_local',{})||{},ids=Object.keys(loc).filter(function(id){return (loc[id].kind||'order')===regKind&&!regList.some(function(o){return o.id===id})});
   if(!ids.length){toast('ไม่มีทะเบียนเก่าในเครื่องนี้ที่ต้องนำเข้า');return}
   ids.sort(function(a,b){return (loc[a].year-loc[b].year)||((loc[a].noNum||0)-(loc[b].noNum||0))});
   var k=0,bad=0;
@@ -3844,7 +3919,7 @@ $('nameMod').addEventListener('click',function(e){if(e.target===$('nameMod'))nam
 $('nameIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nameDone(true)}else if(e.key==='Escape')nameDone(false)});
 function pagesInfo(){
   var pg=PG.n,tp=atts.reduce(function(x,y){return x+(y.pages||0)},0);
-  return 'คำสั่ง '+pg+' หน้า'+(atts.length?' รวมเอกสารแนบ '+atts.length+' รายการ ('+tp+' หน้า) เป็นไฟล์เดียว':'');
+  return (S.doc==='announce'?'ประกาศ ':'คำสั่ง ')+pg+' หน้า'+(atts.length?' รวมเอกสารแนบ '+atts.length+' รายการ ('+tp+' หน้า) เป็นไฟล์เดียว':'');
 }
 var EXPORTS={
   pdf:{ext:'.pdf',title:'ตั้งชื่อไฟล์ PDF',info:function(){return pagesInfo()+' เปิดดูและพิมพ์ได้ทุกเครื่อง'},
@@ -3943,7 +4018,7 @@ function buildDocx(){
       kids.push(new D.Paragraph({alignment:C,spacing:{after:100},children:[new D.ImageRun({type:imgType(crest),data:urlBytes(crest),transformation:{width:cw,height:ch}})]}));
     }else kids.push(Pg('',{p:{spacing:{after:1500}}}));
     kids.push(Pg(d.head,{run:{size:32,bold:true},p:{alignment:C}}));
-    kids.push(Pg(d.no,{p:{alignment:C}}));
+    if(d.no)kids.push(Pg(d.no,{p:{alignment:C}}));
     kids.push(Pg('เรื่อง  '+d.subject,{p:{alignment:C}}));
     kids.push(new D.Paragraph({children:[],indent:{left:2800,right:2800},spacing:{after:200},
       border:{bottom:{style:D.BorderStyle.SINGLE,size:6,color:'000000',space:1}}}));
@@ -3972,6 +4047,7 @@ function buildDocx(){
       addPeople(g.people);addDuties(g.duties);
     });
     addDuties(d.duties);
+    if(d.tail)kids.push(Pg(d.tail,{p:{alignment:TD_,indent:{firstLine:1417},spacing:{after:80}}}));
     if(d.eff)kids.push(Pg(d.eff,{p:{alignment:TD_,indent:{firstLine:1417},spacing:{after:80}}}));
     var ind={left:3969,right:283};
     if(!d.hideSig){
@@ -4032,6 +4108,21 @@ function loadFonts(){
 
 /* ---------- registry (ทะเบียนคำสั่ง): db + assets ---------- */
 var dbh=null,regState='loading',regTimer=null;
+var regKind='order',dbAll=[],gVerOk;
+var rcKey=function(k){return 'bkc_reg_cache'+((k||regKind)==='ann'?'_ann':'')};
+function deriveReg(){regList=dbAll.filter(function(o){return (o.kind||'order')===regKind});$('regCount').textContent=regList.length?'('+toThai(regList.length)+')':''}
+function regLabels(){var a=regKind==='ann';
+  $('regTitle').textContent=a?'ทะเบียนประกาศ':'ทะเบียนคำสั่ง';$('thNo').textContent=a?'ลำดับที่':'เลขที่คำสั่ง';$('thDate').textContent=a?'ประกาศ ณ วันที่':'สั่ง ณ วันที่';
+  $('regTabO').classList.toggle('on',!a);$('regTabA').classList.toggle('on',a);$('regTabO').setAttribute('aria-selected',String(!a));$('regTabA').setAttribute('aria-selected',String(a));
+  $('regQ').placeholder=a?'ค้นหา ลำดับที่ / เรื่อง / ผู้ลงนาม':'ค้นหา เลขที่ / เรื่อง / ผู้ลงนาม'}
+function setKind(k){
+  if(k===regKind)return;
+  regKind=k;
+  if(isRemote()){regList=ls.get(rcKey(),[])||[];regState=regList.length?'ok':'loading';$('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';rList(function(){try{renderReg()}catch(e){}})}
+  else deriveReg();
+  try{regLabels();renderReg()}catch(e){}
+}
+
 var capUse=function(n){return (window.claude&&window.claude.use)?window.claude.use(n).catch(function(){return null}):Promise.resolve(null)};
 var thD=function(iso){
   if(!iso)return '';var a=String(iso).split('-').map(Number);
@@ -4041,10 +4132,13 @@ var thD=function(iso){
 var thTs=function(t){var d=new Date(t);return isNaN(d)?'':toThai(d.getDate()+'/'+(d.getMonth()+1)+'/'+(d.getFullYear()+543))};
 var fmtSize=function(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'};
 function nav(v){
-  var reg=(v==='registry');
+  var reg=(v==='registry'),dk=S.doc==='announce'?'ann':'order';
+  if(!reg&&regKind!==dk)setKind(dk);
   showMod('regMod',reg);
-  if(reg)renderReg();else setTimeout(fit,0);
+  if(reg){regLabels();renderReg()}else setTimeout(fit,0);
 }
+$('regTabO').addEventListener('click',function(){setKind('order')});
+$('regTabA').addEventListener('click',function(){setKind('ann')});
 $('navIssue').addEventListener('click',function(){showMod('regMod',false);newOrder()});
 $('navReg').addEventListener('click',function(){nav('registry')});
 $('regClose').addEventListener('click',function(){nav('issue')});
@@ -4073,7 +4167,7 @@ function regFiltered(){
 }
 function renderReg(){
   regSetNote();
-  try{var lc=ls.get('bkc_reg_local',{})||{};$('regSync').hidden=!(isRemote()&&Object.keys(lc).some(function(id){return !regList.some(function(o){return o.id===id})}))}catch(e){}
+  try{var lc=ls.get('bkc_reg_local',{})||{};$('regSync').hidden=!(isRemote()&&Object.keys(lc).some(function(id){return (lc[id].kind||'order')===regKind&&!regList.some(function(o){return o.id===id})}))}catch(e){}
   var sel=$('regYear'),cur=sel.value;
   var years=[];regList.forEach(function(o){if(years.indexOf(String(o.year))<0)years.push(String(o.year))});
   years.sort(function(a,b){return b-a});
@@ -4085,7 +4179,7 @@ function renderReg(){
   var rows=regFiltered();
   renderGStat();
   if(!rows.length){
-    var tr0=el('tr'),td0=el('td','empty',regList.length?'ไม่พบคำสั่งที่ตรงกับที่ค้นหา':(regState==='ok'?'ยังไม่มีคำสั่งในทะเบียน กดปุ่ม "ลงทะเบียน" เพื่อเพิ่มรายการแรก':''));
+    var tr0=el('tr'),td0=el('td','empty',regList.length?'ไม่พบรายการที่ตรงกับที่ค้นหา':(regState==='ok'?'ยังไม่มีคำสั่งในทะเบียน กดปุ่ม "ลงทะเบียน" เพื่อเพิ่มรายการแรก':''));
     td0.colSpan=6;tr0.append(td0);if(td0.textContent)ul.append(tr0);
     return;
   }
@@ -4202,7 +4296,7 @@ async function registerOrder(){
   var snap=clone(S);snap.savedId=null;snap.regId=null;
   var now=new Date().toISOString();
   var data={
-    no:noS,noNum:parseInt(noS,10),year:yrS,subject:S.subject||'',tpl:S.tpl,
+    no:noS,noNum:parseInt(noS,10),year:yrS,subject:S.subject||'',tpl:S.tpl,kind:regKind,
     orderDate:S.orderDate||'',effFrom:S.effFrom||'',effTo:S.effTo||'',
     signer:S.signerName||'',roster:roster,state:snap,
     pdfId:up?up.id:((old&&old.pdfId)||''),pdfSize:up?up.sizeBytes:((old&&old.pdfSize)||0),
@@ -4225,7 +4319,7 @@ $('regCsv').addEventListener('click',function(){
   rows.slice().reverse().forEach(function(o){
     lines.push([o.no,o.year,o.subject,o.orderDate,o.effFrom,o.effTo,o.signer,(o.pdfId||o.pdfUrl)?'มี':'ไม่มี',o.createdAt,(regSt[o.id]?ST_LB[regSt[o.id].s]:'ใช้อยู่'),(regSt[o.id]||{}).note||''].map(q).join(','));
   });
-  saveFile('ทะเบียนคำสั่ง.csv',new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}),'บันทึกทะเบียนเป็น CSV แล้ว');
+  saveFile((regKind==='ann'?'ทะเบียนประกาศ':'ทะเบียนคำสั่ง')+'.csv',new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}),'บันทึกทะเบียนเป็น CSV แล้ว');
 });
 $('regSync').addEventListener('click',migrateLocal);
 var cols=[],colAsk={};
@@ -4260,7 +4354,7 @@ function colUse(c){
   (d.roster||[]).forEach(function(r){if(!P.some(function(p){return p.id===r.id}))P.push({id:r.id,name:r.name,pos:r.pos||'',kind:r.kind||'other'})});
   ls.set('bkc_people',P);
   var n=new Date(),iso=n.getFullYear()+'-'+pad2(n.getMonth()+1)+'-'+pad2(n.getDate());
-  S=sanitize(clone(d.state));S.regId=null;S.savedId=null;S.noAuto=true;S.yearAuto=true;S.orderDate=iso;S.effFrom=iso;
+  S=sanitize(clone(d.state));S.regId=null;S.savedId=null;S.noAuto=true;S.yearAuto=true;S.orderDate=iso;S.effFrom=S.doc==='announce'?'':iso;
   syncForm();persist();toast('ใช้คอลเล็กชั่น "'+c.name+'" แล้ว เลขที่ '+toThai(S.no));
 }
 function colDel(c){
@@ -4287,7 +4381,7 @@ function mkLocalDb(){
 function startRegistry(){
   if(isRemote()){
     if(!STANDALONE)capUse('db').then(function(d){if(d)cloudLoad(d)});
-    dbh={remote:true};regList=ls.get('bkc_reg_cache',[])||[];regState=regList.length?'ok':'loading';renderReg();rList();
+    dbh={remote:true};regList=ls.get(rcKey(),[])||[];regState=regList.length?'ok':'loading';renderReg();rList();
     setInterval(function(){if(!document.hidden&&isRemote()&&$('regMod').hidden)rList()},90000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden&&isRemote())rList()});
     return;
@@ -4299,9 +4393,9 @@ function startRegistry(){
     regTimer=STANDALONE?null:setTimeout(function(){if(regState==='loading'){regState='slow';renderReg()}},10000);
     d.collection('orders').onSnapshot(function(snap){
       if(!snap.metadata.fromCache)clearTimeout(regTimer);
-      regList=snap.docs.map(function(x){var o=Object.assign({},x.data()||{});o.id=x.id;if(typeof o.noNum!=='number')o.noNum=parseInt(o.no,10)||0;return o});
+      dbAll=snap.docs.map(function(x){var o=Object.assign({},x.data()||{});o.id=x.id;if(typeof o.noNum!=='number')o.noNum=parseInt(o.no,10)||0;return o});
+      deriveReg();
       regState=snap.metadata.fromCache?'cache':'ok';
-      $('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';
       if(S.noAuto&&!S.regId&&!S.savedId&&document.activeElement!==$('no')){var o0=S.no;autoNo();if(S.no!==o0){$('no').value=S.no;renderSheet();persist()}}
       renderReg();
     },function(){clearTimeout(regTimer);regState='error';renderReg()});
