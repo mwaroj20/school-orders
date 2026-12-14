@@ -291,7 +291,7 @@ summary{cursor:pointer;font-weight:500;font-size:14px}
 .atts .nm small{color:var(--muted);font-size:12px}
 
 .previewcol{min-width:0}
-@media (min-width:900px){.previewcol{position:sticky;top:72px;max-height:calc(100vh - 84px);overflow:auto;padding-bottom:20px}}
+@media (min-width:900px){.previewcol{position:sticky;top:72px;max-height:calc(100vh - 84px);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:20px}.previewcol .hold,.previewcol .sheet{touch-action:pan-y pinch-zoom}}
 .hold{width:100%;overflow:hidden}
 .scaler{width:794px;transform-origin:top left}
 .sheet{width:100%;min-height:1123px;padding:25mm 20mm 20mm 30mm;background:var(--paper);color:var(--paper-ink);
