@@ -442,7 +442,7 @@ body{padding-bottom:70px}
 .regtbl .pdfic{display:inline-flex;line-height:0}
 .sheet{position:relative;outline:none}
 .sheet.guide::after{content:"";position:absolute;left:30mm;right:20mm;top:25mm;bottom:20mm;border:1px dashed #7d93d6;pointer-events:none}
-.pvtools{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+.pvtools{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tabsH,0px) + 18px);z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:6px;box-shadow:0 6px 8px -6px rgba(20,30,45,.22);-webkit-overflow-scrolling:touch}
 .pvtools .tg{display:flex;align-items:center;gap:2px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1px 5px}
 .pvtools .tb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:30px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:17px;cursor:pointer;padding:0 8px}
 .pvtools #ptTable,.pvtools #ptImg{min-width:50px;height:36px;border-radius:12px}
@@ -793,7 +793,7 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
 @media (min-width:900px){
   .app{grid-template-columns:minmax(340px,460px) minmax(0,calc(794px + 36px + 8px));justify-content:center}
   .app .pvwrap{max-width:calc(794px + var(--vw,0px));margin-left:auto;margin-right:auto}
-  .pvtools{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:flex-start;scrollbar-width:none;position:relative;left:calc(var(--vw,0px)/2)}
+  .pvtools{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:flex-start;scrollbar-width:none;position:sticky;top:0;transform:translateX(calc(var(--vw,0px)/2))}
   .pvtools::-webkit-scrollbar{display:none}
   .pvnote{max-width:840px;margin-left:auto;margin-right:auto}
 }
@@ -2715,6 +2715,8 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   sh.addEventListener('dblclick',function(e){var t=e.target&&e.target.closest?e.target.closest('table'):null;if(t&&sh.contains(t)&&selT===t&&isLocked(t))startTyping(t,e.clientX,e.clientY)});
   sh.addEventListener('pointerup',tapSel);sh.addEventListener('touchend',tapSel);sh.addEventListener('click',tapSel);
   /* keep controls above the on-screen keyboard */
+  function tabsH(){var t=document.querySelector('.tabs'),h=(t&&t.offsetParent!==null)?t.offsetHeight:0;document.documentElement.style.setProperty('--tabsH',h+'px')}
+  tabsH();window.addEventListener('resize',tabsH);window.addEventListener('orientationchange',tabsH);setTimeout(tabsH,300);
   var FINE=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
   function placeBarDesk(bar){
     var col=document.querySelector('.previewcol');if(!col)return;
