@@ -801,6 +801,13 @@ button,[role=tab],select,label.btn,summary{touch-action:manipulation}
   .app{grid-template-columns:minmax(300px,380px) minmax(0,calc(794px + 36px + 8px))}
   .pvtools .tb{min-width:30px;padding:0 5px}.pvtools .tb.wide{padding:0 8px}.pvtools{gap:5px}
 }
+/* v142: wide screens - form and preview scroll independently, page itself does not scroll */
+html.lock,html.lock body{overflow:hidden;height:100%}
+@media (min-width:900px){
+ html.lock .app{height:var(--appH,70vh);min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+ html.lock .formcol{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;padding:0 6px 28px 0}
+ html.lock .previewcol{position:static;top:auto;max-height:none;height:100%;min-height:0}
+}
 </style>
 
 <div class="page" lang="th">
@@ -2260,7 +2267,8 @@ function selectFloat(id){
   if(id){if(window.__flSync)window.__flSync();flPos();setTimeout(flPos,60)}
 }
 function flReveal(){var d=document.querySelector('#sheet .fl.sel');if(!d||$('flBar').hidden)return;var r=d.getBoundingClientRect(),H=window.innerHeight,T=120,B=H-90;
-  if(r.top<T||r.bottom>B){var dy=(r.height>B-T)?r.top-T:(r.top+r.bottom)/2-H*0.45;window.scrollBy(0,dy)}flPos()}
+  if(r.top<T||r.bottom>B){var dy=(r.height>B-T)?r.top-T:(r.top+r.bottom)/2-H*0.45;(root9().classList.contains('lock')?document.querySelector('.previewcol').scrollBy(0,dy):window.scrollBy(0,dy))}flPos()}
+function root9(){return document.documentElement}
 function flPos(){var d=document.querySelector('#sheet .fl.sel'),b=$('flBar');if(!d||b.hidden)return;
   var r=d.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight,bw=b.offsetWidth,bh=b.offsetHeight,g=10,TOP=64,bn=$('expBanner'),bb=8;
   try{if(bn&&getComputedStyle(bn).display!=='none')bb+=bn.offsetHeight}catch(e){}
@@ -4445,6 +4453,21 @@ $('schoolName').value=school.name;
 $('schoolTitle').textContent=school.name;
 syncForm();
 loadFonts();
+(function(){
+  var mq9=window.matchMedia('(min-width:900px)'),root=document.documentElement,appEl=document.getElementById('app'),hd9=document.querySelector('.top');
+  function lay(){
+    root.classList.remove('lock');root.style.removeProperty('--appH');
+    if(!mq9.matches||!appEl)return;
+    window.scrollTo(0,0);
+    var t=appEl.getBoundingClientRect().top;
+    root.style.setProperty('--appH',Math.max(320,window.innerHeight-t-14)+'px');root.classList.add('lock');
+  }
+  window.__lay=lay;
+  window.addEventListener('resize',lay);window.addEventListener('orientationchange',function(){setTimeout(lay,200)});
+  if(mq9.addEventListener)mq9.addEventListener('change',lay);
+  if(window.ResizeObserver&&hd9)new ResizeObserver(lay).observe(hd9);
+  setTimeout(lay,0);setTimeout(lay,500);
+})();
 (function(){
   var mq=window.matchMedia('(min-width:900px)'),nav=document.querySelector('.mainnav'),bar=document.querySelector('.bar'),g=bar&&bar.querySelector('.bgrp');
   var hdr=document.querySelector('.top'),hb=document.getElementById('helpBtn'),iv=document.getElementById('issueView');
