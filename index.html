@@ -391,7 +391,7 @@ body{padding-bottom:70px}
 .wh{display:flex;align-items:center;gap:12px;font-size:16px}
 .wn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
 .wstep.done .wn{background:#2f8f5b;color:#fff}
-.wb{padding:8px 0 0 48px;line-height:1.65;font-size:15px}.wb p{margin:6px 0}
+.wb ol.sub,.guide ol.sub,details ol.sub{margin:6px 0 10px;padding-left:22px}.wb ol.sub li,details ol.sub li{margin:5px 0}.wb{padding:8px 0 0 48px;line-height:1.65;font-size:15px}.wb p{margin:6px 0}
 .wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .wcopy,.lnk{border-color:var(--accent);color:var(--accent)}
 .lnk{display:inline-block;text-decoration:none;margin:4px 0}
@@ -1159,7 +1159,20 @@ html.lock,html.lock body{overflow:hidden;height:100%}
       <div class="wstep" data-n="1"><div class="wh"><span class="wn">1</span><b>สร้างสเปรดชีตและเปิดหน้าเขียนโค้ด</b></div><div class="wb"><a class="btn lnk" href="https://sheets.new" target="_blank" rel="noopener">เปิด Google Sheets ใหม่ ↗</a><p>ตั้งชื่อไฟล์ว่า “ทะเบียนคำสั่ง” แล้วกดเมนู <b>ส่วนขยาย › Apps Script</b> (จะเปิดแท็บใหม่)</p><div class="wbtns"><button type="button" class="btn wdone">ทำแล้ว ✓</button></div></div></div>
       <div class="wstep" data-n="2"><div class="wh"><span class="wn">2</span><b>วางโค้ดของทะเบียน</b></div><div class="wb"><p>ในแท็บ Apps Script คลิกช่องโค้ด กด <b>Ctrl+A</b> แล้ว Delete จากนั้นกดปุ่มด้านล่าง แล้วกด <b>Ctrl+V</b> และ <b>Ctrl+S</b></p><div class="wbtns"><button type="button" class="btn wcopy" id="gwCopy">คัดลอกโค้ด</button><button type="button" class="btn wdone">ทำแล้ว ✓</button></div></div></div>
       <div class="wstep" data-n="3"><div class="wh"><span class="wn">3</span><b>วางสิทธิ์การใช้งาน</b></div><div class="wb"><p>กดไอคอนฟันเฟือง (การตั้งค่าโครงการ) ทางซ้าย ติ๊ก <b>แสดงไฟล์ Manifest “appsscript.json”</b> แล้วกลับมาที่ตัวแก้ไข (ไอคอน &lt; &gt;) คลิกไฟล์ <b>appsscript.json</b> กด Ctrl+A แล้วกดปุ่มด้านล่าง วางด้วย Ctrl+V และ Ctrl+S</p><div class="wbtns"><button type="button" class="btn wcopy" id="gwCopyMf">คัดลอกสิทธิ์</button><button type="button" class="btn wdone">ทำแล้ว ✓</button></div></div></div>
-      <div class="wstep" data-n="4"><div class="wh"><span class="wn">4</span><b>อนุญาต แล้วเผยแพร่เป็นเว็บแอป</b></div><div class="wb"><p><b>อนุญาต:</b> กลับไปไฟล์โค้ด เลือกฟังก์ชัน <b>authorize</b> ข้างปุ่ม “เรียกใช้” › เรียกใช้ › ตรวจสอบสิทธิ์ › เลือกบัญชี › <b>ขั้นสูง</b> › <b>ไปที่ … (ไม่ปลอดภัย)</b> › <b>อนุญาต</b> (คำเตือน “Google ยังไม่ได้ตรวจสอบแอป” เป็นเรื่องปกติ เพราะเป็นสคริปต์ของคุณเอง)</p><p><b>เผยแพร่:</b> ปุ่มสีน้ำเงิน <b>การทำให้ใช้งานได้ › การทำให้ใช้งานได้รายการใหม่</b> › ไอคอนฟันเฟือง เลือก <b>เว็บแอป</b> › ดำเนินการเป็น <b>ฉัน</b> › ผู้ที่มีสิทธิ์เข้าถึง <b>ทุกคน</b> › <b>ทำให้ใช้งานได้</b></p><div class="wbtns"><button type="button" class="btn wdone">ทำแล้ว ✓</button></div></div></div>
+      <div class="wstep" data-n="4"><div class="wh"><span class="wn">4</span><b>อนุญาต แล้วเผยแพร่เป็นเว็บแอป</b></div><div class="wb"><p class="hint">ทำบนหน้า Apps Script เดิมที่วางโค้ดไว้ ทำทีละข้อตามลำดับ ถ้าหน้าจอของท่านเป็นภาษาอังกฤษ ให้ดูคำในวงเล็บ</p><p><b>4.1 อนุญาตให้สคริปต์ใช้ Google Sheets (ทำครั้งเดียว)</b></p><ol class="sub"><li>ที่หน้า Apps Script ดูแถบเครื่องมือด้านบน จะเห็นปุ่ม <b>▶ เรียกใช้</b> (Run) และ<b>ช่องเลือกฟังก์ชัน</b> อยู่ถัดไปทางขวา (ปกติแสดงชื่อ เช่น doGet)</li>
+<li>กดช่องเลือกฟังก์ชัน แล้วเลือก <b>authorize</b> (ถ้าไม่เห็นชื่อนี้ ให้กด <b>Ctrl+S</b> บันทึกก่อน แล้วลองใหม่)</li>
+<li>กดปุ่ม <b>▶ เรียกใช้</b></li>
+<li>จะมีหน้าต่าง “ต้องมีการให้สิทธิ์” กด <b>ตรวจสอบสิทธิ์</b></li>
+<li>เลือก<b>บัญชี Google ของท่าน</b> (บัญชีเดียวกับที่สร้างชีต)</li>
+<li>จะขึ้นข้อความ “<b>Google ยังไม่ได้ตรวจสอบแอปนี้</b>” <u>เป็นเรื่องปกติ</u> เพราะเป็นสคริปต์ที่ท่านสร้างเอง ให้กด <b>ขั้นสูง</b> (ลิงก์เล็ก ๆ ด้านล่างซ้าย) แล้วกด <b>ไปที่ … (ไม่ปลอดภัย)</b> ที่โผล่ขึ้นมาท้ายสุด</li>
+<li>หน้า “ต้องการเข้าถึงบัญชี Google ของคุณ” ให้<b>ติ๊กให้ครบทุกช่อง</b> (ไดรฟ์ และ สเปรดชีต) แล้วกด <b>อนุญาต</b></li>
+<li>ดูที่ด้านล่างของหน้า ถ้าขึ้น “<b>การดำเนินการเสร็จสมบูรณ์</b>” แปลว่าอนุญาตเรียบร้อย ทำขั้นนี้ครั้งเดียวพอ</li></ol><p><b>4.2 เผยแพร่เป็นเว็บแอป</b></p><ol class="sub"><li>มุมขวาบนของ Apps Script กดปุ่มสีน้ำเงิน <b>การทำให้ใช้งานได้</b> (Deploy) แล้วเลือก <b>การทำให้ใช้งานได้รายการใหม่</b> (New deployment)</li>
+<li>ในหน้าต่างที่เปิดขึ้น ข้าง “เลือกประเภท” กดไอคอน <b>ฟันเฟือง ⚙</b> แล้วเลือก <b>เว็บแอป</b> (Web app)</li>
+<li>ช่อง “คำอธิบาย” พิมพ์อะไรก็ได้ เช่น <b>ทะเบียนคำสั่ง</b> หรือเว้นว่างไว้</li>
+<li>“ดำเนินการเป็น” (Execute as) เลือก <b>ฉัน</b> (อีเมลของท่าน)</li>
+<li>“ผู้ที่มีสิทธิ์เข้าถึง” (Who has access) เลือก <b>ทุกคน</b> (Anyone) <u>ไม่ใช่</u> “ทุกคนที่มีบัญชี Google” แอปยังปลอดภัยเพราะต้องมีรหัสลับถึงจะบันทึกหรืออ่านได้</li>
+<li>กดปุ่มสีน้ำเงิน <b>ทำให้ใช้งานได้</b> (Deploy) ถ้ามีหน้าต่างขอ “ให้สิทธิ์เข้าถึง” อีกครั้ง ให้ทำเหมือนขั้นอนุญาตข้างบน</li>
+<li>เมื่อเสร็จ จะขึ้นหน้า “ทำให้ใช้งานได้รายการใหม่” มีช่อง <b>URL ของเว็บแอป</b> ลงท้ายด้วย <code>/exec</code> กดปุ่ม <b>คัดลอก</b> แล้วไปขั้นตอนที่ 5</li></ol><div class="wbtns"><button type="button" class="btn wdone">ทำแล้ว ✓</button></div></div></div>
       <div class="wstep" data-n="5"><div class="wh"><span class="wn">5</span><b>วางลิงก์เว็บแอป แล้วทดสอบ</b></div><div class="wb"><p>คัดลอก <b>URL ของเว็บแอป</b> (ลงท้ายด้วย /exec) มาวางที่นี่</p><div class="send-row"><input id="gwUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" aria-label="URL เว็บแอป"><button type="button" class="btn primary" id="gwMake">เชื่อมต่อ</button></div><p class="hint" id="gwOut" style="word-break:break-all"></p></div></div>
     </div>
   </div>
@@ -1265,8 +1278,21 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <li>กด <b>Ctrl+S</b> (บันทึก) <b>ไม่ต้องแก้รหัสลับ</b> เพราะโค้ดที่คัดลอกมีรหัสสุ่มใส่ไว้แล้ว และแอปนี้จำรหัสเดียวกันไว้ให้</li>
         <li><b>ตั้งสิทธิ์:</b> กดไอคอนฟันเฟือง “การตั้งค่าโครงการ” ทางซ้าย › ติ๊ก <b>แสดงไฟล์ Manifest “appsscript.json” ในตัวแก้ไข</b> › กลับไป “ตัวแก้ไข” (ไอคอน &lt; &gt;) › คลิกไฟล์ <b>appsscript.json</b> › Ctrl+A ลบของเดิม › กดปุ่มข้างล่าง วาง Ctrl+V แล้ว Ctrl+S
           <button type="button" class="btn gdo" data-do="mf">คัดลอกสิทธิ์ (appsscript.json)</button></li>
-        <li><b>ให้สิทธิ์ Google Drive:</b> คลิกกลับไปไฟล์โค้ด (Code.gs) › ในช่องข้างปุ่ม “เรียกใช้” เลือกฟังก์ชัน <b>authorize</b> › กด <b>เรียกใช้</b> › ตรวจสอบสิทธิ์ › เลือกบัญชี › <b>ขั้นสูง</b> › <b>ไปที่ … (ไม่ปลอดภัย)</b> › ติ๊กสิทธิ์ ไดรฟ์ และ ชีต ให้ครบ › <b>อนุญาต</b> (คำเตือน “Google ยังไม่ได้ตรวจสอบแอป” เป็นเรื่องปกติ เพราะเป็นสคริปต์ที่คุณสร้างเอง ถ้ามีหน้าต่างถามเปิดแอปอีเมล กด Esc ปิดได้)</li>
-        <li><b>Deploy:</b> ปุ่มสีน้ำเงิน <b>การทำให้ใช้งานได้ › การทำให้ใช้งานได้รายการใหม่</b> › ไอคอนฟันเฟือง เลือก <b>เว็บแอป</b> › ดำเนินการเป็น: <b>ฉัน</b> › ผู้ที่มีสิทธิ์เข้าถึง: <b>ทุกคน</b> › <b>ทำให้ใช้งานได้</b></li>
+        <li><b>ให้สิทธิ์ Google Drive (อนุญาต):</b> ทำตามนี้ทีละข้อ <ol class="sub"><li>ที่หน้า Apps Script ดูแถบเครื่องมือด้านบน จะเห็นปุ่ม <b>▶ เรียกใช้</b> (Run) และ<b>ช่องเลือกฟังก์ชัน</b> อยู่ถัดไปทางขวา (ปกติแสดงชื่อ เช่น doGet)</li>
+<li>กดช่องเลือกฟังก์ชัน แล้วเลือก <b>authorize</b> (ถ้าไม่เห็นชื่อนี้ ให้กด <b>Ctrl+S</b> บันทึกก่อน แล้วลองใหม่)</li>
+<li>กดปุ่ม <b>▶ เรียกใช้</b></li>
+<li>จะมีหน้าต่าง “ต้องมีการให้สิทธิ์” กด <b>ตรวจสอบสิทธิ์</b></li>
+<li>เลือก<b>บัญชี Google ของท่าน</b> (บัญชีเดียวกับที่สร้างชีต)</li>
+<li>จะขึ้นข้อความ “<b>Google ยังไม่ได้ตรวจสอบแอปนี้</b>” <u>เป็นเรื่องปกติ</u> เพราะเป็นสคริปต์ที่ท่านสร้างเอง ให้กด <b>ขั้นสูง</b> (ลิงก์เล็ก ๆ ด้านล่างซ้าย) แล้วกด <b>ไปที่ … (ไม่ปลอดภัย)</b> ที่โผล่ขึ้นมาท้ายสุด</li>
+<li>หน้า “ต้องการเข้าถึงบัญชี Google ของคุณ” ให้<b>ติ๊กให้ครบทุกช่อง</b> (ไดรฟ์ และ สเปรดชีต) แล้วกด <b>อนุญาต</b></li>
+<li>ดูที่ด้านล่างของหน้า ถ้าขึ้น “<b>การดำเนินการเสร็จสมบูรณ์</b>” แปลว่าอนุญาตเรียบร้อย ทำขั้นนี้ครั้งเดียวพอ</li></ol></li>
+        <li><b>Deploy (เผยแพร่เป็นเว็บแอป):</b> ทำตามนี้ทีละข้อ <ol class="sub"><li>มุมขวาบนของ Apps Script กดปุ่มสีน้ำเงิน <b>การทำให้ใช้งานได้</b> (Deploy) แล้วเลือก <b>การทำให้ใช้งานได้รายการใหม่</b> (New deployment)</li>
+<li>ในหน้าต่างที่เปิดขึ้น ข้าง “เลือกประเภท” กดไอคอน <b>ฟันเฟือง ⚙</b> แล้วเลือก <b>เว็บแอป</b> (Web app)</li>
+<li>ช่อง “คำอธิบาย” พิมพ์อะไรก็ได้ เช่น <b>ทะเบียนคำสั่ง</b> หรือเว้นว่างไว้</li>
+<li>“ดำเนินการเป็น” (Execute as) เลือก <b>ฉัน</b> (อีเมลของท่าน)</li>
+<li>“ผู้ที่มีสิทธิ์เข้าถึง” (Who has access) เลือก <b>ทุกคน</b> (Anyone) <u>ไม่ใช่</u> “ทุกคนที่มีบัญชี Google” แอปยังปลอดภัยเพราะต้องมีรหัสลับถึงจะบันทึกหรืออ่านได้</li>
+<li>กดปุ่มสีน้ำเงิน <b>ทำให้ใช้งานได้</b> (Deploy) ถ้ามีหน้าต่างขอ “ให้สิทธิ์เข้าถึง” อีกครั้ง ให้ทำเหมือนขั้นอนุญาตข้างบน</li>
+<li>เมื่อเสร็จ จะขึ้นหน้า “ทำให้ใช้งานได้รายการใหม่” มีช่อง <b>URL ของเว็บแอป</b> ลงท้ายด้วย <code>/exec</code> กดปุ่ม <b>คัดลอก</b> แล้วไปขั้นตอนที่ 5</li></ol></li>
         <li>คัดลอก <b>URL ของเว็บแอป</b> (ลงท้ายด้วย <code>/exec</code>) แล้วกลับมาวางในช่องของตัวช่วย กด <b>เชื่อมต่อ</b> เมื่อขึ้น “✓ เชื่อมต่อทะเบียนแล้ว” ถือว่าเสร็จ
           <button type="button" class="btn gdo" data-do="wiz">เปิดตัวช่วยเพื่อวางลิงก์</button></li>
       </ol>
@@ -3241,7 +3267,7 @@ function newOrder(){
 }
 /* ---------- files: PDF and Word ---------- */
 function fileBase(){return (S.doc==='announce'?('ประกาศ '+String(S.subject||'').replace(/……/g,'').trim().slice(0,40)+' ('+(S.no||'')+'-'+(S.year||'')+')'):('คำสั่ง ที่ '+(S.no||'')+'-'+(S.year||''))).replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()}
-var STANDALONE=!(window.claude&&window.claude.use);
+var STANDALONE=!(window.claude&&window.claude.use)||/(^|\.)github\.io$/i.test(location.hostname);
 function saveFile(name,blob,okMsg){
   if(STANDALONE){
     try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000);toast(okMsg)}catch(e){toast('บันทึกไฟล์ไม่สำเร็จ')}
@@ -4460,7 +4486,8 @@ loadFonts();
     if(!mq9.matches||!appEl)return;
     window.scrollTo(0,0);
     var t=appEl.getBoundingClientRect().top;
-    root.style.setProperty('--appH',Math.max(320,window.innerHeight-t-14)+'px');root.classList.add('lock');
+    var eb9=document.getElementById('expBanner'),ebh9=(eb9&&!eb9.hidden&&getComputedStyle(eb9).display!=='none')?eb9.offsetHeight:0;
+    root.style.setProperty('--appH',Math.max(320,window.innerHeight-t-14-ebh9)+'px');root.classList.add('lock');
   }
   window.__lay=lay;
   window.addEventListener('resize',lay);window.addEventListener('orientationchange',function(){setTimeout(lay,200)});
