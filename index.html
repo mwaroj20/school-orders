@@ -817,6 +817,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
     <button type="button" class="helpbtn" id="helpBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2.2-2.5 3.8"/><path d="M12 17.5h.01"/></svg>คู่มือ</button>
   </header>
   <div class="bkrem" id="bkRemind" hidden role="status"><span id="bkRemTxt"></span><button type="button" class="btn small" id="bkRemGo">สำรองตอนนี้</button><button type="button" class="btn small" id="bkRemLater">ไว้ก่อน</button></div>
+  <div class="bkrem" id="updBar" hidden role="status"><span>🔔 มีโปรแกรมเวอร์ชันใหม่ (<b id="updVer"></b>) งานที่กรอกค้างไว้จะถูกเก็บไว้ให้</span><button type="button" class="btn small primary" id="updGo">อัปเดตตอนนี้</button><button type="button" class="btn small" id="updLater">ไว้ก่อน</button></div>
 
   <nav class="mainnav" aria-label="เมนูหลัก">
     <button type="button" id="navIssue" aria-current="page"><svg class="ic" id="icNew" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6M9 15h6"/></svg><svg class="ic" id="icBack" hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span id="navIssueTx">จัดทำคำสั่งใหม่</span></button>
@@ -1128,6 +1129,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <div class="lab" style="margin-top:14px">สำรองข้อมูล</div>
         <p class="hint">เก็บฉบับร่าง รายชื่อ ทะเบียนคำสั่ง ลายเซ็น และการตั้งค่าเป็นไฟล์ ใช้ย้ายเครื่องหรือกันข้อมูลหาย</p>
         <div class="sigbtns"><button type="button" class="btn" id="mBackup">สำรองข้อมูลเป็นไฟล์</button><button type="button" class="btn" id="mRestore">นำเข้าข้อมูลจากไฟล์</button></div>
+        <p class="hint" id="verRow">เวอร์ชันโปรแกรม: <b id="verTx"></b> <button type="button" class="btn small" id="verChk">ตรวจหาเวอร์ชันใหม่</button> <span id="verMsg"></span></p>
         <p class="hint" id="lastBk">ยังไม่เคยสำรองข้อมูลในเครื่องนี้</p>
       </section>
       <section class="ss" id="gSec"><h4>ทะเบียนคำสั่ง (Google Sheets)</h4>
@@ -3851,6 +3853,31 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
+var APP_VER='v147';
+function relay(){if(window.__lay)window.__lay()}
+function updChk(manual){
+  var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
+  if(!STANDALONE||location.protocol==='file:'){say('ตรวจได้เฉพาะเมื่อเปิดจากเว็บโรงเรียน');return}
+  if(navigator.onLine===false){say('ไม่ได้ต่ออินเทอร์เน็ต');return}
+  say('กำลังตรวจ…');
+  fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){
+    var m=/var APP_VER='([^']+)'/.exec(t);
+    if(m&&m[1]!==APP_VER){
+      $('updVer').textContent=m[1];say('มีเวอร์ชันใหม่ '+m[1]);
+      var skip='';try{skip=sessionStorage.getItem('bkc_upd_skip')||''}catch(e){}
+      if(manual||skip!==m[1]){$('updBar').hidden=false;relay()}
+    }else{say('เป็นเวอร์ชันล่าสุดแล้ว ✓');$('updBar').hidden=true;relay()}
+  }).catch(function(){say('ตรวจไม่สำเร็จ ลองใหม่ภายหลัง')});
+}
+$('verTx').textContent=APP_VER;
+$('verChk').addEventListener('click',function(){updChk(true)});
+$('updGo').addEventListener('click',function(){persist();location.replace(location.pathname+'?u='+Date.now())});
+$('updLater').addEventListener('click',function(){try{sessionStorage.setItem('bkc_upd_skip',$('updVer').textContent)}catch(e){}$('updBar').hidden=true;relay()});
+var lastUpd=0;
+function updAuto(){if(Date.now()-lastUpd<600000)return;lastUpd=Date.now();updChk(false)}
+setTimeout(updAuto,4000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')updAuto()});
+setInterval(updAuto,1800000);
 $('bkRemGo').addEventListener('click',function(){$('mBackup').click()});
 $('bkRemLater').addEventListener('click',function(){lsRaw('bkc_bk_snooze',Date.now()+7*86400000);$('bkRemind').hidden=true});
 showLastBk();
@@ -4491,7 +4518,7 @@ loadFonts();
     root.style.setProperty('--appT',Math.round(t)+'px');root.style.setProperty('--ebh',ebh9+'px');
     root.classList.add('lock');window.scrollTo(0,0);
   }
-  if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){setTimeout(function(){window.scrollTo(0,0)},50)});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){setTimeout(function(){if(root.classList.contains('lock'))window.scrollTo(0,0)},50)});
   window.__lay=lay;
   window.addEventListener('resize',lay);window.addEventListener('orientationchange',function(){setTimeout(lay,200);setTimeout(lay,700)});
   if(mq9.addEventListener)mq9.addEventListener('change',lay);
