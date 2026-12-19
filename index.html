@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html:not(.ready) .app{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add('ready')},2500)</script>
 <meta name="theme-color" content="#1d4e89">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="จัดทำคำสั่งโรงเรียน ลงทะเบียนเลขที่ พิมพ์ PDF แชร์ผ่าน LINE ได้ในที่เดียว">
@@ -1359,7 +1360,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
     </div>
   </div>
 </div>
-<div class="expbanner" id="expBanner">โหมดทดลองในอาร์ติแฟกต์: ทะเบียนเก็บในระบบของโปรแกรมนี้ ไม่ได้ส่งไป Google Sheets และการเชื่อมต่อเป็นการจำลอง</div>
+<div class="expbanner" id="expBanner" hidden>โหมดทดลองในอาร์ติแฟกต์: ทะเบียนเก็บในระบบของโปรแกรมนี้ ไม่ได้ส่งไป Google Sheets และการเชื่อมต่อเป็นการจำลอง</div>
 <div class="dlgmod" id="nameMod" hidden role="dialog" aria-modal="true" aria-labelledby="nameTitle">
   <div class="dlg">
     <h3 id="nameTitle">ตั้งชื่อไฟล์</h3>
@@ -3839,7 +3840,7 @@ function migrateLocal(){
   })();
 }
 gRender();
-if(STANDALONE){var eb=$('expBanner');if(eb)eb.hidden=true}
+(function(){var eb=$('expBanner');if(eb)eb.hidden=!!STANDALONE;document.documentElement.classList.add('ready');if(window.__lay)window.__lay()})();
 var THEME_K='bkc_theme',BIG_K='bkc_big';
 function applyTheme(v){var r=document.documentElement;if(v==='light'||v==='dark')r.setAttribute('data-theme',v);else r.removeAttribute('data-theme')}
 function applyBig(on){document.body.classList.toggle('big',!!on);try{fit()}catch(e){}}
@@ -3853,7 +3854,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v147';
+var APP_VER='v148';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
