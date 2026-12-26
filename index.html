@@ -379,6 +379,9 @@ body{padding-bottom:70px}
 .gstat.off{background:#fbf0c0;color:#3a2f00}.gstat.on{background:var(--soft);color:var(--ink)}
 #registry .f{margin:0 0 10px}
 .swipe{color:#8a5a00;margin:8px 0 6px}
+.swar{display:inline-block;animation:swnudge 1.3s ease-in-out infinite;will-change:transform}
+@keyframes swnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.swar{animation:none}}
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
 .regtbl{border-collapse:collapse;min-width:760px;width:100%;font-size:14px}
 .regtbl th{background:var(--soft);text-align:left;padding:10px 12px;white-space:nowrap;font-weight:600}
@@ -1020,7 +1023,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
       <div class="f2"><div class="f"><select id="regYear" aria-label="ปี พ.ศ."></select></div><div class="f"><select id="regSt" aria-label="สถานะ"><option value="">ทุกสถานะ</option><option value="u">ใช้อยู่</option><option value="c">ยกเลิกแล้ว</option><option value="a">ถูกแก้ไข</option></select></div></div>
       <div class="sigbtns"><button type="button" class="btn" id="regRefresh">รีเฟรช</button><button type="button" class="btn" id="regCsv">ส่งออก Excel (CSV)</button><button type="button" class="btn" id="regSync">นำเข้าทะเบียนเก่าในเครื่องนี้ไป Google Sheets</button></div>
       <p class="hint" id="regNote"></p>
-      <p class="hint swipe" id="regSwipe">ปัดตารางไปทางขวาเพื่อดูข้อมูลที่เหลือ →</p>
+      <p class="hint swipe" id="regSwipe">ปัดตารางไปทางขวาเพื่อดูข้อมูลที่เหลือ <span class="swar" aria-hidden="true">→</span></p>
       <div class="tblwrap"><table class="regtbl"><thead><tr><th id="thNo">เลขที่คำสั่ง</th><th id="thDate">สั่ง ณ วันที่</th><th>เรื่อง</th><th>ผู้ลงนาม</th><th>ไฟล์ PDF</th><th></th></tr></thead><tbody id="regList"></tbody></table></div>
     </div>
   </div>
@@ -3862,7 +3865,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v150';
+var APP_VER='v151';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
