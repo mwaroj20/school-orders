@@ -928,6 +928,12 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .csel .cs-ck{flex:none;width:18px;text-align:center;color:var(--accent)}
 .csel .cs-in{padding-left:22px}
 .csel .cs-g{padding:10px 12px 4px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:4px}
+
+/* v168: หัวข้อหมวดตั้งค่ามีคำอธิบายพอสังเขปแบบตัวอย่าง */
+#setMod .ss h4{align-items:baseline}
+#setMod .ss h4 .ssT{flex:none}
+#setMod .ss h4 .sssum{flex:1;min-width:0;margin-left:10px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#setMod .ss h4::after{align-self:center}
 </style>
 
 <div class="page" lang="th">
@@ -1461,7 +1467,9 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <li><b>ผู้ลงนาม</b> ชื่อ-ตำแหน่ง และส่วนลงชื่อท้ายคำสั่ง 4 แบบ: ใช้ลายเซ็นประจำ (ตั้ง/เปลี่ยนลายเซ็นได้ในหัวข้อย่อยที่อยู่ถัดลงมา) / ใช้รูปลายเซ็นอื่น / เว้นว่างไว้เซ็นด้วยปากกา / ไม่แสดงส่วนลงชื่อ</li>
         <li><b>จัดการรายชื่อบุคลากร</b> เพิ่ม แก้ไข เรียงลำดับ ลบ ใช้เป็นรายชื่อเริ่มต้นของคำสั่งใหม่</li>
         <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี (สว่าง/มืด หรือโทน "สมุดโน้ต" 3 สี: ฟ้าน้ำนม มิ้นต์ พีช) และตัวอักษรใหญ่ขึ้น (ธีมสมุดโน้ตจะเปลี่ยนเป็นโทนมืดเองเมื่อเครื่องตั้งเป็นโหมดมืด)</li>
-        <li>หน้าตั้งค่าแบ่งเป็น 6 หมวด <b>แตะชื่อหมวดเพื่อเปิด/ปิด</b> (เปิดมาจะเห็นเฉพาะหมวด “หน่วยงาน”) หมวดสำรองข้อมูลและตรวจเวอร์ชันอยู่ใน “การแสดงผลและข้อมูล”</li>
+        <li>หน้าตั้งค่าแบ่งเป็น 6 หมวด <b>แตะชื่อหมวดเพื่อเปิด/ปิด</b> ข้างชื่อหมวดมีคำอธิบายสั้นๆ ของค่าปัจจุบัน เช่น ชื่อโรงเรียน จำนวนบุคลากร เลขไทย/อารบิก ธีมที่ใช้ และสถานะการเชื่อมต่อ เห็นได้แม้พับหมวดอยู่ ครั้งแรกที่เปิดจะเห็นเฉพาะหมวด “หน่วยงาน” หลังจากนั้นโปรแกรมจำหมวดที่ท่านเปิดไว้ล่าสุดในเครื่องนั้น หมวดสำรองข้อมูลและตรวจเวอร์ชันอยู่ใน “การแสดงผลและข้อมูล”</li>
+        <li><b>เมนูตัวเลือก</b> เมื่อแตะช่องเลือก (เช่น เพิ่มรายชื่อ ธีมสี ปี พ.ศ. ในทะเบียน) จะมีเมนูของโปรแกรมขึ้นมา แตะรายการที่ต้องการ รายการที่เลือกอยู่มีเครื่องหมาย ✓ แตะที่อื่นหรือเลื่อนหน้าเพื่อปิดเมนู</li>
+        <li><b>แถบเหลือง “โหมดทดลองในอาร์ติแฟกต์”</b> ขึ้นเฉพาะตอนดูตัวอย่างในแอป Claude ไม่ขึ้นในเว็บจริง กดปุ่ม ✕ ที่มุมแถบเพื่อปิดได้ (จะปิดจนกว่าจะปิดแท็บแล้วเปิดใหม่)</li>
         <li><b>สำรองข้อมูล</b> (ปุ่มสร้างไฟล์สำรอง) ควรทำเป็นระยะ ใช้ย้ายเครื่องหรือกู้ข้อมูล และ <b>นำเข้าข้อมูล</b> เพื่อกลับคืน ระบบจะเตือนเมื่อไม่ได้สำรองเกิน 30 วัน</li>
       </ul>
     </details>
@@ -4020,7 +4028,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v167';
+var APP_VER='v170';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
@@ -4049,17 +4057,33 @@ $('bkRemGo').addEventListener('click',function(){$('mBackup').click()});
 $('bkRemLater').addEventListener('click',function(){lsRaw('bkc_bk_snooze',Date.now()+7*86400000);$('bkRemind').hidden=true});
 showLastBk();
 (function(){var m=document.getElementById('setMod');if(!m)return;
-  m.querySelectorAll('section.ss').forEach(function(sec,i){var h=sec.querySelector(':scope>h4');if(!h)return;
+  var SO_K='bkc_setopen',so=null;try{var rw=localStorage.getItem(SO_K);if(rw!==null){so=JSON.parse(rw);if(!Array.isArray(so))so=null}}catch(e){so=null}
+  var secs=m.querySelectorAll('section.ss');
+  function saveOpen(){var a=[];secs.forEach(function(x,j){if(x.classList.contains('open'))a.push(j)});try{localStorage.setItem(SO_K,JSON.stringify(a))}catch(e){}}
+  secs.forEach(function(sec,i){var h=sec.querySelector(':scope>h4');if(!h)return;
     var body=document.createElement('div');body.className='ssbody';
     while(h.nextSibling)body.appendChild(h.nextSibling);sec.appendChild(body);
     h.setAttribute('role','button');h.tabIndex=0;
     function set(on){sec.classList.toggle('open',on);h.setAttribute('aria-expanded',on?'true':'false')}
-    set(i===0);
-    h.addEventListener('click',function(){set(!sec.classList.contains('open'))});
+    set(so?so.indexOf(i)>=0:i===0);
+    h.addEventListener('click',function(){set(!sec.classList.contains('open'));saveOpen()});
     h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}});
   });
 })();
-$('setBtn').addEventListener('click',function(){showLastBk();$('schoolName').value=school.name;showMod('setMod',true)});
+function ssSum(){var m=$('setMod');if(!m)return;var hs=m.querySelectorAll('section.ss>h4');
+  function put(i,t){var h=hs[i];if(!h)return;var sp=h.querySelector('.sssum');if(!sp){var tt=h.textContent;h.textContent='';var a=document.createElement('span');a.className='ssT';a.textContent=tt;sp=document.createElement('span');sp.className='sssum';h.appendChild(a);h.appendChild(sp)}sp.textContent=t}
+  try{
+    put(0,school.name||'');
+    put(1,($('signerName').value||'').trim());
+    put(2,(P?P.length:0)+' คน');
+    put(3,S.thaiNum?'เลขไทย':'เลขอารบิก');
+    var ts=$('themeSel'),tl=ts.options[ts.selectedIndex]?ts.options[ts.selectedIndex].textContent.replace('สมุดโน้ต – ','สมุดโน้ต '):'';
+    put(4,tl+($('bigText').checked?' · ตัวใหญ่':''));
+    var g=gCfg();put(5,g?(g.sim?'จำลอง':'ต่อแล้ว ✓'):'ยังไม่ต่อ');
+  }catch(e){}
+}
+(function(){var m=$('setMod');if(!m)return;['input','change','click'].forEach(function(ev){m.addEventListener(ev,function(){setTimeout(ssSum,0)})})})();
+$('setBtn').addEventListener('click',function(){showLastBk();$('schoolName').value=school.name;showMod('setMod',true);ssSum()});
 $('setDone').addEventListener('click',function(){showMod('setMod',false)});
 $('helpBtn').addEventListener('click',function(){showMod('helpMod',true)});
 $('helpMod').addEventListener('click',function(e){
