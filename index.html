@@ -855,17 +855,8 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 
 /* v158: หน้าจอแคบมาก (เช่นมุมมองในแอป Claude ~300–360px) ลดขนาดให้พอดี */
 @media (max-width:899px){.expbanner{font-size:12px!important;line-height:1.4;padding:6px 12px!important}}
-@media (max-width:360px){
-  body{font-size:14px}
-  .brand h1{font-size:17px}
-  .mainnav button,.mainnav .btn,.bar .btn,.bgrp .btn{font-size:12.5px!important;gap:3px;padding:8px 3px!important}
-  .mainnav .ic,.bar .ic,.bgrp .ic{width:14px;height:14px}
-  .card{padding:14px!important}
-  .card-h h2{font-size:15px}
-  .tabs button{font-size:15px}
-  .hint{font-size:12px}
-  #navIssue .ic{display:none}
-}
+/* v166: จอแคบมาก (<=340px เช่นมุมมองอาร์ติแฟกต์ในแอป) ย่อทั้งหน้าให้เทียบเท่ากว้าง ~384px เหมือนเว็บจริง */
+@media (max-width:340px){html{zoom:.8}}
 
 /* v159 */
 #setBtn,#moreBtn,.bar #setBtn,.bar #moreBtn{font-weight:400!important}
@@ -907,6 +898,26 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 #setMod .ss.open h4::after{transform:rotate(-135deg);margin:3px 4px 0 0}
 #setMod .ss:not(.open) .ssbody{display:none}
 #setMod .ss.open h4{margin-bottom:10px}
+
+/* v164: ส่วนสำรองข้อมูล/เวอร์ชัน จัดเป็นกล่องเรียบร้อย */
+.bkbox{margin-top:14px;padding:14px;border-radius:16px;background:var(--field);border:1px solid var(--line)}
+.bkhead{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 4px}
+.bkbox .hint{margin:0 0 10px}
+.bkbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bkbtns .btn{width:100%;min-height:44px;padding:8px 6px;font-size:14px;font-weight:400}
+.bkbox .bklast{margin:10px 0 0;font-size:12.5px}
+.verbox{display:flex;flex-direction:column;gap:6px}
+.verline{display:flex;align-items:center;justify-content:space-between;gap:8px}.verline .btn{flex:none;padding:4px 12px}.verlab{min-width:0}
+.verlab{font-size:14px;color:var(--muted)}.verlab{white-space:nowrap}.verlab b{color:var(--ink);font-weight:600;margin-left:2px}
+.verbox .btn.small{min-height:38px;font-size:13.5px;font-weight:400}
+.verbox #verMsg{margin:0}.verbox #verMsg:empty{display:none}
+
+.expbanner{font-family:var(--ui);font-weight:400;position:fixed;padding-right:40px!important}
+.expbanner .ebx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:inherit;font:inherit;font-size:14px;cursor:pointer;display:grid;place-items:center}
+:root[data-skin="blue"][data-theme="dark"]{--bg:#1a1e25;--surface:#232932;--field:#1b2027;--ink:#e8ecf1;--muted:#a0aab6;--line:#333b47;--accent:#8bbcec;--accent-ink:#0e1a28;--soft:#2a3a4d;--hi:#5c5120;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+:root[data-skin="mint"][data-theme="dark"]{--bg:#161f1b;--surface:#1f2a25;--field:#18211d;--ink:#e4efe9;--muted:#9db0a6;--line:#2f3e36;--accent:#7fd1ae;--accent-ink:#0b2018;--soft:#254035;--hi:#5a5821;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+:root[data-skin="peach"][data-theme="dark"]{--bg:#221b17;--surface:#2d2520;--field:#201915;--ink:#f2e8e0;--muted:#b5a498;--line:#43372f;--accent:#f0a57a;--accent-ink:#2a1308;--soft:#4a3225;--hi:#62541f;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+:root[data-skin][data-theme="dark"] .nstep input.man{border-color:#8a7a30}
 </style>
 
 <div class="page" lang="th">
@@ -1222,13 +1233,18 @@ html.lock,html.lock body{overflow:hidden;height:100%}
       </section>
       <section class="ss"><h4>การแสดงผลและข้อมูล</h4>
         <div class="f"><label for="themeSel">ธีมสี</label>
-          <select id="themeSel"><option value="auto">ตามเครื่อง (อัตโนมัติ)</option><option value="light">สว่าง</option><option value="dark">มืด</option><optgroup label="สมุดโน้ต (โทนสบายตา)"><option value="blue">สมุดโน้ต – ฟ้าน้ำนม</option><option value="mint">สมุดโน้ต – มิ้นต์สบายตา</option><option value="peach">สมุดโน้ต – พีชอุ่น</option></optgroup></select></div>
+          <select id="themeSel"><option value="auto">ตามเครื่อง (อัตโนมัติ)</option><option value="light">สว่าง</option><option value="dark">มืด</option><optgroup label="สมุดโน้ต (โทนสบายตา · ตามเครื่องสว่าง/มืด)"><option value="blue">สมุดโน้ต – ฟ้าน้ำนม</option><option value="mint">สมุดโน้ต – มิ้นต์สบายตา</option><option value="peach">สมุดโน้ต – พีชอุ่น</option></optgroup></select></div>
         <label class="inline chk"><input type="checkbox" id="bigText"> ตัวอักษรและปุ่มใหญ่ขึ้น (อ่านง่ายสำหรับผู้ใหญ่)</label>
-        <div class="lab" style="margin-top:14px">สำรองข้อมูล</div>
-        <p class="hint">เก็บฉบับร่าง รายชื่อ ทะเบียนคำสั่ง ลายเซ็น และการตั้งค่าเป็นไฟล์ ใช้ย้ายเครื่องหรือกันข้อมูลหาย</p>
-        <div class="sigbtns"><button type="button" class="btn" id="mBackup">สำรองข้อมูลเป็นไฟล์</button><button type="button" class="btn" id="mRestore">นำเข้าข้อมูลจากไฟล์</button></div>
-        <p class="hint" id="verRow">เวอร์ชันโปรแกรม: <b id="verTx"></b> <button type="button" class="btn small" id="verChk">ตรวจหาเวอร์ชันใหม่</button> <span id="verMsg"></span></p>
-        <p class="hint" id="lastBk">ยังไม่เคยสำรองข้อมูลในเครื่องนี้</p>
+        <div class="bkbox">
+          <div class="bkhead">สำรองข้อมูล</div>
+          <p class="hint">เก็บฉบับร่าง รายชื่อ ทะเบียนคำสั่ง ลายเซ็น และการตั้งค่าเป็นไฟล์ ใช้ย้ายเครื่องหรือกันข้อมูลหาย</p>
+          <div class="bkbtns"><button type="button" class="btn" id="mBackup">สำรองข้อมูล</button><button type="button" class="btn" id="mRestore">นำเข้าข้อมูล</button></div>
+          <p class="hint bklast" id="lastBk">ยังไม่เคยสำรองข้อมูลในเครื่องนี้</p>
+        </div>
+        <div class="bkbox verbox" id="verRow">
+          <div class="verline"><span class="verlab">เวอร์ชัน <b id="verTx"></b></span><button type="button" class="btn small" id="verChk">ตรวจหาเวอร์ชันใหม่</button></div>
+          <span class="hint" id="verMsg"></span>
+        </div>
       </section>
       <section class="ss" id="gSec"><h4>ทะเบียนคำสั่ง (Google Sheets)</h4>
         <div class="gstatus" id="gStatus"></div>
@@ -1434,8 +1450,9 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <li><b>หน่วยงาน</b> ชื่อโรงเรียน ตราครุฑ และข้อความที่ใช้หัวคำสั่ง</li>
         <li><b>ผู้ลงนาม</b> ชื่อ-ตำแหน่ง และส่วนลงชื่อท้ายคำสั่ง 4 แบบ: ใช้ลายเซ็นประจำ (ตั้ง/เปลี่ยนลายเซ็นได้ในหัวข้อย่อยที่อยู่ถัดลงมา) / ใช้รูปลายเซ็นอื่น / เว้นว่างไว้เซ็นด้วยปากกา / ไม่แสดงส่วนลงชื่อ</li>
         <li><b>จัดการรายชื่อบุคลากร</b> เพิ่ม แก้ไข เรียงลำดับ ลบ ใช้เป็นรายชื่อเริ่มต้นของคำสั่งใหม่</li>
-        <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี (สว่าง/มืด หรือโทน "สมุดโน้ต" 3 สี: ฟ้าน้ำนม มิ้นต์ พีช) และตัวอักษรใหญ่ขึ้น</li>
-        <li><b>สำรองข้อมูลเป็นไฟล์</b> ควรทำเป็นระยะ ใช้ย้ายเครื่องหรือกู้ข้อมูล และ <b>นำเข้าข้อมูลจากไฟล์</b> เพื่อกลับคืน ระบบจะเตือนเมื่อไม่ได้สำรองเกิน 30 วัน</li>
+        <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี (สว่าง/มืด หรือโทน "สมุดโน้ต" 3 สี: ฟ้าน้ำนม มิ้นต์ พีช) และตัวอักษรใหญ่ขึ้น (ธีมสมุดโน้ตจะเปลี่ยนเป็นโทนมืดเองเมื่อเครื่องตั้งเป็นโหมดมืด)</li>
+        <li>หน้าตั้งค่าแบ่งเป็น 6 หมวด <b>แตะชื่อหมวดเพื่อเปิด/ปิด</b> (เปิดมาจะเห็นเฉพาะหมวด “หน่วยงาน”) หมวดสำรองข้อมูลและตรวจเวอร์ชันอยู่ใน “การแสดงผลและข้อมูล”</li>
+        <li><b>สำรองข้อมูล</b> (ปุ่มสร้างไฟล์สำรอง) ควรทำเป็นระยะ ใช้ย้ายเครื่องหรือกู้ข้อมูล และ <b>นำเข้าข้อมูล</b> เพื่อกลับคืน ระบบจะเตือนเมื่อไม่ได้สำรองเกิน 30 วัน</li>
       </ul>
     </details>
     <details><summary>17. ติดตั้งเป็นไอคอนบนหน้าจอ</summary>
@@ -1445,7 +1462,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
     </details>
     <details><summary>18. แก้ปัญหาที่พบบ่อย</summary>
       <ul>
-        <li><b>ข้อมูลหาย</b> ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนั้น ถ้าล้างข้อมูลเว็บจะหาย ให้สำรองข้อมูลเป็นไฟล์ไว้เสมอ</li>
+        <li><b>ข้อมูลหาย</b> ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนั้น ถ้าล้างข้อมูลเว็บจะหาย ให้กด “สำรองข้อมูล” เป็นไฟล์ไว้เสมอ</li>
         <li><b>ตัวอักษรในตัวอย่างไม่เหมือน PDF</b> รอให้ฟอนต์โหลดครบ (ครั้งแรกใช้เวลาสักครู่) แล้วลองใหม่</li>
         <li><b>กล้องเปิดไม่ได้</b> ตรวจว่าอนุญาตให้ใช้กล้องแล้ว หรือกด “กล้องระบบ”</li>
         <li><b>ลงทะเบียนไม่ได้</b> ตรวจว่าลิงก์ลงท้าย /exec รหัสลับตรงกับใน Apps Script และสร้างเวอร์ชันใหม่แล้ว</li>
@@ -1457,7 +1474,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
     </div>
   </div>
 </div>
-<div class="expbanner" id="expBanner" hidden>โหมดทดลองในอาร์ติแฟกต์: ทะเบียนเก็บในระบบของโปรแกรมนี้ ไม่ได้ส่งไป Google Sheets และการเชื่อมต่อเป็นการจำลอง</div>
+<div class="expbanner" id="expBanner" hidden>โหมดทดลองในอาร์ติแฟกต์: ทะเบียนเก็บในระบบของโปรแกรมนี้ ไม่ได้ส่งไป Google Sheets และการเชื่อมต่อเป็นการจำลอง<button type="button" class="ebx" id="ebClose" aria-label="ปิดแถบนี้">✕</button></div>
 <div class="dlgmod" id="nameMod" hidden role="dialog" aria-modal="true" aria-labelledby="nameTitle">
   <div class="dlg">
     <h3 id="nameTitle">ตั้งชื่อไฟล์</h3>
@@ -3937,9 +3954,11 @@ function migrateLocal(){
   })();
 }
 gRender();
-(function(){var eb=$('expBanner');if(eb)eb.hidden=!!STANDALONE;document.documentElement.classList.add('ready');if(window.__lay)window.__lay()})();
+(function(){var eb=$('expBanner');var ebc=false;try{ebc=sessionStorage.getItem('bkc_ebx')==='1'}catch(e){}if(eb)eb.hidden=!!STANDALONE||ebc;var ebb=$('ebClose');if(ebb)ebb.addEventListener('click',function(){eb.hidden=true;try{sessionStorage.setItem('bkc_ebx','1')}catch(e){}if(window.__lay)window.__lay()});document.documentElement.classList.add('ready');if(window.__lay)window.__lay()})();
 var THEME_K='bkc_theme',BIG_K='bkc_big';
-function applyTheme(v){var r=document.documentElement,sk=(v==='blue'||v==='mint'||v==='peach');if(sk)r.setAttribute('data-skin',v);else r.removeAttribute('data-skin');if(sk||v==='light'||v==='dark')r.setAttribute('data-theme',sk?'light':v);else r.removeAttribute('data-theme')}
+var curTh='auto',dqm=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(v){curTh=v;var r=document.documentElement,sk=(v==='blue'||v==='mint'||v==='peach');if(sk)r.setAttribute('data-skin',v);else r.removeAttribute('data-skin');if(sk)r.setAttribute('data-theme',(dqm&&dqm.matches)?'dark':'light');else if(v==='light'||v==='dark')r.setAttribute('data-theme',v);else r.removeAttribute('data-theme')}
+if(dqm){var dqf=function(){if(curTh==='blue'||curTh==='mint'||curTh==='peach')applyTheme(curTh)};if(dqm.addEventListener)dqm.addEventListener('change',dqf);else if(dqm.addListener)dqm.addListener(dqf)}
 function applyBig(on){document.body.classList.toggle('big',!!on);try{fit()}catch(e){}}
 (function(){
   var t=ls.get(THEME_K,'blue'),b=ls.get(BIG_K,false);
@@ -3951,7 +3970,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v163';
+var APP_VER='v166';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
