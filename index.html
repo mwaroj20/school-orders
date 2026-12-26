@@ -869,6 +869,44 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 
 /* v159 */
 #setBtn,#moreBtn,.bar #setBtn,.bar #moreBtn{font-weight:400!important}
+
+/* v160: ปุ่มเลือกไฟล์ลายเซ็นใหญ่ขึ้นกดง่าย / ปุ่มลบลายเซ็นเล็กลง */
+#signFile{width:100%;font-size:15px;padding:6px;color:var(--muted)}
+#signFile::file-selector-button{font:inherit;font-size:15px;font-weight:500;min-height:46px;padding:10px 22px;margin-right:12px;border-radius:999px;border:1px solid var(--accent);background:var(--soft);color:var(--accent);cursor:pointer}
+#signClear{min-height:0!important;padding:2px 10px!important;font-size:12px!important;font-weight:400!important;border-radius:999px;margin-top:6px;background:transparent}
+
+/* v161: ปุ่มบนมือถือ/จอสัมผัสให้กดง่าย (สูง ≥40px) ยกเว้นปุ่มลบลายเซ็นที่ตั้งใจให้เล็ก */
+@media (pointer:coarse),(max-width:899px){
+  .btn.small:not(#signClear){min-height:40px;padding:6px 14px;font-size:14px}
+  .prow .mini{gap:4px}
+  .prow .mini button{width:40px;height:40px;font-size:16px;border-radius:10px}
+  #setDone,#authReset,.madd,#madd{min-height:40px}
+  input[type=checkbox]{width:22px;height:22px}
+}
+
+/* v162: มือถือจอเล็ก (<=420px) ลดขนาดตัวอักษรรวมลงเล็กน้อย (ช่องกรอกคง 16px กัน iOS ซูม) */
+@media (max-width:420px){
+  body{font-size:14px}
+  .brand h1{font-size:18px}
+  label{font-size:13.5px}
+  .card-h h2{font-size:15px}
+  .card{padding:16px}
+  .tabs button{font-size:15px;padding:10px 8px}
+  .hint{font-size:12.5px}
+  .tchip,.chip{font-size:13.5px}
+  .tgh{font-size:12.5px}
+}
+
+/* v163 ธีมสมุดโน้ต: สถานะช่องเลขที่ใช้สีตามธีม + หน้าตั้งค่าแบ่งหมวดพับได้ */
+:root[data-skin] .nstep input#no.ok{background:var(--soft);border-color:var(--accent)}
+:root[data-skin] .nstep input.auto{background:var(--soft);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+:root[data-skin] .nstep input.man{background:var(--hi);border-color:#e3c86a}
+:root[data-skin] .nstep input#no.bad{background:rgba(214,60,50,.12);border-color:var(--danger)}
+#setMod .ss h4{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:6px 0;cursor:pointer;user-select:none;-webkit-user-select:none}
+#setMod .ss h4::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 3px 0;transition:transform .15s;flex:none}
+#setMod .ss.open h4::after{transform:rotate(-135deg);margin:3px 4px 0 0}
+#setMod .ss:not(.open) .ssbody{display:none}
+#setMod .ss.open h4{margin-bottom:10px}
 </style>
 
 <div class="page" lang="th">
@@ -2377,7 +2415,7 @@ function floatOf(id){return S.floats.filter(function(f){return f.id===id})[0]}
   function elOf(id){return sh.querySelector('.fl[data-id="'+id+'"]')}
   function put(f,d){d=d||elOf(f.id);if(!d)return;d.style.left=f.x+'px';d.style.top=f.y+'px';d.style.width=f.w+'px'}
   function clamp(f){var p=Math.ceil(14/Math.min(1,sc()));f.w=Math.max(30,Math.min(794-2*p,f.w));f.x=Math.max(p,Math.min(794-f.w-p,f.x));f.y=Math.max(p,f.y)}
-  function removeFloat(id){S.floats=S.floats.filter(function(f){return f.id!==id});selFl=null;drag=null;ptrs={};$('flBar').hidden=true;renderSheet();persist();toast('ลบรูปแล้ว')}
+  function removeFloat(id){S.floats=S.floats.filter(function(f){return f.id!==id});selFl=null;drag=null;ptrs={};$('flBar').hidden=true;renderSheet();persist();toast('ลบรูปเรียบร้อยแล้ว')}
   function resizeC(f,w){var d=elOf(f.id),h=d?d.offsetHeight:f.w,ow=f.w;w=Math.max(30,Math.min(794,Math.round(w)));var nh=h*w/ow;f.x=Math.round(f.x+(ow-w)/2);f.y=Math.round(f.y+(h-nh)/2);f.w=w;clamp(f);put(f,d)}
   sh.addEventListener('pointerdown',function(e){
     var d=e.target.closest&&e.target.closest('.fl');
@@ -3137,7 +3175,7 @@ function renderPlist(){
         if(!nn){toast('ชื่อ-สกุลต้องไม่ว่าง');ni.focus();return}
         p.name=nn;p.pos=pi.value.replace(/\s+/g,' ').trim();
         ls.set('bkc_people',P);editingPid=null;
-        renderLists();renderSheet();persist();toast('แก้ไขรายชื่อแล้ว');
+        renderLists();renderSheet();persist();toast('แก้ไขรายชื่อเรียบร้อยแล้ว ✓');
       };
       var cancel=function(){editingPid=null;renderPlist()};
       [ni,pi].forEach(function(x){x.addEventListener('keydown',function(e){
@@ -3185,7 +3223,7 @@ $('addPerson').addEventListener('click',function(){
   P.push({id:'u'+Date.now(),name:n,pos:p,kind:'other'});
   ls.set('bkc_people',P);
   $('newName').value='';$('newPos').value='';
-  renderLists();toast('เพิ่มบุคลากรแล้ว');
+  renderLists();toast('เพิ่มรายชื่อเรียบร้อยแล้ว ✓');
 });
 
 /* ---------- signature ---------- */
@@ -3252,7 +3290,7 @@ pad.addEventListener('pointermove',function(e){
 ['pointerup','pointercancel','pointerleave'].forEach(function(n){pad.addEventListener(n,function(){pDown=false})});
 $('padClear').addEventListener('click',function(){pctx.clearRect(0,0,pad.width,pad.height);pBox=null});
 $('padSave').addEventListener('click',function(){
-  if(!pBox){toast('เซ็นชื่อในช่องก่อนกดบันทึก');return}
+  if(!pBox){toast('ลองเซ็นชื่อในช่องก่อน แล้วค่อยกดบันทึกนะ');return}
   var m=10,x0=Math.max(0,Math.floor(pBox.x0-m)),y0=Math.max(0,Math.floor(pBox.y0-m));
   var x1=Math.min(pad.width,Math.ceil(pBox.x1+m)),y1=Math.min(pad.height,Math.ceil(pBox.y1+m));
   var cv=document.createElement('canvas');cv.width=x1-x0;cv.height=y1-y0;
@@ -3278,7 +3316,7 @@ $('signFile').addEventListener('change',function(){
 });
 $('signClear').addEventListener('click',function(){
   sign='';ls.set('bkc_sign','');if(signModeOf()==='default')setSignMode('blank');$('signFile').value='';
-  renderSign();renderSheet();persist();toast('ลบลายเซ็นแล้ว');
+  renderSign();renderSheet();persist();toast('ลบลายเซ็นเรียบร้อยแล้ว');
 });
 
 /* ---------- saved orders ---------- */
@@ -3300,7 +3338,7 @@ function renderSaved(){
     var acts=el('div','acts');
     var open=el('button','btn small','เปิด');open.type='button';
     open.addEventListener('click',function(){
-      S=sanitize(clone(o.state));S.savedId=o.id;syncForm();persist();showMod('colMod',false);toast('เปิดคำสั่งแล้ว');
+      S=sanitize(clone(o.state));S.savedId=o.id;syncForm();persist();showMod('colMod',false);toast('เปิดคำสั่งให้แล้ว แก้ไขได้เลย');
     });
     var del=el('button','btn small danger','ลบ');del.type='button';
     var armed=false,tm;
@@ -3456,7 +3494,7 @@ function addFiles(list){
       }
       toast('ข้ามไฟล์ '+f.name+' แนบได้เฉพาะรูปภาพและ PDF');
     });
-  },Promise.resolve()).then(function(){if(files.length)toast('แนบไฟล์แล้ว')});
+  },Promise.resolve()).then(function(){if(files.length)toast('แนบไฟล์เรียบร้อยแล้ว ✓')});
 }
 function renderAtts(){
   PVSIG='';updateStatus();
@@ -3773,7 +3811,7 @@ $('gSave').addEventListener('click',function(){
   if(!STANDALONE){toast('ในอาร์ติแฟกต์เป็นโหมดจำลอง บันทึกจริงได้เมื่อเปิดจากไฟล์ที่อัปโหลดบน GitHub');return}
   var old=ls.get(G_K,null);ls.set(G_K,{u:u,t:t});
   $('gConnected').hidden=false;
-  gPing(out).then(function(){gRender();toast('บันทึกและเชื่อมต่อสำเร็จ');setTimeout(function(){location.reload()},1200)},function(){ls.set(G_K,old);gRender();$('gConnected').hidden=!gCfg()});
+  gPing(out).then(function(){gRender();toast('เชื่อมต่อสำเร็จแล้ว ✓');setTimeout(function(){location.reload()},1200)},function(){ls.set(G_K,old);gRender();$('gConnected').hidden=!gCfg()});
 });
 $('gWizard').addEventListener('click',function(){showMod('gwMod',true)});
 $('gwDone').addEventListener('click',function(){showMod('gwMod',false)});
@@ -3904,7 +3942,7 @@ var THEME_K='bkc_theme',BIG_K='bkc_big';
 function applyTheme(v){var r=document.documentElement,sk=(v==='blue'||v==='mint'||v==='peach');if(sk)r.setAttribute('data-skin',v);else r.removeAttribute('data-skin');if(sk||v==='light'||v==='dark')r.setAttribute('data-theme',sk?'light':v);else r.removeAttribute('data-theme')}
 function applyBig(on){document.body.classList.toggle('big',!!on);try{fit()}catch(e){}}
 (function(){
-  var t=ls.get(THEME_K,'auto'),b=ls.get(BIG_K,false);
+  var t=ls.get(THEME_K,'blue'),b=ls.get(BIG_K,false);
   $('themeSel').value=t;applyTheme(t);$('bigText').checked=!!b;applyBig(b);
   $('themeSel').addEventListener('change',function(){ls.set(THEME_K,this.value);applyTheme(this.value)});
   $('bigText').addEventListener('change',function(){ls.set(BIG_K,this.checked);applyBig(this.checked)});
@@ -3913,7 +3951,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v159';
+var APP_VER='v163';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
@@ -3941,6 +3979,17 @@ setInterval(updAuto,1800000);
 $('bkRemGo').addEventListener('click',function(){$('mBackup').click()});
 $('bkRemLater').addEventListener('click',function(){lsRaw('bkc_bk_snooze',Date.now()+7*86400000);$('bkRemind').hidden=true});
 showLastBk();
+(function(){var m=document.getElementById('setMod');if(!m)return;
+  m.querySelectorAll('section.ss').forEach(function(sec,i){var h=sec.querySelector(':scope>h4');if(!h)return;
+    var body=document.createElement('div');body.className='ssbody';
+    while(h.nextSibling)body.appendChild(h.nextSibling);sec.appendChild(body);
+    h.setAttribute('role','button');h.tabIndex=0;
+    function set(on){sec.classList.toggle('open',on);h.setAttribute('aria-expanded',on?'true':'false')}
+    set(i===0);
+    h.addEventListener('click',function(){set(!sec.classList.contains('open'))});
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}});
+  });
+})();
 $('setBtn').addEventListener('click',function(){showLastBk();$('schoolName').value=school.name;showMod('setMod',true)});
 $('setDone').addEventListener('click',function(){showMod('setMod',false)});
 $('helpBtn').addEventListener('click',function(){showMod('helpMod',true)});
@@ -4016,7 +4065,7 @@ $('restoreFile').addEventListener('change',function(){
 });
 $('mClearAtt').addEventListener('click',function(){
   menu3(false);
-  if(!atts.length){toast('ยังไม่มีเอกสารแนบ');return}
+  if(!atts.length){toast('ยังไม่มีเอกสารแนบ ลองกดแนบไฟล์ได้เลย');return}
   $('clrInfo').textContent='จะเอาเอกสารแนบ '+toThai(atts.length)+' รายการออกจากคำสั่งนี้ (ไม่กระทบเนื้อหาคำสั่งและทะเบียน) และกู้คืนไม่ได้';
   showMod('clrMod',true);
 });
@@ -4262,7 +4311,7 @@ $('schoolName').addEventListener('change',function(){
   }
   school.name=nv;ls.set('bkc_school',school);
   $('schoolTitle').textContent=nv;
-  syncForm();persist();toast('บันทึกชื่อโรงเรียนแล้ว');
+  syncForm();persist();toast('บันทึกชื่อโรงเรียนเรียบร้อยแล้ว ✓');
 });
 
 /* ---------- TH Sarabun PSK (embedded) ---------- */
@@ -4315,7 +4364,7 @@ $('regTabA').addEventListener('click',function(){setKind('ann')});
 $('navIssue').addEventListener('click',function(){showMod('regMod',false);newOrder()});
 $('navReg').addEventListener('click',function(){nav('registry')});
 $('regClose').addEventListener('click',function(){nav('issue')});
-$('regRefresh').addEventListener('click',function(){renderReg();rList(function(){renderReg();toast('รีเฟรชทะเบียนแล้ว')})});
+$('regRefresh').addEventListener('click',function(){renderReg();rList(function(){renderReg();toast('อัปเดตทะเบียนล่าสุดแล้ว ✓')})});
 $('regMod').addEventListener('click',function(e){if(e.target===this)nav('issue')});
 
 function regSetNote(){
@@ -4352,7 +4401,7 @@ function renderReg(){
   var rows=regFiltered();
   renderGStat();
   if(!rows.length){
-    var tr0=el('tr'),td0=el('td','empty',regList.length?'ไม่พบรายการที่ตรงกับที่ค้นหา':(regState==='ok'?'ยังไม่มีคำสั่งในทะเบียน กดปุ่ม "ลงทะเบียน" เพื่อเพิ่มรายการแรก':''));
+    var tr0=el('tr'),td0=el('td','empty',regList.length?'ไม่พบรายการที่ค้นหา ลองพิมพ์คำอื่นดูนะ':(regState==='ok'?'ยังไม่มีคำสั่งในทะเบียน — ลองทำคำสั่งแรกแล้วกด "ลงทะเบียน" ได้เลย':''));
     td0.colSpan=6;tr0.append(td0);if(td0.textContent)ul.append(tr0);
     return;
   }
@@ -4480,7 +4529,7 @@ async function registerOrder(){
   data.id=id;
   S.regId=id;persist();
   if(up&&old&&old.pdfId&&old.pdfId!==up.id&&as)as.delete(old.pdfId).catch(function(){});
-  if(STANDALONE){toast('ลงทะเบียนแล้ว (เก็บในเครื่องนี้ และส่งไป Google Sheets ถ้าเชื่อมต่อไว้)');return}
+  if(STANDALONE){toast('ลงทะเบียนเรียบร้อยแล้ว ✓ (เก็บในเครื่องนี้ และส่งไป Google Sheets ถ้าเชื่อมต่อไว้)');return}
   toast(up?'ลงทะเบียนแล้ว เก็บไฟล์ PDF ไว้ในทะเบียน':'ลงทะเบียนข้อมูลแล้ว แต่เก็บไฟล์ PDF ไม่ได้'+(upErr==='noassets'?' (บัญชีนี้ไม่มีสิทธิ์เก็บไฟล์)':' ('+upErr+')'));
 }
 $('regBtn').addEventListener('click',guard(registerOrder));
@@ -4613,7 +4662,7 @@ loadFonts();
   var u='',k='';try{var j=JSON.parse(b64d(m[1].slice(5)));u=j.u;k=j.t}catch(e){}
   if(!u||!k||!/^https:\/\/script\.google\.com\//.test(u)||String(k).length<8){toast('ลิงก์ชวนไม่ถูกต้อง ขอลิงก์ใหม่จากเพื่อนครู');return}
   if(!STANDALONE){toast('ลิงก์ชวนใช้ได้เมื่อเปิดจากเว็บจริง (อาร์ติแฟกต์เป็นโหมดจำลอง)');return}
-  ls.set(G_K,{u:u,t:k});gRender();toast('เชื่อมต่อทะเบียนให้เรียบร้อยแล้ว');
+  ls.set(G_K,{u:u,t:k});gRender();toast('เชื่อมต่อทะเบียนเรียบร้อยแล้ว ✓');
 })();
 startRegistry();
 if(location.hash==='#registry')nav('registry');
