@@ -918,6 +918,16 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 :root[data-skin="mint"][data-theme="dark"]{--bg:#161f1b;--surface:#1f2a25;--field:#18211d;--ink:#e4efe9;--muted:#9db0a6;--line:#2f3e36;--accent:#7fd1ae;--accent-ink:#0b2018;--soft:#254035;--hi:#5a5821;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
 :root[data-skin="peach"][data-theme="dark"]{--bg:#221b17;--surface:#2d2520;--field:#201915;--ink:#f2e8e0;--muted:#b5a498;--line:#43372f;--accent:#f0a57a;--accent-ink:#2a1308;--soft:#4a3225;--hi:#62541f;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
 :root[data-skin][data-theme="dark"] .nstep input.man{border-color:#8a7a30}
+
+/* v167: เมนูตัวเลือกแบบกำหนดเอง (ฟอนต์เดียวกับโปรแกรม) */
+.csel{position:fixed;z-index:9999;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(20,30,45,.28);padding:6px;font-family:var(--ui);font-size:16px;font-weight:400}
+.csel .cs-i{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;line-height:1.35}
+.csel .cs-i:hover,.csel .cs-i:active{background:var(--soft)}
+.csel .cs-i.on{background:var(--soft);color:var(--accent);font-weight:500}
+.csel .cs-i:disabled{opacity:.45}
+.csel .cs-ck{flex:none;width:18px;text-align:center;color:var(--accent)}
+.csel .cs-in{padding-left:22px}
+.csel .cs-g{padding:10px 12px 4px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:4px}
 </style>
 
 <div class="page" lang="th">
@@ -3955,6 +3965,46 @@ function migrateLocal(){
 }
 gRender();
 (function(){var eb=$('expBanner');var ebc=false;try{ebc=sessionStorage.getItem('bkc_ebx')==='1'}catch(e){}if(eb)eb.hidden=!!STANDALONE||ebc;var ebb=$('ebClose');if(ebb)ebb.addEventListener('click',function(){eb.hidden=true;try{sessionStorage.setItem('bkc_ebx','1')}catch(e){}if(window.__lay)window.__lay()});document.documentElement.classList.add('ready');if(window.__lay)window.__lay()})();
+/* ตัวเลือกแบบกำหนดเอง: แทนเมนูเลื่อนของระบบ (ฟอนต์ iOS แก้ไม่ได้) ให้ใช้ฟอนต์เดียวกับโปรแกรม */
+(function(){
+  var menu=null,cur=null;
+  function skip(sel){return !sel||sel.multiple||sel.disabled||sel.hidden||sel.size>1||sel.closest('.pvtools')||sel.getAttribute('aria-hidden')==='true'}
+  function close(){if(menu){menu.remove();menu=null}cur=null}
+  function open(sel){
+    close();cur=sel;menu=document.createElement('div');menu.className='csel';menu.setAttribute('role','listbox');
+    function add(o,indent){var b=document.createElement('button');b.type='button';b.className='cs-i'+(indent?' cs-in':'');b.setAttribute('role','option');
+      var on=(sel.value===o.value&&!o.disabled);if(on){b.classList.add('on');b.setAttribute('aria-selected','true')}
+      var ck=document.createElement('span');ck.className='cs-ck';ck.textContent=on?'✓':'';b.appendChild(ck);
+      var tx=document.createElement('span');tx.textContent=o.textContent;b.appendChild(tx);
+      if(o.disabled)b.disabled=true;
+      b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var v=o.value;close();if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}try{sel.focus({preventScroll:true})}catch(x){}});
+      menu.appendChild(b)}
+    Array.prototype.forEach.call(sel.children,function(c){
+      if(c.tagName==='OPTGROUP'){var h=document.createElement('div');h.className='cs-g';h.textContent=c.label;menu.appendChild(h);Array.prototype.forEach.call(c.children,function(o){add(o,true)})}
+      else if(c.tagName==='OPTION')add(c,false)});
+    document.body.appendChild(menu);
+    var r=sel.getBoundingClientRect(),vh=window.innerHeight,vw=window.innerWidth,m=8;
+    menu.style.minWidth=Math.max(r.width,160)+'px';menu.style.maxWidth=(vw-2*m)+'px';
+    var mh=menu.offsetHeight,below=vh-r.bottom-m,above=r.top-m,h=Math.min(mh,Math.max(below,above,160),vh*0.6);
+    menu.style.maxHeight=h+'px';
+    var top=(below>=Math.min(mh,220)||below>=above)?r.bottom+4:r.top-h-4;
+    top=Math.max(m,Math.min(top,vh-h-m));
+    var left=Math.max(m,Math.min(r.left,vw-menu.offsetWidth-m));
+    menu.style.top=top+'px';menu.style.left=left+'px';
+    var on=menu.querySelector('.on');if(on)on.scrollIntoView({block:'center'});
+  }
+  var tmoved=false,tx0=0,ty0=0;
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];tx0=t.clientX;ty0=t.clientY;tmoved=false},{passive:true});
+  document.addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs(t.clientX-tx0)>10||Math.abs(t.clientY-ty0)>10)tmoved=true},{passive:true});
+  document.addEventListener('touchend',function(e){var sel=e.target&&e.target.closest&&e.target.closest('select');if(!sel||skip(sel)||tmoved)return;if(e.cancelable){e.preventDefault();open(sel)}},{passive:false,capture:true});
+  document.addEventListener('mousedown',function(e){var sel=e.target&&e.target.closest&&e.target.closest('select');
+    if(sel&&!skip(sel)){e.preventDefault();if(menu&&cur===sel)close();else{try{sel.focus({preventScroll:true})}catch(x){}open(sel)}return}
+    if(menu&&!(e.target.closest&&e.target.closest('.csel')))close()},true);
+  document.addEventListener('touchstart',function(e){if(menu&&!(e.target.closest&&e.target.closest('.csel'))&&!(e.target.closest&&e.target.closest('select')))close()},{passive:true,capture:true});
+  document.addEventListener('keydown',function(e){if(menu&&e.key==='Escape'){e.stopPropagation();close()}},true);
+  window.addEventListener('resize',close);window.addEventListener('blur',close);
+  document.addEventListener('scroll',function(e){if(menu&&!(e.target.closest&&e.target.closest('.csel')))close()},true);
+})();
 var THEME_K='bkc_theme',BIG_K='bkc_big';
 var curTh='auto',dqm=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(v){curTh=v;var r=document.documentElement,sk=(v==='blue'||v==='mint'||v==='peach');if(sk)r.setAttribute('data-skin',v);else r.removeAttribute('data-skin');if(sk)r.setAttribute('data-theme',(dqm&&dqm.matches)?'dark':'light');else if(v==='light'||v==='dark')r.setAttribute('data-theme',v);else r.removeAttribute('data-theme')}
@@ -3970,7 +4020,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v166';
+var APP_VER='v167';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
