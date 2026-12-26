@@ -866,6 +866,9 @@ html.lock,html.lock body{overflow:hidden;height:100%}
   .hint{font-size:12px}
   #navIssue .ic{display:none}
 }
+
+/* v159 */
+#setBtn,#moreBtn,.bar #setBtn,.bar #moreBtn{font-weight:400!important}
 </style>
 
 <div class="page" lang="th">
@@ -3910,7 +3913,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v158';
+var APP_VER='v159';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
