@@ -121,7 +121,7 @@ h1{margin:0;font-size:22px;font-weight:600;text-wrap:balance}
 .formcol{display:grid;gap:14px;min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
 .card-h{display:flex;align-items:center;gap:10px;margin:0 0 14px}
-.card-h h2{margin:0;font-size:16px;font-weight:600}
+.card-h h2{margin:0;font-size:16px;font-weight:600;color:var(--accent)}
 .step{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:600;font-size:13px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .hint{margin:0 0 12px;font-size:13px;color:var(--muted)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
@@ -147,7 +147,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .dpfoot button{border:0;background:none;color:#243f95;font:inherit;font-size:19px;font-weight:600;padding:12px 14px;cursor:pointer;border-radius:12px}
 :root[data-theme="dark"] .dpfoot button{color:#9db4ff}
 .tchips{display:grid;gap:14px}
-.tgh{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.03em;margin:0 0 8px;padding-left:2px}
+.tgh{font-size:12.5px;font-weight:600;color:var(--muted);color:color-mix(in srgb,var(--accent) 65%,var(--muted));letter-spacing:.03em;margin:0 0 8px;padding-left:2px}
 .tgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media (min-width:560px){.tgl{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}}
 .tchip{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:46px;padding:4px 8px!important;font-size:13.5px;border-radius:12px!important;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;line-height:1.25;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px}
@@ -167,13 +167,14 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .nwarn{color:#b3261e;font-weight:600;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .nwarn button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:10px 18px;border-radius:12px;cursor:pointer;font-weight:400}
 :root[data-theme="dark"] .nwarn{color:#ffb4ab}
-.nstep .nauto{width:auto;font-size:14px;padding:0 14px;height:44px}
+.nstep .nauto{flex-basis:100%;width:auto;height:auto;min-height:32px;margin:2px 0 0;padding:4px 2px;border:0;background:none;box-shadow:none;color:var(--brand,#1f4e8c);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;text-align:left;justify-content:flex-start}
 :root[data-theme="dark"] .nstep input.auto{background:rgba(232,168,56,.2)}
 .f:last-child{margin-bottom:0}
-label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:0 0 5px}
+label{display:block;font-size:14px;font-weight:500;color:color-mix(in srgb,var(--ink) 62%,var(--muted));margin:0 0 5px}
 input[type=text],input[type=date],select,textarea{
   width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-textarea{resize:vertical;line-height:1.5}
+textarea{resize:vertical;line-height:1.65}
+input[type=text],input[type=date],input[type=number],select,textarea{font-weight:400;color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
 input[type=text],input[type=date],input[type=number],select,textarea{font-size:16px}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -821,6 +822,28 @@ html.lock,html.lock body{overflow:hidden;height:100%}
  html.lock .formcol{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;padding:0 6px 28px 0}
  html.lock .previewcol{position:static;top:auto;max-height:none;height:100%;min-height:0}
 }
+
+/* ===== ธีม "สมุดโน้ต" (data-skin) : เปลี่ยนเฉพาะหน้าโปรแกรม ไม่แตะกระดาษ A4/งานพิมพ์ ===== */
+:root[data-skin="blue"]{--bg:#f7f4ee;--surface:#fffdf9;--field:#f6f4ef;--ink:#2a3441;--muted:#6a7482;--line:#e7e1d5;--accent:#3578b8;--accent-ink:#fff;--soft:#dbeaf8;--hi:#fff0b3;--danger:#b24a3f;--shadow:0 1px 2px rgba(60,50,30,.06),0 6px 20px rgba(60,50,30,.09)}
+:root[data-skin="mint"]{--bg:#f1f7f3;--surface:#fbfffc;--field:#f1f6f3;--ink:#23332c;--muted:#64766d;--line:#dbe8df;--accent:#237f63;--accent-ink:#fff;--soft:#d6efe3;--hi:#fff0b3;--danger:#b24a3f;--shadow:0 1px 2px rgba(30,60,45,.06),0 6px 20px rgba(30,60,45,.09)}
+:root[data-skin="peach"]{--bg:#fbf3ea;--surface:#fffdfa;--field:#f9f2ea;--ink:#3a2e27;--muted:#7a6a5f;--line:#efdfd0;--accent:#c0592a;--accent-ink:#fff;--soft:#fde5d4;--hi:#fff0b3;--danger:#b0402f;--shadow:0 1px 2px rgba(90,50,20,.06),0 6px 20px rgba(90,50,20,.1)}
+:root[data-skin]{color-scheme:light}
+:root[data-skin] .card{border:0;border-radius:22px;box-shadow:var(--shadow);padding:20px}
+:root[data-skin] .btn{border-radius:999px;border-color:var(--line);padding:8px 18px}
+:root[data-skin] .btn.primary{border-color:var(--accent);box-shadow:0 2px 6px color-mix(in srgb,var(--accent) 35%,transparent)}
+:root[data-skin] input[type=text],:root[data-skin] input[type=date],:root[data-skin] input[type=number],:root[data-skin] select,:root[data-skin] textarea{border-radius:14px;border-color:var(--line)}
+:root[data-skin] input:focus,:root[data-skin] select:focus,:root[data-skin] textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px;border-color:var(--accent)}
+:root[data-skin] .tabs{border:0;border-radius:999px;box-shadow:var(--shadow)}
+:root[data-skin] .tabs button{border-radius:999px}
+:root[data-skin] .chip{border-radius:16px}
+:root[data-skin] .step{background:var(--hi);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+:root[data-skin] .mainnav button{border-radius:999px}
+:root[data-skin][data-theme] .tchip{border-radius:999px;background:var(--soft);border-color:color-mix(in srgb,var(--accent) 22%,var(--line));color:var(--ink)}
+:root[data-skin][data-theme] .tchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:root[data-skin] #hNo::before,:root[data-skin] #hBody::before,:root[data-skin] #hList::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:6px;vertical-align:-2px;background:var(--accent);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+:root[data-skin] #hNo{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h16M4 15h16M10 3 8 21M16 3l-2 18'/%3E%3C/svg%3E")}
+:root[data-skin] #hBody{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E")}
+:root[data-skin] #hList{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E")}
 </style>
 
 <div class="page" lang="th">
@@ -879,7 +902,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <div class="card-h"><span class="step">1</span><h2 id="hNo">เลขที่คำสั่ง</h2></div>
         <p class="hint annonly">ลำดับนี้ใช้เรียงในทะเบียนประกาศเท่านั้น ไม่พิมพ์ในตัวเอกสาร (ประกาศไม่มีเลขที่ตามแบบงานสารบรรณ)</p>
         <div class="f"><label for="no">เลขที่คำสั่ง</label>
-          <div class="nstep"><button type="button" id="noMinus" aria-label="ลดเลขที่">−</button><input type="text" id="no" inputmode="numeric" placeholder="เลขที่"><button type="button" id="noPlus" aria-label="เพิ่มเลขที่">+</button><button type="button" class="nauto" id="noAutoBtn" hidden>↻ รันอัตโนมัติ</button></div>
+          <div class="nstep"><button type="button" id="noMinus" aria-label="ลดเลขที่">−</button><input type="text" id="no" inputmode="numeric" placeholder="เลขที่"><button type="button" id="noPlus" aria-label="เพิ่มเลขที่">+</button><button type="button" class="nauto" id="noAutoBtn" hidden>↻ ใช้เลขถัดไปให้อัตโนมัติ</button></div>
           <p class="hint" id="noHint"></p><div class="nwarn" id="noWarn" hidden></div></div>
         <div class="f" hidden><input type="text" id="year" inputmode="numeric" aria-label="พ.ศ."><p class="hint" id="yrHint"></p></div>
       </div>
@@ -1136,7 +1159,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
       </section>
       <section class="ss"><h4>การแสดงผลและข้อมูล</h4>
         <div class="f"><label for="themeSel">ธีมสี</label>
-          <select id="themeSel"><option value="auto">ตามเครื่อง (อัตโนมัติ)</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></div>
+          <select id="themeSel"><option value="auto">ตามเครื่อง (อัตโนมัติ)</option><option value="light">สว่าง</option><option value="dark">มืด</option><optgroup label="สมุดโน้ต (โทนสบายตา)"><option value="blue">สมุดโน้ต – ฟ้าน้ำนม</option><option value="mint">สมุดโน้ต – มิ้นต์สบายตา</option><option value="peach">สมุดโน้ต – พีชอุ่น</option></optgroup></select></div>
         <label class="inline chk"><input type="checkbox" id="bigText"> ตัวอักษรและปุ่มใหญ่ขึ้น (อ่านง่ายสำหรับผู้ใหญ่)</label>
         <div class="lab" style="margin-top:14px">สำรองข้อมูล</div>
         <p class="hint">เก็บฉบับร่าง รายชื่อ ทะเบียนคำสั่ง ลายเซ็น และการตั้งค่าเป็นไฟล์ ใช้ย้ายเครื่องหรือกันข้อมูลหาย</p>
@@ -1348,7 +1371,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <li><b>หน่วยงาน</b> ชื่อโรงเรียน ตราครุฑ และข้อความที่ใช้หัวคำสั่ง</li>
         <li><b>ผู้ลงนาม</b> ชื่อ-ตำแหน่ง และส่วนลงชื่อท้ายคำสั่ง 4 แบบ: ใช้ลายเซ็นประจำ (ตั้ง/เปลี่ยนลายเซ็นได้ในหัวข้อย่อยที่อยู่ถัดลงมา) / ใช้รูปลายเซ็นอื่น / เว้นว่างไว้เซ็นด้วยปากกา / ไม่แสดงส่วนลงชื่อ</li>
         <li><b>จัดการรายชื่อบุคลากร</b> เพิ่ม แก้ไข เรียงลำดับ ลบ ใช้เป็นรายชื่อเริ่มต้นของคำสั่งใหม่</li>
-        <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี และตัวอักษรใหญ่ขึ้น</li>
+        <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี (สว่าง/มืด หรือโทน "สมุดโน้ต" 3 สี: ฟ้าน้ำนม มิ้นต์ พีช) และตัวอักษรใหญ่ขึ้น</li>
         <li><b>สำรองข้อมูลเป็นไฟล์</b> ควรทำเป็นระยะ ใช้ย้ายเครื่องหรือกู้ข้อมูล และ <b>นำเข้าข้อมูลจากไฟล์</b> เพื่อกลับคืน ระบบจะเตือนเมื่อไม่ได้สำรองเกิน 30 วัน</li>
       </ul>
     </details>
@@ -2890,9 +2913,9 @@ function noUi(){
     else if(noDup(n))msg='เลขซ้ำ! เลขที่ '+String(n)+' มีในทะเบียนแล้ว เลขถัดไปคือ '+String(nx);
   }
   inp.classList.toggle('bad',!!msg);inp.classList.toggle('ok',!msg&&!isNaN(n)&&n>=1);
-  w.hidden=!msg;$('noHint').hidden=!!msg;
+  w.hidden=!msg;$('noHint').hidden=!!msg;$('noAutoBtn').hidden=(!!S.noAuto&&!!S.yearAuto)||!!msg;
   if(msg){var sp=el('span',null,msg),bt=el('button',null,'ใช้เลข '+String(fix));bt.type='button';bt.addEventListener('click',function(){S.no=String(fix);S.noAuto=true;$('no').value=S.no;noUi();renderSheet();persist()});w.append(sp,bt)}
-  $('noHint').textContent='ปี พ.ศ. '+(S.year||'')+' ตามวันที่สั่ง · '+(S.noAuto?'รันเลขอัตโนมัติ (กด − หรือพิมพ์เพื่อแก้เองได้)':'ตั้งเลขเอง — กด “รันอัตโนมัติ” เพื่อกลับไปใช้เลขถัดไป');
+  $('noHint').textContent='ปี พ.ศ. '+(S.year||'')+' · '+(S.noAuto?'เลขที่ถัดไปให้อัตโนมัติ':'ตั้งเลขเอง');
   $('yrHint').textContent=S.yearAuto?'ตามปีปฏิทินของวันที่สั่ง (ขึ้นปีใหม่ เลขที่เริ่ม 1 ใหม่)':'ตั้งปีเอง';
 }
 function tplChips(){document.querySelectorAll('#tchips .tchip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===S.tpl))})}
@@ -3853,7 +3876,7 @@ function migrateLocal(){
 gRender();
 (function(){var eb=$('expBanner');if(eb)eb.hidden=!!STANDALONE;document.documentElement.classList.add('ready');if(window.__lay)window.__lay()})();
 var THEME_K='bkc_theme',BIG_K='bkc_big';
-function applyTheme(v){var r=document.documentElement;if(v==='light'||v==='dark')r.setAttribute('data-theme',v);else r.removeAttribute('data-theme')}
+function applyTheme(v){var r=document.documentElement,sk=(v==='blue'||v==='mint'||v==='peach');if(sk)r.setAttribute('data-skin',v);else r.removeAttribute('data-skin');if(sk||v==='light'||v==='dark')r.setAttribute('data-theme',sk?'light':v);else r.removeAttribute('data-theme')}
 function applyBig(on){document.body.classList.toggle('big',!!on);try{fit()}catch(e){}}
 (function(){
   var t=ls.get(THEME_K,'auto'),b=ls.get(BIG_K,false);
@@ -3865,7 +3888,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v151';
+var APP_VER='v156';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
