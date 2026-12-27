@@ -934,6 +934,16 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 #setMod .ss h4 .ssT{flex:none}
 #setMod .ss h4 .sssum{flex:1;min-width:0;margin-left:10px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #setMod .ss h4::after{align-self:center}
+
+/* v172: ธีมเพิ่ม */
+:root[data-skin="lavender"]{--bg:#f5f2fa;--surface:#fdfcff;--field:#f3f0f8;--ink:#2d2840;--muted:#6f6a85;--line:#e4def0;--accent:#6b56b0;--accent-ink:#fff;--danger:#b24a3f;--shadow:0 1px 2px rgba(50,40,60,.06),0 6px 20px rgba(50,40,60,.09);--soft:#e6e0f6;--hi:#fff0b3}
+:root[data-skin="pink"]{--bg:#fbf2f4;--surface:#fffcfd;--field:#f9f1f3;--ink:#3b2a30;--muted:#7c6870;--line:#f0dde2;--accent:#b4416a;--accent-ink:#fff;--danger:#b24a3f;--shadow:0 1px 2px rgba(50,40,60,.06),0 6px 20px rgba(50,40,60,.09);--soft:#fbe1e8;--hi:#fff0b3}
+:root[data-skin="butter"]{--bg:#fbf7e8;--surface:#fffefa;--field:#f8f5e6;--ink:#3a3422;--muted:#7a7258;--line:#ece4c6;--accent:#946a00;--accent-ink:#fff;--danger:#b24a3f;--shadow:0 1px 2px rgba(50,40,60,.06),0 6px 20px rgba(50,40,60,.09);--soft:#fbefc2;--hi:#ffe58a}
+:root[data-skin="stone"]{--bg:#f3f2f0;--surface:#fcfbfa;--field:#f1efed;--ink:#2b2b2e;--muted:#6e6c70;--line:#e2dfdb;--accent:#4d5563;--accent-ink:#fff;--danger:#b24a3f;--shadow:0 1px 2px rgba(50,40,60,.06),0 6px 20px rgba(50,40,60,.09);--soft:#e4e6ea;--hi:#fff0b3}
+:root[data-skin="lavender"][data-theme="dark"]{--bg:#1d1a26;--surface:#272333;--field:#1e1b28;--ink:#ece9f5;--muted:#a8a2bd;--line:#38334a;--accent:#b7a6f0;--accent-ink:#1d1530;--soft:#34304a;--hi:#5c5120;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+:root[data-skin="pink"][data-theme="dark"]{--bg:#25191d;--surface:#301f25;--field:#22171b;--ink:#f4e8ec;--muted:#b9a3ab;--line:#46313a;--accent:#f2a0bb;--accent-ink:#3a0f20;--soft:#4a2d38;--hi:#5c5120;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+:root[data-skin="butter"][data-theme="dark"]{--bg:#221f14;--surface:#2c2819;--field:#1f1c12;--ink:#f3eed8;--muted:#b5ad8e;--line:#433d26;--accent:#e8c45a;--accent-ink:#2a2000;--soft:#433b1c;--hi:#6b5a1a;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+:root[data-skin="stone"][data-theme="dark"]{--bg:#1b1c1e;--surface:#252628;--field:#1c1d1f;--ink:#ececee;--muted:#a4a5aa;--line:#37383c;--accent:#b9c2d3;--accent-ink:#151a24;--soft:#32353b;--hi:#5c5120;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
 </style>
 
 <div class="page" lang="th">
@@ -1249,7 +1259,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
       </section>
       <section class="ss"><h4>การแสดงผลและข้อมูล</h4>
         <div class="f"><label for="themeSel">ธีมสี</label>
-          <select id="themeSel"><option value="auto">ตามเครื่อง (อัตโนมัติ)</option><option value="light">สว่าง</option><option value="dark">มืด</option><optgroup label="สมุดโน้ต (โทนสบายตา · ตามเครื่องสว่าง/มืด)"><option value="blue">สมุดโน้ต – ฟ้าน้ำนม</option><option value="mint">สมุดโน้ต – มิ้นต์สบายตา</option><option value="peach">สมุดโน้ต – พีชอุ่น</option></optgroup></select></div>
+          <select id="themeSel"><option value="auto">ตามเครื่อง (อัตโนมัติ)</option><option value="light">สว่าง</option><option value="dark">มืด</option><optgroup label="สมุดโน้ต (โทนสบายตา · ตามเครื่องสว่าง/มืด)"><option value="blue">สมุดโน้ต – ฟ้าน้ำนม</option><option value="mint">สมุดโน้ต – มิ้นต์สบายตา</option><option value="peach">สมุดโน้ต – พีชอุ่น</option><option value="lavender">สมุดโน้ต – ลาเวนเดอร์</option><option value="pink">สมุดโน้ต – ชมพูอ่อน</option><option value="butter">สมุดโน้ต – เหลืองครีม</option><option value="stone">สมุดโน้ต – เทาหินอุ่น</option></optgroup></select></div>
         <label class="inline chk"><input type="checkbox" id="bigText"> ตัวอักษรและปุ่มใหญ่ขึ้น (อ่านง่ายสำหรับผู้ใหญ่)</label>
         <div class="bkbox">
           <div class="bkhead">สำรองข้อมูล</div>
@@ -1466,7 +1476,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <li><b>หน่วยงาน</b> ชื่อโรงเรียน ตราครุฑ และข้อความที่ใช้หัวคำสั่ง</li>
         <li><b>ผู้ลงนาม</b> ชื่อ-ตำแหน่ง และส่วนลงชื่อท้ายคำสั่ง 4 แบบ: ใช้ลายเซ็นประจำ (ตั้ง/เปลี่ยนลายเซ็นได้ในหัวข้อย่อยที่อยู่ถัดลงมา) / ใช้รูปลายเซ็นอื่น / เว้นว่างไว้เซ็นด้วยปากกา / ไม่แสดงส่วนลงชื่อ</li>
         <li><b>จัดการรายชื่อบุคลากร</b> เพิ่ม แก้ไข เรียงลำดับ ลบ ใช้เป็นรายชื่อเริ่มต้นของคำสั่งใหม่</li>
-        <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี (สว่าง/มืด หรือโทน "สมุดโน้ต" 3 สี: ฟ้าน้ำนม มิ้นต์ พีช) และตัวอักษรใหญ่ขึ้น (ธีมสมุดโน้ตจะเปลี่ยนเป็นโทนมืดเองเมื่อเครื่องตั้งเป็นโหมดมืด)</li>
+        <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี (สว่าง/มืด หรือโทน "สมุดโน้ต" 7 สี: ฟ้าน้ำนม มิ้นต์ พีช ลาเวนเดอร์ ชมพูอ่อน เหลืองครีม เทาหินอุ่น) และตัวอักษรใหญ่ขึ้น (ธีมสมุดโน้ตจะเปลี่ยนเป็นโทนมืดเองเมื่อเครื่องตั้งเป็นโหมดมืด)</li>
         <li>หน้าตั้งค่าแบ่งเป็น 6 หมวด <b>แตะชื่อหมวดเพื่อเปิด/ปิด</b> ข้างชื่อหมวดมีคำอธิบายสั้นๆ ของค่าปัจจุบัน เช่น ชื่อโรงเรียน จำนวนบุคลากร เลขไทย/อารบิก ธีมที่ใช้ และสถานะการเชื่อมต่อ เห็นได้แม้พับหมวดอยู่ ครั้งแรกที่เปิดจะเห็นเฉพาะหมวด “หน่วยงาน” หลังจากนั้นโปรแกรมจำหมวดที่ท่านเปิดไว้ล่าสุดในเครื่องนั้น หมวดสำรองข้อมูลและตรวจเวอร์ชันอยู่ใน “การแสดงผลและข้อมูล”</li>
         <li><b>เมนูตัวเลือก</b> เมื่อแตะช่องเลือก (เช่น เพิ่มรายชื่อ ธีมสี ปี พ.ศ. ในทะเบียน) จะมีเมนูของโปรแกรมขึ้นมา แตะรายการที่ต้องการ รายการที่เลือกอยู่มีเครื่องหมาย ✓ แตะที่อื่นหรือเลื่อนหน้าเพื่อปิดเมนู</li>
         <li><b>แถบเหลือง “โหมดทดลองในอาร์ติแฟกต์”</b> ขึ้นเฉพาะตอนดูตัวอย่างในแอป Claude ไม่ขึ้นในเว็บจริง กดปุ่ม ✕ ที่มุมแถบเพื่อปิดได้ (จะปิดจนกว่าจะปิดแท็บแล้วเปิดใหม่)</li>
@@ -4001,10 +4011,13 @@ gRender();
     menu.style.top=top+'px';menu.style.left=left+'px';
     var on=menu.querySelector('.on');if(on)on.scrollIntoView({block:'center'});
   }
-  var tmoved=false,tx0=0,ty0=0;
-  document.addEventListener('touchstart',function(e){var t=e.touches[0];tx0=t.clientX;ty0=t.clientY;tmoved=false},{passive:true});
+  var tmoved=false,tx0=0,ty0=0;window.__selTouch=false;document.addEventListener('touchstart',function(){window.__selTouch=true},{passive:true,capture:true});
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];tx0=t.clientX;ty0=t.clientY;tmoved=false;
+    var sel=e.target&&e.target.closest&&e.target.closest('select');if(sel&&!skip(sel)&&e.cancelable)e.preventDefault()},{passive:false,capture:true});
   document.addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs(t.clientX-tx0)>10||Math.abs(t.clientY-ty0)>10)tmoved=true},{passive:true});
-  document.addEventListener('touchend',function(e){var sel=e.target&&e.target.closest&&e.target.closest('select');if(!sel||skip(sel)||tmoved)return;if(e.cancelable){e.preventDefault();open(sel)}},{passive:false,capture:true});
+  document.addEventListener('touchend',function(e){var sel=e.target&&e.target.closest&&e.target.closest('select');if(!sel||skip(sel))return;if(e.cancelable)e.preventDefault();if(!tmoved){if(menu&&cur===sel)close();else open(sel)}},{passive:false,capture:true});
+  document.addEventListener('click',function(e){var sel=e.target&&e.target.closest&&e.target.closest('select');if(sel&&!skip(sel)){e.preventDefault();e.stopPropagation()}},true);
+  document.addEventListener('focusin',function(e){var sel=e.target;if(sel&&sel.tagName==='SELECT'&&!skip(sel)&&!menu&&window.__selTouch){try{sel.blur()}catch(x){}}},true);
   document.addEventListener('mousedown',function(e){var sel=e.target&&e.target.closest&&e.target.closest('select');
     if(sel&&!skip(sel)){e.preventDefault();if(menu&&cur===sel)close();else{try{sel.focus({preventScroll:true})}catch(x){}open(sel)}return}
     if(menu&&!(e.target.closest&&e.target.closest('.csel')))close()},true);
@@ -4015,8 +4028,9 @@ gRender();
 })();
 var THEME_K='bkc_theme',BIG_K='bkc_big';
 var curTh='auto',dqm=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
-function applyTheme(v){curTh=v;var r=document.documentElement,sk=(v==='blue'||v==='mint'||v==='peach');if(sk)r.setAttribute('data-skin',v);else r.removeAttribute('data-skin');if(sk)r.setAttribute('data-theme',(dqm&&dqm.matches)?'dark':'light');else if(v==='light'||v==='dark')r.setAttribute('data-theme',v);else r.removeAttribute('data-theme')}
-if(dqm){var dqf=function(){if(curTh==='blue'||curTh==='mint'||curTh==='peach')applyTheme(curTh)};if(dqm.addEventListener)dqm.addEventListener('change',dqf);else if(dqm.addListener)dqm.addListener(dqf)}
+var SKINS=['blue','mint','peach','lavender','pink','butter','stone'];
+function applyTheme(v){curTh=v;var r=document.documentElement,sk=SKINS.indexOf(v)>=0;if(sk)r.setAttribute('data-skin',v);else r.removeAttribute('data-skin');if(sk)r.setAttribute('data-theme',(dqm&&dqm.matches)?'dark':'light');else if(v==='light'||v==='dark')r.setAttribute('data-theme',v);else r.removeAttribute('data-theme')}
+if(dqm){var dqf=function(){if(SKINS.indexOf(curTh)>=0)applyTheme(curTh)};if(dqm.addEventListener)dqm.addEventListener('change',dqf);else if(dqm.addListener)dqm.addListener(dqf)}
 function applyBig(on){document.body.classList.toggle('big',!!on);try{fit()}catch(e){}}
 (function(){
   var t=ls.get(THEME_K,'blue'),b=ls.get(BIG_K,false);
@@ -4028,7 +4042,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v170';
+var APP_VER='v172';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
