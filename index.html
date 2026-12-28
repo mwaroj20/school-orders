@@ -910,7 +910,6 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .verline{display:flex;align-items:center;justify-content:space-between;gap:8px}.verline .btn{flex:none;padding:4px 12px}.verlab{min-width:0}
 .verlab{font-size:14px;color:var(--muted)}.verlab{white-space:nowrap}.verlab b{color:var(--ink);font-weight:600;margin-left:2px}
 .verbox .btn.small{min-height:38px;font-size:13.5px;font-weight:400}
-.verbox #verMsg{margin:0}.verbox #verMsg:empty{display:none}
 
 .expbanner{font-family:var(--ui);font-weight:400;position:fixed;padding-right:40px!important}
 .expbanner .ebx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:inherit;font:inherit;font-size:14px;cursor:pointer;display:grid;place-items:center}
@@ -944,6 +943,12 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 :root[data-skin="pink"][data-theme="dark"]{--bg:#25191d;--surface:#301f25;--field:#22171b;--ink:#f4e8ec;--muted:#b9a3ab;--line:#46313a;--accent:#f2a0bb;--accent-ink:#3a0f20;--soft:#4a2d38;--hi:#5c5120;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
 :root[data-skin="butter"][data-theme="dark"]{--bg:#221f14;--surface:#2c2819;--field:#1f1c12;--ink:#f3eed8;--muted:#b5ad8e;--line:#433d26;--accent:#e8c45a;--accent-ink:#2a2000;--soft:#433b1c;--hi:#6b5a1a;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
 :root[data-skin="stone"][data-theme="dark"]{--bg:#1b1c1e;--surface:#252628;--field:#1c1d1f;--ink:#ececee;--muted:#a4a5aa;--line:#37383c;--accent:#b9c2d3;--accent-ink:#151a24;--soft:#32353b;--hi:#5c5120;--danger:#e58b80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+
+#setMod .ssbody>.bkbox:first-child{margin-top:0}
+
+/* v175: ปุ่มเมนูหลักทรงเหลี่ยมมนเท่ากันทุกปุ่ม ทุกอุปกรณ์ */
+.mainnav button,.mainnav .btn,.bar .btn,.bgrp .btn,#moreBtn,#navIssue,#navReg,#navList,#printBtn,#setBtn{border-radius:12px!important}
+.tabs{border-radius:16px!important}.tabs button{border-radius:12px!important}
 </style>
 
 <div class="page" lang="th">
@@ -984,6 +989,8 @@ html.lock,html.lock body{overflow:hidden;height:100%}
           </div>
           <div class="msep"></div><div class="mh">เอกสารแนบ</div>
           <button type="button" id="mClearAtt" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg><span>เอาเอกสารแนบออกทั้งหมด</span></button>
+          <div class="msep"></div>
+          <button type="button" id="verChk" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>เวอร์ชัน <b id="verTx"></b> · ตรวจหาอัปเดต<small id="verMsg"></small></span></button>
         </div>
       </div>
       <input type="file" id="restoreFile" class="vh" accept=".json,application/json">
@@ -1257,19 +1264,17 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <label class="inline chk"><input type="checkbox" id="thaiNum"> ใช้เลขไทย (๐ ๑ ๒ ๓)</label>
         <p class="hint">มีผลกับเลขที่ วันที่ และตัวเลขในเนื้อความของคำสั่งทุกฉบับ ตั้งครั้งเดียวใช้ต่อเนื่อง</p>
       </section>
-      <section class="ss"><h4>การแสดงผลและข้อมูล</h4>
+      <section class="ss"><h4>การแสดงผล</h4>
         <div class="f"><label for="themeSel">ธีมสี</label>
           <select id="themeSel"><option value="auto">ตามเครื่อง (อัตโนมัติ)</option><option value="light">สว่าง</option><option value="dark">มืด</option><optgroup label="สมุดโน้ต (โทนสบายตา · ตามเครื่องสว่าง/มืด)"><option value="blue">สมุดโน้ต – ฟ้าน้ำนม</option><option value="mint">สมุดโน้ต – มิ้นต์สบายตา</option><option value="peach">สมุดโน้ต – พีชอุ่น</option><option value="lavender">สมุดโน้ต – ลาเวนเดอร์</option><option value="pink">สมุดโน้ต – ชมพูอ่อน</option><option value="butter">สมุดโน้ต – เหลืองครีม</option><option value="stone">สมุดโน้ต – เทาหินอุ่น</option></optgroup></select></div>
         <label class="inline chk"><input type="checkbox" id="bigText"> ตัวอักษรและปุ่มใหญ่ขึ้น (อ่านง่ายสำหรับผู้ใหญ่)</label>
+      </section>
+      <section class="ss"><h4>สำรองข้อมูล</h4>
         <div class="bkbox">
           <div class="bkhead">สำรองข้อมูล</div>
           <p class="hint">เก็บฉบับร่าง รายชื่อ ทะเบียนคำสั่ง ลายเซ็น และการตั้งค่าเป็นไฟล์ ใช้ย้ายเครื่องหรือกันข้อมูลหาย</p>
           <div class="bkbtns"><button type="button" class="btn" id="mBackup">สำรองข้อมูล</button><button type="button" class="btn" id="mRestore">นำเข้าข้อมูล</button></div>
           <p class="hint bklast" id="lastBk">ยังไม่เคยสำรองข้อมูลในเครื่องนี้</p>
-        </div>
-        <div class="bkbox verbox" id="verRow">
-          <div class="verline"><span class="verlab">เวอร์ชัน <b id="verTx"></b></span><button type="button" class="btn small" id="verChk">ตรวจหาเวอร์ชันใหม่</button></div>
-          <span class="hint" id="verMsg"></span>
         </div>
       </section>
       <section class="ss" id="gSec"><h4>ทะเบียนคำสั่ง (Google Sheets)</h4>
@@ -1477,7 +1482,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <li><b>ผู้ลงนาม</b> ชื่อ-ตำแหน่ง และส่วนลงชื่อท้ายคำสั่ง 4 แบบ: ใช้ลายเซ็นประจำ (ตั้ง/เปลี่ยนลายเซ็นได้ในหัวข้อย่อยที่อยู่ถัดลงมา) / ใช้รูปลายเซ็นอื่น / เว้นว่างไว้เซ็นด้วยปากกา / ไม่แสดงส่วนลงชื่อ</li>
         <li><b>จัดการรายชื่อบุคลากร</b> เพิ่ม แก้ไข เรียงลำดับ ลบ ใช้เป็นรายชื่อเริ่มต้นของคำสั่งใหม่</li>
         <li><b>รูปแบบคำสั่ง</b> เลือกใช้เลขไทย · <b>การแสดงผล</b> ธีมสี (สว่าง/มืด หรือโทน "สมุดโน้ต" 7 สี: ฟ้าน้ำนม มิ้นต์ พีช ลาเวนเดอร์ ชมพูอ่อน เหลืองครีม เทาหินอุ่น) และตัวอักษรใหญ่ขึ้น (ธีมสมุดโน้ตจะเปลี่ยนเป็นโทนมืดเองเมื่อเครื่องตั้งเป็นโหมดมืด)</li>
-        <li>หน้าตั้งค่าแบ่งเป็น 6 หมวด <b>แตะชื่อหมวดเพื่อเปิด/ปิด</b> ข้างชื่อหมวดมีคำอธิบายสั้นๆ ของค่าปัจจุบัน เช่น ชื่อโรงเรียน จำนวนบุคลากร เลขไทย/อารบิก ธีมที่ใช้ และสถานะการเชื่อมต่อ เห็นได้แม้พับหมวดอยู่ ครั้งแรกที่เปิดจะเห็นเฉพาะหมวด “หน่วยงาน” หลังจากนั้นโปรแกรมจำหมวดที่ท่านเปิดไว้ล่าสุดในเครื่องนั้น หมวดสำรองข้อมูลและตรวจเวอร์ชันอยู่ใน “การแสดงผลและข้อมูล”</li>
+        <li>หน้าตั้งค่าแบ่งเป็น 7 หมวด <b>แตะชื่อหมวดเพื่อเปิด/ปิด</b> ข้างชื่อหมวดมีคำอธิบายสั้นๆ ของค่าปัจจุบัน เช่น ชื่อโรงเรียน จำนวนบุคลากร เลขไทย/อารบิก ธีมที่ใช้ และสถานะการเชื่อมต่อ เห็นได้แม้พับหมวดอยู่ ครั้งแรกที่เปิดจะเห็นเฉพาะหมวด “หน่วยงาน” หลังจากนั้นโปรแกรมจำหมวดที่ท่านเปิดไว้ล่าสุดในเครื่องนั้น หมวด “การแสดงผล” มีธีมสีและตัวอักษรใหญ่ ส่วนสำรองข้อมูลและนำเข้าข้อมูลอยู่ในหมวด “สำรองข้อมูล” ส่วนตรวจหาเวอร์ชันใหม่ให้กดปุ่ม “เพิ่มเติม” แล้วเลือก “เวอร์ชัน … · ตรวจหาอัปเดต” ที่ท้ายเมนู</li>
         <li><b>เมนูตัวเลือก</b> เมื่อแตะช่องเลือก (เช่น เพิ่มรายชื่อ ธีมสี ปี พ.ศ. ในทะเบียน) จะมีเมนูของโปรแกรมขึ้นมา แตะรายการที่ต้องการ รายการที่เลือกอยู่มีเครื่องหมาย ✓ แตะที่อื่นหรือเลื่อนหน้าเพื่อปิดเมนู</li>
         <li><b>แถบเหลือง “โหมดทดลองในอาร์ติแฟกต์”</b> ขึ้นเฉพาะตอนดูตัวอย่างในแอป Claude ไม่ขึ้นในเว็บจริง กดปุ่ม ✕ ที่มุมแถบเพื่อปิดได้ (จะปิดจนกว่าจะปิดแท็บแล้วเปิดใหม่)</li>
         <li><b>สำรองข้อมูล</b> (ปุ่มสร้างไฟล์สำรอง) ควรทำเป็นระยะ ใช้ย้ายเครื่องหรือกู้ข้อมูล และ <b>นำเข้าข้อมูล</b> เพื่อกลับคืน ระบบจะเตือนเมื่อไม่ได้สำรองเกิน 30 วัน</li>
@@ -4042,10 +4047,10 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v172';
+var APP_VER='v175';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
-  var msg=$('verMsg');function say(t){if(manual&&msg)msg.textContent=t}
+  var msg=$('verMsg');function say(t){if(manual&&msg){msg.textContent=t;try{toast(t)}catch(e){}}}
   if(!STANDALONE||location.protocol==='file:'){say('ตรวจได้เฉพาะเมื่อเปิดจากเว็บโรงเรียน');return}
   if(navigator.onLine===false){say('ไม่ได้ต่ออินเทอร์เน็ต');return}
   say('กำลังตรวจ…');
@@ -4071,7 +4076,7 @@ $('bkRemGo').addEventListener('click',function(){$('mBackup').click()});
 $('bkRemLater').addEventListener('click',function(){lsRaw('bkc_bk_snooze',Date.now()+7*86400000);$('bkRemind').hidden=true});
 showLastBk();
 (function(){var m=document.getElementById('setMod');if(!m)return;
-  var SO_K='bkc_setopen',so=null;try{var rw=localStorage.getItem(SO_K);if(rw!==null){so=JSON.parse(rw);if(!Array.isArray(so))so=null}}catch(e){so=null}
+  var SO_K='bkc_setopen2',so=null;try{var rw=localStorage.getItem(SO_K);if(rw!==null){so=JSON.parse(rw);if(!Array.isArray(so))so=null}else{var ow=localStorage.getItem('bkc_setopen');if(ow!==null){var oa=JSON.parse(ow);if(Array.isArray(oa)){so=[];oa.forEach(function(x){if(x<4)so.push(x);else if(x===4){so.push(4);so.push(5)}else so.push(x+1)})}}}}catch(e){so=null}
   var secs=m.querySelectorAll('section.ss');
   function saveOpen(){var a=[];secs.forEach(function(x,j){if(x.classList.contains('open'))a.push(j)});try{localStorage.setItem(SO_K,JSON.stringify(a))}catch(e){}}
   secs.forEach(function(sec,i){var h=sec.querySelector(':scope>h4');if(!h)return;
@@ -4092,8 +4097,8 @@ function ssSum(){var m=$('setMod');if(!m)return;var hs=m.querySelectorAll('secti
     put(2,(P?P.length:0)+' คน');
     put(3,S.thaiNum?'เลขไทย':'เลขอารบิก');
     var ts=$('themeSel'),tl=ts.options[ts.selectedIndex]?ts.options[ts.selectedIndex].textContent.replace('สมุดโน้ต – ','สมุดโน้ต '):'';
-    put(4,tl+($('bigText').checked?' · ตัวใหญ่':''));
-    var g=gCfg();put(5,g?(g.sim?'จำลอง':'ต่อแล้ว ✓'):'ยังไม่ต่อ');
+    put(4,tl+($('bigText').checked?' · ตัวใหญ่':''));put(5,'สำรอง/นำเข้าเป็นไฟล์');
+    var g=gCfg();put(6,g?(g.sim?'จำลอง':'ต่อแล้ว ✓'):'ยังไม่ต่อ');
   }catch(e){}
 }
 (function(){var m=$('setMod');if(!m)return;['input','change','click'].forEach(function(ev){m.addEventListener(ev,function(){setTimeout(ssSum,0)})})})();
