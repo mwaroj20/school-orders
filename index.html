@@ -957,6 +957,33 @@ html.lock,html.lock body{overflow:hidden;height:100%}
   .top .tagline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .top .mainnav,.top .mainnav .bgrp{gap:6px}
 }
+
+/* v177: ช่องกรอกตั้งแต่ "เรื่อง" ลงมาใช้ TH Sarabun PSK 16pt ตัวธรรมดา + หุบ/ขยายได้ */
+#subject,#reason,#authority,#lead,#duties{font-family:var(--doc);font-size:21.33px;font-weight:400;line-height:1.3;color:var(--ink)}
+#subject{padding:8px 12px}
+.cfold{cursor:pointer;user-select:none;-webkit-user-select:none}
+.fchev{flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px auto;transition:transform .15s}
+.card-h.cfold .fchev{margin-left:auto}
+.card.shut>.card-h .fchev,.ffold.shut>.flab .fchev{transform:rotate(-45deg);margin-bottom:0}
+.card.shut>*:not(.card-h){display:none!important}
+.card.shut{padding-bottom:14px}.card.shut>.card-h{margin-bottom:0}
+.flab{display:flex!important;align-items:baseline;gap:8px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.flab{justify-content:space-between}
+.flab::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px 8px;transition:transform .15s}
+.ffold.shut>.flab::after{transform:rotate(-45deg);margin-bottom:0}
+.fsum{display:none;margin:-2px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:400;color:var(--muted)}
+.ffold.shut>.fsum:not(:empty){display:block}
+.ffold.shut>*:not(label):not(.fsum){display:none!important}
+
+/* v178: tablet 600-899px — main menu in ONE row */
+@media (min-width:600px) and (max-width:899px){
+ .mainnav{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px}
+ .mainnav .bgrp{display:contents!important}
+ .mainnav .menuwrap{min-width:0}
+ .mainnav button,.mainnav .btn{font-size:13px!important;padding:6px 3px!important;white-space:nowrap;gap:4px;min-width:0;width:100%;min-height:42px}
+ .mainnav .btn svg.ic,.mainnav button>svg.ic{width:15px;height:15px;flex:none}
+ .mainnav .menu button{white-space:normal;font-size:15px!important;padding:8px 12px!important}
+}
 </style>
 
 <div class="page" lang="th">
@@ -4055,7 +4082,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v176';
+var APP_VER='v178';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg){msg.textContent=t;try{toast(t)}catch(e){}}}
@@ -4083,6 +4110,21 @@ setInterval(updAuto,1800000);
 $('bkRemGo').addEventListener('click',function(){$('mBackup').click()});
 $('bkRemLater').addEventListener('click',function(){lsRaw('bkc_bk_snooze',Date.now()+7*86400000);$('bkRemind').hidden=true});
 showLastBk();
+/* หุบ/ขยายการ์ดและช่องกรอก (เรื่อง ลงมา) */
+(function(){
+  function sum(f){var el=f.querySelector('input[type=text],textarea');var v=el?(el.value||'').replace(/\s+/g,' ').trim():'';return v.length>46?v.slice(0,46)+'…':v}
+  function mkChev(){var c=document.createElement('span');c.className='fchev';c.setAttribute('aria-hidden','true');return c}
+  document.querySelectorAll('.card>.card-h').forEach(function(h){var card=h.parentNode;h.classList.add('cfold');h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','true');h.appendChild(mkChev());
+    function tg(){var sh=card.classList.toggle('shut');h.setAttribute('aria-expanded',sh?'false':'true');if(window.__lay)window.__lay()}
+    h.addEventListener('click',function(e){if(e.target.closest('button,a,input'))return;tg()});
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+  ['subject','reason','authority','lead','duties'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var f=el.closest('.f');if(!f)return;var lb=f.querySelector('label');if(!lb)return;
+    f.classList.add('ffold');lb.classList.add('flab');lb.removeAttribute('for');lb.setAttribute('role','button');lb.tabIndex=0;lb.setAttribute('aria-expanded','true');
+    var sp=document.createElement('div');sp.className='fsum';lb.insertAdjacentElement('afterend',sp);
+    function tg(){var sh=f.classList.toggle('shut');lb.setAttribute('aria-expanded',sh?'false':'true');sp.textContent=sh?sum(f):'';if(!sh){try{el.focus({preventScroll:true})}catch(x){}}}
+    lb.addEventListener('click',function(e){e.preventDefault();tg()});
+    lb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+})();
 (function(){var m=document.getElementById('setMod');if(!m)return;
   var SO_K='bkc_setopen2',so=null;try{var rw=localStorage.getItem(SO_K);if(rw!==null){so=JSON.parse(rw);if(!Array.isArray(so))so=null}else{var ow=localStorage.getItem('bkc_setopen');if(ow!==null){var oa=JSON.parse(ow);if(Array.isArray(oa)){so=[];oa.forEach(function(x){if(x<4)so.push(x);else if(x===4){so.push(4);so.push(5)}else so.push(x+1)})}}}}catch(e){so=null}
   var secs=m.querySelectorAll('section.ss');
@@ -4767,13 +4809,14 @@ loadFonts();
   setTimeout(lay,0);setTimeout(lay,500);
 })();
 (function(){
-  var mq=window.matchMedia('(min-width:900px)'),nav=document.querySelector('.mainnav'),bar=document.querySelector('.bar'),g=bar&&bar.querySelector('.bgrp');
+  var mq=window.matchMedia('(min-width:900px)'),mq6=window.matchMedia('(min-width:600px)'),nav=document.querySelector('.mainnav'),bar=document.querySelector('.bar'),g=bar&&bar.querySelector('.bgrp');
   var hdr=document.querySelector('.top'),hb=document.getElementById('helpBtn'),iv=document.getElementById('issueView');
   function place(){if(!g||!nav)return;
-    if(mq.matches){nav.appendChild(g);bar.classList.add('empty');if(hdr&&hb&&nav.parentNode!==hdr)hdr.insertBefore(nav,hb)}
-    else{bar.appendChild(g);bar.classList.remove('empty');if(hdr&&nav.parentNode===hdr&&iv)iv.parentNode.insertBefore(nav,iv)}
+    if(mq6.matches){nav.appendChild(g);bar.classList.add('empty')}else{bar.appendChild(g);bar.classList.remove('empty')}
+    if(mq.matches){if(hdr&&hb&&nav.parentNode!==hdr)hdr.insertBefore(nav,hb)}
+    else{if(hdr&&nav.parentNode===hdr&&iv)iv.parentNode.insertBefore(nav,iv)}
     try{fit()}catch(e){}}
-  if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
+  if(mq.addEventListener){mq.addEventListener('change',place);mq6.addEventListener('change',place)}else if(mq.addListener){mq.addListener(place);mq6.addListener(place)}
   place();
 })();
 (function(){
