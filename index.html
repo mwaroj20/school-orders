@@ -1000,6 +1000,18 @@ html.lock,html.lock body{overflow:hidden;height:100%}
   .top .mainnav .ic{display:none}
   .top .helpbtn{padding-left:10px;padding-right:10px}
 }
+
+/* v180: กล่องคอลเล็กชั่น */
+#colBox{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
+#colBox .colhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:15px}
+#colBox .colhd b{font-weight:600;color:var(--accent)}
+#colBox .colhd small{font-size:12px;white-space:nowrap}
+#colBox .colsub{margin:2px 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
+#colBox .colchips{margin:0 0 10px}
+#colBox .send-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#colBox .send-row input{min-height:42px;background:var(--surface)}
+#colBox .send-row .btn{min-height:42px;padding:0 16px;white-space:nowrap;font-weight:500}
+@media (max-width:480px){#colBox .send-row{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div class="page" lang="th">
@@ -1074,10 +1086,10 @@ html.lock,html.lock body{overflow:hidden;height:100%}
           <select id="tpl" hidden aria-hidden="true" tabindex="-1"><option value="committee">แต่งตั้งคณะกรรมการ</option><option value="project">แต่งตั้งคณะกรรมการดำเนินงานโครงการ/กิจกรรม</option><option value="actionplan">แต่งตั้งคณะกรรมการจัดทำแผนปฏิบัติการประจำปี</option><option value="party4">แต่งตั้งคณะกรรมการภาคี 4 ฝ่าย</option><option value="curric">แต่งตั้งคณะกรรมการพัฒนาหลักสูตรสถานศึกษา</option><option value="qa">แต่งตั้งคณะกรรมการประกันคุณภาพภายใน</option><option value="sar">แต่งตั้งคณะกรรมการจัดทำรายงานการประเมินตนเองของสถานศึกษา (SAR)</option><option value="sdc">แต่งตั้งคณะกรรมการระบบดูแลช่วยเหลือนักเรียน</option><option value="safety">แต่งตั้งคณะกรรมการสถานศึกษาปลอดภัย</option><option value="sports">แต่งตั้งคณะกรรมการจัดการแข่งขันกีฬา</option><option value="lunch">แต่งตั้งคณะกรรมการโครงการอาหารกลางวัน</option><option value="freefund">แต่งตั้งคณะกรรมการดำเนินงานโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษาตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน (เรียนฟรี 15 ปี)</option><option value="spec">แต่งตั้งคณะกรรมการกำหนดคุณลักษณะเฉพาะและราคากลาง</option><option value="inspect">แต่งตั้งคณะกรรมการตรวจรับพัสดุ</option><option value="supply">แต่งตั้งเจ้าหน้าที่พัสดุ</option><option value="audit">แต่งตั้งคณะกรรมการตรวจสอบพัสดุประจำปี</option><option value="finance">แต่งตั้งเจ้าหน้าที่การเงินและบัญชี</option><option value="duty">มอบหมายหน้าที่ครูและบุคลากร</option><option value="dayduty">แต่งตั้งครูเวรประจำวัน</option><option value="homeroom">แต่งตั้งครูประจำชั้น</option><option value="stucouncil">แต่งตั้งครูที่ปรึกษาสภานักเรียน</option><option value="janitor">มอบหมายหน้าที่นักการภารโรง</option><option value="acting">มอบหมายปฏิบัติหน้าที่แทนผู้อำนวยการ</option><option value="travel">ให้ไปราชการ</option><option value="other">อื่น ๆ (เขียนเอง)</option><option value="ann_general">ประกาศทั่วไป (เขียนเอง)</option><option value="ann_close">หยุดทำการ/ปิดโรงเรียน</option><option value="ann_enroll">รับสมัครนักเรียน</option><option value="ann_result">ผลการคัดเลือก/รายชื่อ</option><option value="ann_winner">ผู้ชนะการเสนอราคา</option><option value="ann_rule">ข้อปฏิบัติของโรงเรียน</option><option value="ann_meet">นัดประชุมผู้ปกครอง</option></select>
         </div>
         <div class="f cols" id="colBox">
-          <label>คอลเล็กชั่นของฉัน — ต้นแบบคำสั่งที่ใช้บ่อย <small class="muted" id="colHint"></small></label>
-          <p class="hint" style="margin:0 0 6px">กดชื่อเพื่อเริ่มคำสั่งใหม่จากต้นแบบ (เลขที่และวันที่เริ่มใหม่ให้) ใช้ซ้ำได้ไม่จำกัด ต่างจาก “ฉบับร่าง” ที่เก็บไว้แก้ไขฉบับเดิม</p>
+          <div class="colhd"><b>คอลเล็กชั่นของฉัน</b><small class="muted" id="colHint"></small></div>
+          <p class="colsub">ต้นแบบคำสั่งที่ใช้บ่อย กดชื่อเพื่อเริ่มคำสั่งใหม่ (เลขที่และวันที่ใหม่ให้อัตโนมัติ)</p>
           <div class="colchips" id="colList"></div>
-          <div class="send-row"><input type="text" id="colName" maxlength="60" autocomplete="off" placeholder="ตั้งชื่อ เช่น แต่งตั้งครูเวรประจำวัน" aria-label="ชื่อคอลเล็กชั่น"><button type="button" class="btn" id="colSave">บันทึกคำสั่งนี้เป็นคอลเล็กชั่น</button></div>
+          <div class="send-row"><input type="text" id="colName" maxlength="60" autocomplete="off" placeholder="ตั้งชื่อ เช่น แต่งตั้งครูเวรประจำวัน" aria-label="ชื่อคอลเล็กชั่น"><button type="button" class="btn" id="colSave">＋ บันทึกเป็นคอลเล็กชั่น</button></div>
         </div>
         <div class="f"><label for="subject">เรื่อง</label><input type="text" id="subject"></div>
         <div class="f"><label for="reason">เหตุผล / ความเป็นมา</label><textarea id="reason" rows="3"></textarea></div>
@@ -4098,7 +4110,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v179';
+var APP_VER='v180';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg){msg.textContent=t;try{toast(t)}catch(e){}}}
@@ -4729,7 +4741,7 @@ function colsLoad(){
 }
 function renderCols(){
   var box=$('colList');if(!box)return;box.replaceChildren();
-  $('colHint').textContent=cols.length?'(กดชื่อเพื่อใช้เป็นคำสั่งใหม่)':'(ยังไม่มี — กรอกคำสั่งที่ใช้บ่อยแล้วกดบันทึกด้านล่าง)';
+  $('colHint').textContent=cols.length?cols.length+' รายการ':'ยังไม่มี';
   cols.slice().sort(function(a,b){return (b.t||0)-(a.t||0)}).forEach(function(c){
     var w=el('span','colchip'),go=el('button','colgo',c.name||'(ไม่มีชื่อ)'),x=el('button','colx',colAsk[c.id]?'ลบ?':'✕');
     go.type='button';x.type='button';x.setAttribute('aria-label','ลบคอลเล็กชั่น '+(c.name||''));
