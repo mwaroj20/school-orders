@@ -1025,6 +1025,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .bar.empty{display:none!important}
 @media (max-width:599px){.mainnav #regBtn{font-weight:500!important;font-size:11.5px!important;padding:6px 0!important}}
 @media (max-width:380px){.mainnav #regBtn{font-size:10px!important;letter-spacing:-.3px}}
+#regCount:not(:empty)::before{content:'('}#regCount:not(:empty)::after{content:')'}
 /* v182: มือถือ — เมนูหลักแถวเดียว ไอคอนอยู่บน ข้อความอยู่ล่าง */
 .mainnav .sm{display:none}
 @media (max-width:599px){
@@ -1036,7 +1037,10 @@ html.lock,html.lock body{overflow:hidden;height:100%}
  .mainnav .lg{display:none}.mainnav .sm{display:inline}
  .mainnav .dots{font-size:22px;line-height:18px;height:22px;letter-spacing:1px;font-weight:700}
  .mainnav .cv{display:none}
- .mainnav #regCount{display:none}
+ #navReg{position:relative}
+ .mainnav #regCount{position:absolute;top:2px;left:calc(50% + 10px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
+ .mainnav #regCount:empty{display:none}
+ .mainnav #regCount::before,.mainnav #regCount::after{content:none!important}
  .mainnav .menu button{flex-direction:row!important;height:auto;min-height:48px!important;font-size:15px!important;white-space:normal;text-align:left;padding:8px 12px!important;gap:10px!important}
  .mainnav .menu button svg.ic{width:18px!important;height:18px!important}
 }
@@ -4039,7 +4043,7 @@ function rList(cb){
     if(k0!==regKind)return;
     regRemoteMsg='⚠ '+e.message+(regList.length?' (แสดงข้อมูลที่เก็บไว้ล่าสุด)':'');regState=regList.length?'ok':'error';
   }).then(function(){
-    $('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';
+    $('regCount').textContent=regList.length?(regList.length>99?toThai(99)+'+':toThai(regList.length)):'';
     try{if(S.noAuto&&!S.regId&&!S.savedId&&document.activeElement!==$('no')){var o0=S.no;autoNo();if(S.no!==o0){$('no').value=S.no;renderSheet();persist()}}noUi()}catch(e){}
     renderReg();colsLoad();if(cb)cb();
   });
@@ -4148,7 +4152,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v183';
+var APP_VER='v184';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg){msg.textContent=t;try{toast(t)}catch(e){}}}
@@ -4561,7 +4565,7 @@ function loadFonts(){
 var dbh=null,regState='loading',regTimer=null;
 var regKind='order',dbAll=[],gVerOk;
 var rcKey=function(k){return 'bkc_reg_cache'+((k||regKind)==='ann'?'_ann':'')};
-function deriveReg(){regList=dbAll.filter(function(o){return (o.kind||'order')===regKind});$('regCount').textContent=regList.length?'('+toThai(regList.length)+')':''}
+function deriveReg(){regList=dbAll.filter(function(o){return (o.kind||'order')===regKind});$('regCount').textContent=regList.length?(regList.length>99?toThai(99)+'+':toThai(regList.length)):''}
 function regLabels(){var a=regKind==='ann';
   $('regTitle').textContent=a?'ทะเบียนประกาศ':'ทะเบียนคำสั่ง';$('thNo').textContent=a?'ลำดับที่':'เลขที่คำสั่ง';$('thDate').textContent=a?'ประกาศ ณ วันที่':'สั่ง ณ วันที่';
   $('regTabO').classList.toggle('on',!a);$('regTabA').classList.toggle('on',a);$('regTabO').setAttribute('aria-selected',String(!a));$('regTabA').setAttribute('aria-selected',String(a));
@@ -4569,7 +4573,7 @@ function regLabels(){var a=regKind==='ann';
 function setKind(k){
   if(k===regKind)return;
   regKind=k;
-  if(isRemote()){regList=ls.get(rcKey(),[])||[];regState=regList.length?'ok':'loading';$('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';rList(function(){try{renderReg()}catch(e){}})}
+  if(isRemote()){regList=ls.get(rcKey(),[])||[];regState=regList.length?'ok':'loading';$('regCount').textContent=regList.length?(regList.length>99?toThai(99)+'+':toThai(regList.length)):'';rList(function(){try{renderReg()}catch(e){}})}
   else deriveReg();
   try{regLabels();renderReg()}catch(e){}
 }
@@ -4718,7 +4722,7 @@ function delReg(o){
   dbh.doc('orders/'+o.id).delete().then(function(){
     delete delAsk[o.id];
     regList=regList.filter(function(r){return r.id!==o.id});
-    $('regCount').textContent=regList.length?'('+toThai(regList.length)+')':'';
+    $('regCount').textContent=regList.length?(regList.length>99?toThai(99)+'+':toThai(regList.length)):'';
     renderReg();
     if(S.regId===o.id){S.regId=null}
     if(S.noAuto){autoNo();$('no').value=S.no}
