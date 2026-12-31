@@ -1012,6 +1012,13 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 #colBox .send-row input{min-height:42px;background:var(--surface)}
 #colBox .send-row .btn{min-height:42px;padding:0 16px;white-space:nowrap;font-weight:500}
 @media (max-width:480px){#colBox .send-row{grid-template-columns:minmax(0,1fr)}}
+
+/* v181: วันที่ทั้ง 3 ช่องอยู่บรรทัดเดียวกัน (iPad แนวตั้ง 600-899px) */
+@media (min-width:600px) and (max-width:899px){
+  .row.dates{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+  .row.dates .dpbtn{padding-left:10px;padding-right:10px;gap:6px;font-size:15px}
+  .row.dates .dpv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+}
 </style>
 
 <div class="page" lang="th">
@@ -1128,8 +1135,8 @@ html.lock,html.lock body{overflow:hidden;height:100%}
         <div class="row dates">
           <div class="f"><label id="effFromLb">มีผลตั้งแต่วันที่</label><input type="hidden" id="effFrom"><button type="button" class="dpbtn" data-dp="effFrom" data-opt="0" aria-labelledby="effFromLb"><span class="dpv"></span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button></div>
           <div class="f"><label id="effToLb">ถึงวันที่ (ถ้ามี)</label><input type="hidden" id="effTo"><button type="button" class="dpbtn" data-dp="effTo" data-opt="1" aria-labelledby="effToLb"><span class="dpv"></span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button></div>
+        <div class="f"><label id="orderDateLb">สั่ง ณ วันที่</label><input type="hidden" id="orderDate"><button type="button" class="dpbtn" data-dp="orderDate" data-opt="0" aria-labelledby="orderDateLb"><span class="dpv"></span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button></div>
         </div>
-        <div class="f" style="margin-top:16px"><label id="orderDateLb">สั่ง ณ วันที่</label><input type="hidden" id="orderDate"><button type="button" class="dpbtn" data-dp="orderDate" data-opt="0" aria-labelledby="orderDateLb"><span class="dpv"></span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button></div>
       </div>
 
       <div class="card">
@@ -4110,7 +4117,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v180';
+var APP_VER='v181';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg){msg.textContent=t;try{toast(t)}catch(e){}}}
