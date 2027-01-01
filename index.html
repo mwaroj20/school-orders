@@ -1052,6 +1052,49 @@ html.lock,html.lock body{overflow:hidden;height:100%}
  .menu .mhelp{display:flex!important}.menu .mhelpsep{display:block!important}
  .mainnav{margin-top:calc(8px + env(safe-area-inset-top,0px))}
 }
+
+/* v185: ตารางทะเบียน — ไม่มีแถบเลื่อนสีเทา; ปุ่มยืนยันลบติดขอบขวา ไม่ต้องเลื่อนตาราง */
+.tblwrap{scrollbar-width:none;-ms-overflow-style:none}
+.tblwrap::-webkit-scrollbar{display:none;width:0;height:0}
+.regtbl td.acts.confirm{position:sticky;right:0;background:var(--surface);box-shadow:-8px 0 10px -8px rgba(20,30,45,.25);z-index:1}
+/* v185: iPad (จอสัมผัส) — ซ่อนชื่อโปรแกรม ย้ายคู่มือไปไว้ในเพิ่มเติม */
+@media (pointer:coarse) and (min-width:600px){
+ .menu .mhelp{display:flex!important}.menu .mhelpsep{display:block!important}
+}
+@media (pointer:coarse) and (min-width:600px) and (max-width:899px){
+ header.top{display:none!important}
+ .mainnav{margin-top:calc(8px + env(safe-area-inset-top,0px))}
+}
+@media (pointer:coarse) and (min-width:900px) and (max-width:1279px){
+ .top .brand,.top #helpBtn{display:none!important}
+ .top{grid-template-columns:minmax(0,1fr)!important;padding-top:8px!important;padding-bottom:8px!important}
+ .top .mainnav{justify-self:stretch}
+ .top .mainnav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .top .mainnav .bgrp{display:contents!important}
+ .top .mainnav button,.top .mainnav .bgrp .btn{width:100%;padding:0 6px!important;font-size:14px!important;min-height:42px}
+}
+
+/* v186: เตือนวันที่ */
+.dwarn{margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+.dwarn .dwrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4}
+.dwarn .dwrow span{flex:1 1 200px;min-width:0}
+.dwarn .btn.small{min-height:36px;padding:0 14px}
+
+/* v187: iPad — เมนูหลัก: แชร์แทนตั้งค่า, ตั้งค่า/คู่มืออยู่ใน เพิ่มเติม */
+#shareBtn,.menu .mset{display:none!important}
+@media (pointer:coarse) and (min-width:600px){
+ #shareBtn{display:inline-flex!important}
+ #setBtn{display:none!important}
+ .menu .mset{display:flex!important}
+ .mainnav button,.mainnav .btn{min-height:46px!important;font-size:15px!important;gap:8px!important;font-weight:500}
+ .mainnav .btn svg.ic{width:19px;height:19px}
+ #shareMenu .mi{min-height:46px}
+ #tgShare,#subShare{display:none!important}
+}
+@media (pointer:coarse) and (min-width:600px) and (max-width:899px){
+ .mainnav{gap:7px!important}
+ .mainnav .btn,.mainnav button{font-size:14px!important;padding:6px 4px!important}
+}
 </style>
 
 <div class="page" lang="th">
@@ -1073,10 +1116,12 @@ html.lock,html.lock body{overflow:hidden;height:100%}
     <div class="bgrp" role="group">
       <button type="button" class="btn primary" id="printBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>พิมพ์</button>
       <button type="button" class="btn" id="setBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>ตั้งค่า</button>
+      <button type="button" class="btn" id="shareBtn" aria-haspopup="true" aria-expanded="false"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg> แชร์</button>
       <div class="menuwrap">
         <button type="button" class="btn" id="moreBtn" aria-haspopup="true" aria-expanded="false"><span class="dots">···</span> เพิ่มเติม <span class="cv">▾</span></button>
         <div class="menu" id="moreMenu" hidden>
           <button type="button" id="helpMi" class="mi mhelp"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span>คู่มือการใช้งาน</span></button>
+          <button type="button" id="setMi" class="mi mset"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>ตั้งค่า</span></button>
           <div class="msep mhelpsep"></div>
           <button type="button" id="colBtn" class="mi"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>ฉบับร่าง<b id="colCount"></b><small>เก็บงานไว้แก้ต่อ / เปิดฉบับร่างที่เก็บไว้</small></span></button>
                     <div class="msep"></div><div class="mh">ส่งออกและแชร์</div>
@@ -1172,6 +1217,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
           <div class="f"><label id="effToLb">ถึงวันที่ (ถ้ามี)</label><input type="hidden" id="effTo"><button type="button" class="dpbtn" data-dp="effTo" data-opt="1" aria-labelledby="effToLb"><span class="dpv"></span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button></div>
         <div class="f"><label id="orderDateLb">สั่ง ณ วันที่</label><input type="hidden" id="orderDate"><button type="button" class="dpbtn" data-dp="orderDate" data-opt="0" aria-labelledby="orderDateLb"><span class="dpv"></span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button></div>
         </div>
+        <div id="dateWarn" class="dwarn" hidden></div>
       </div>
 
       <div class="card">
@@ -3144,13 +3190,35 @@ function docUi(){
   T('orderDateLb','สั่ง ณ วันที่','ประกาศ ณ วันที่');T('leadLb','ข้อความนำรายชื่อ','ข้อความปิดท้าย (เช่น จึงประกาศให้ทราบโดยทั่วกัน)');T('dutLb','หน้าที่ / รายละเอียดเพิ่มเติม','รายละเอียดของประกาศ (พิมพ์ทีละบรรทัด)');
   setKind(a?'ann':'order');
 }
+var dwOk='';
+function todayIso(){var n=new Date();return n.getFullYear()+'-'+pad2(n.getMonth()+1)+'-'+pad2(n.getDate())}
+function dateChk(){
+  var w=$('dateWarn');if(!w)return;
+  w.textContent='';var msgs=[],td=todayIso(),od=S.orderDate||'';
+  if(od&&od<td&&!S.regId&&dwOk!==od)msgs.push(['วันที่สั่งคือ '+dpText(od)+' ไม่ใช่วันนี้','ใช้วันนี้','today']);
+  var oy=yearOfOrder(od),cy=toAr(S.year||'');
+  if(od&&oy&&cy&&oy!==cy)msgs.push(['วันที่สั่งเป็นปี '+toThai(oy)+' แต่เลขที่คำสั่งเป็นปี '+toThai(cy),(S.regId||S.savedId)?'':'ปรับให้ตรงกัน','year']);
+  msgs.forEach(function(m){
+    var d=document.createElement('div');d.className='dwrow';
+    var t=document.createElement('span');t.textContent='⚠ '+m[0];d.append(t);
+    if(m[1]){var b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=m[1];b.addEventListener('click',function(){dateFix(m[2])});d.append(b)}
+    if(m[2]==='today'){var c=document.createElement('button');c.type='button';c.className='btn small ghost';c.textContent='ใช้ตามนี้';c.addEventListener('click',function(){dwOk=S.orderDate;dateChk()});d.append(c)}
+    w.append(d)});
+  w.hidden=!msgs.length;
+}
+function dateFix(kind){
+  function setF(k,v){$(k).value=v;$(k).dispatchEvent(new Event('input',{bubbles:true}))}
+  if(kind==='today'){var old=S.orderDate,td=todayIso();if(S.effFrom===old)setF('effFrom',td);setF('orderDate',td);dwOk=''}
+  else if(!S.regId&&!S.savedId){S.yearAuto=true;S.noAuto=true;autoNo();$('year').value=S.year;$('no').value=S.no;noUi();renderSheet();persist()}
+  dpShow();dateChk();toast('ปรับวันที่แล้ว')
+}
 function syncForm(){
   docUi();
   autoNo();
   FIELDS.forEach(function(k){$(k).value=S[k]||''});dpShow();noUi();
   $('thaiNum').checked=!!S.thaiNum;
   $('tpl').value=S.tpl;tplChips();
-  renderLists();renderSheet();
+  renderLists();renderSheet();dateChk();
 }
 FIELDS.forEach(function(k){
   $(k).addEventListener('input',function(){
@@ -3159,7 +3227,8 @@ FIELDS.forEach(function(k){
     if(k==='year'){S.yearAuto=false;if(S.noAuto){autoNo();$('no').value=S.no}}
     if(k==='orderDate'&&S.yearAuto){autoNo();$('year').value=S.year;$('no').value=S.no}
     if(k==='no'||k==='year'||k==='orderDate')noUi();
-    renderSheet();persist()});
+    if(k==='orderDate'){dwOk=S.orderDate}
+    renderSheet();persist();if(k==='no'||k==='year'||k==='orderDate')dateChk()});
 });
 function stepNo(d){var n=parseInt(toAr($('no').value),10);if(isNaN(n))n=Math.max(0,nextNo(S.year)-1);n=Math.max(1,n+d);S.no=String(n);S.noAuto=false;$('no').value=S.no;noUi();renderSheet();persist()}
 $('noMinus').addEventListener('click',function(){stepNo(-1)});
@@ -4152,7 +4221,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v184';
+var APP_VER='v187';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg){msg.textContent=t;try{toast(t)}catch(e){}}}
@@ -4226,6 +4295,20 @@ $('setBtn').addEventListener('click',function(){showLastBk();$('schoolName').val
 $('setDone').addEventListener('click',function(){showMod('setMod',false)});
 $('helpBtn').addEventListener('click',function(){showMod('helpMod',true)});
 $('helpMi').addEventListener('click',function(){showMod('helpMod',true)});
+$('setMi').addEventListener('click',function(){$('setBtn').click()});
+(function(){
+  var m=document.createElement('div');m.className='menu';m.id='shareMenu';m.hidden=true;
+  [['shPdf'],['shDocx'],['shImg'],['shCopyImg']].forEach(function(x){
+    var o=$(x[0]);if(!o)return;var b=document.createElement('button');b.type='button';b.className='mi';b.innerHTML=o.innerHTML;
+    b.addEventListener('click',function(){m.hidden=true;$('shareBtn').setAttribute('aria-expanded','false');o.click()});m.append(b)});
+  document.body.appendChild(m);
+  function pos(){var r=$('shareBtn').getBoundingClientRect(),w=m.offsetWidth,vw=document.documentElement.clientWidth;
+    m.style.left=Math.max(12,Math.min(r.left,vw-w-12))+'px';m.style.top=(r.bottom+6)+'px'}
+  $('shareBtn').addEventListener('click',function(e){e.stopPropagation();menu3(false);var open=m.hidden;m.hidden=!open;$('shareBtn').setAttribute('aria-expanded',open?'true':'false');if(open)pos()});
+  $('moreBtn').addEventListener('click',function(){m.hidden=true});
+  document.addEventListener('click',function(){m.hidden=true;$('shareBtn').setAttribute('aria-expanded','false')});
+  window.addEventListener('resize',function(){m.hidden=true});
+})();
 $('helpMod').addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.gdo');if(!b)return;var d=b.dataset.do;
   if(d==='wiz'){showMod('helpMod',false);showMod('gwMod',true)}
@@ -4659,7 +4742,6 @@ function renderReg(){
       no.addEventListener('click',function(){delete delAsk[o.id];renderReg()});
       yes.addEventListener('click',function(){yes.disabled=true;yes.textContent='กำลังลบ...';delReg(o)});
       c6.append(yes,no);c6.classList.add('confirm');
-      setTimeout(function(){try{yes.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}catch(e){}},30);
     }else if(stEdit[o.id]){
       var se=el('select'),opts=[['','ใช้อยู่'],['c','ยกเลิกแล้ว'],['a','ถูกแก้ไข']];opts.forEach(function(x){var oo=el('option',null,x[1]);oo.value=x[0];se.append(oo)});se.value=(sv&&sv.s)||'';se.setAttribute('aria-label','สถานะ');
       var ni=el('input');ni.type='text';ni.placeholder='หมายเหตุ เช่น ยกเลิกโดยคำสั่งที่ ๑๒/๒๕๖๙';ni.value=(sv&&sv.note)||'';ni.setAttribute('aria-label','หมายเหตุสถานะ');
