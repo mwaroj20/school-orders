@@ -1083,13 +1083,9 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 /* v187: iPad — เมนูหลัก: แชร์แทนตั้งค่า, ตั้งค่า/คู่มืออยู่ใน เพิ่มเติม */
 #shareBtn,.menu .mset{display:none!important}
 @media (pointer:coarse) and (min-width:600px){
- #shareBtn{display:inline-flex!important}
- #setBtn{display:none!important}
- .menu .mset{display:flex!important}
  .mainnav button,.mainnav .btn{min-height:46px!important;font-size:15px!important;gap:8px!important;font-weight:500}
  .mainnav .btn svg.ic{width:19px;height:19px}
  #shareMenu .mi{min-height:46px}
- #tgShare,#subShare{display:none!important}
 }
 @media (pointer:coarse) and (min-width:600px) and (max-width:899px){
  .mainnav{gap:7px!important}
@@ -1099,6 +1095,18 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 /* v188: แบบที่ใช้บ่อย */
 .tmore{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:10px 0 2px;border:1px dashed var(--line);background:transparent;color:var(--accent);border-radius:12px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .tmore:hover{background:var(--soft)}
+
+/* v189: อุปกรณ์จอสัมผัสทุกขนาด (iPhone/iPad) — แชร์อยู่ปุ่มหลัก, ตั้งค่าอยู่ใน เพิ่มเติม */
+@media (pointer:coarse){
+ #shareBtn{display:flex!important}
+ #setBtn{display:none!important}
+ .menu .mset{display:flex!important}
+ #tgShare,#subShare{display:none!important}
+}
+@media (max-width:599px){
+ #shareMenu{width:min(300px,calc(100vw - 24px))}
+ #shareMenu .mi{min-height:48px;flex-direction:row!important;height:auto;white-space:normal;text-align:left}
+}
 </style>
 
 <div class="page" lang="th">
@@ -4259,7 +4267,7 @@ function showLastBk(){var t=lsNum('bkc_lastbk');$('lastBk').textContent=t?'ส�
 function bkChk(){var D=86400000,first=lsNum('bkc_first');if(!first){first=Date.now();lsRaw('bkc_first',first)}
   var last=Math.max(lsNum('bkc_lastbk'),first),days=Math.floor((Date.now()-last)/D),due=days>=30&&Date.now()>lsNum('bkc_bk_snooze');
   $('bkRemind').hidden=!due;if(due)$('bkRemTxt').textContent=lsNum('bkc_lastbk')?'ไม่ได้สำรองข้อมูลมา '+toThai(String(days))+' วันแล้ว':'ยังไม่เคยสำรองข้อมูลเป็นไฟล์ (ใช้งานมา '+toThai(String(days))+' วัน)'}
-var APP_VER='v188';
+var APP_VER='v189';
 function relay(){if(window.__lay)window.__lay()}
 function updChk(manual){
   var msg=$('verMsg');function say(t){if(manual&&msg){msg.textContent=t;try{toast(t)}catch(e){}}}
